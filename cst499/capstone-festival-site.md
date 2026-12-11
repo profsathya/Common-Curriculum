@@ -63,6 +63,14 @@ All students and projects are made up (the same fifteen as before).
 
 12 Dec, later: the role pill is gone from the top of every page (student screens, Tour, Students, Passport, the question page). The Me tab in the bottom bar now carries the role, and the Me page's Change buttons are the one place to change it. The sheet code stays for those buttons.
 
+12 Dec, later: the administrator's five curated stops are walked room by room. The room with the most stops comes first (a tie goes to the room of the curated first stop), the curated order is kept inside each room, and the stop numbers, Visit next and the Tour tab follow the new order. With the room plan of 10 Dec that is Ethan and Jacob in 111, Jasmeen and Justin in 112, then Aliyah in 110: two room changes instead of four. The reasons and the program story on stop 1 are unchanged.
+
+12 Dec, later: a sixth administrator stop, Rene Reyes (mobile, room 112), drafted for Sathya's check. The five stops covered six of the eight areas and five of the six ways of working; Rene adds mobile apps and directing AI, built a working iOS product, and sits in a room already on the walk. Cloud is still without a stop, since its four students are all mid-certificate with nothing built yet. The About line on stop 1 now says six stops. Room 112 now has the most stops, so the walk starts there: Jasmeen, Justin and Rene in 112, Ethan and Jacob in 111, Aliyah in 110, and the program story moves to Jasmeen's stop.
+
+12 Dec, later: faculty routes take the room too. A question's curated list is walked room by room like the administrator's, the room with the most stops first and the curated order kept inside each room, so "Worked on a team" runs 112, 111, 110 with two room changes instead of about seven. Visit next and the Tour tab follow the same order. Show me a mix uses the student mix rule with the ways of working in place of areas: two picks from the room on screen and one from another room, each carrying a way of working not yet seen, the reason reading "New: Gathered evidence before deciding" and so on. The three curated lists are unchanged; four of the six questions still share the decision list, cut to the tag. Checked with the tab round trip for a question and for the mix.
+
+12 Dec, later: each of the six faculty questions now has its own curated list. Four new lists (team, 9 stops; evidence, 7; pivot, 4; partner, 3) are drafted in capstone-festival-faculty-tours.md for Sathya's check, each reason written for its question from the student's claim, description and page questions. Directed AI and Brought in another field keep their lists from 7 Dec. The page uses a question's own list when the data has one, else the old cut of the decision list, and walks it room by room. Desiree Torres is left off the partner list while her poster is a placeholder. Checked all six with the tab round trip.
+
 ## Front door (fits one phone screen)
 - The Cal State Monterey Bay logo at the top left (the copy in cowork/fall-2026-courses/csumb-logo.jpg)
 - Eyebrow: B.S. Computer Science
@@ -128,7 +136,7 @@ Measured on 23 Nov on the smallest common phone screen, 360 by 640 visible, with
 
 ## Administrator story (draft wording)
 Each student in this capstone built an Interactive Poster. It opens with one claim about a skill the student can show, then the work behind it, a decision they made, and an obstacle they met.
-Students present at their own laptops. Your tour has five stops, chosen to show the range of the program.
+Students present at their own laptops. Your tour has six stops, chosen to show the range of the program.
 
 ## My passport
 - "This is kept on your phone only. Nothing is shared unless you press the button below."

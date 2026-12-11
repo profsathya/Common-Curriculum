@@ -32,6 +32,106 @@ window.FESTIVAL_DATA = {
     }
   },
   "tours": {
+    "team": [
+      {
+        "id": "student-lucas-tan",
+        "why": "Fixed a packet reassembly bug inside Zeek, a codebase he did not write, and can say how he found his way to the fault."
+      },
+      {
+        "id": "student-daniel-everman",
+        "why": "Built DisceRNA's world and level screens so that other students' levels load through one loader, and can say what a schema change would break."
+      },
+      {
+        "id": "student-justin-andreoli",
+        "why": "Scores RNA residues in the DisceRNA levels three other students build on, and can say how the team agreed what counts as a match."
+      },
+      {
+        "id": "student-ethan-ayaay",
+        "why": "Built one tutorial component the whole DisceRNA team reuses, instead of each level carrying its own instructions."
+      },
+      {
+        "id": "student-brandon-algarra",
+        "why": "Built the hub that joins the other DisceRNA pieces, and can say what still has to be tested together."
+      },
+      {
+        "id": "student-neil-cabanilla",
+        "why": "Built DisceRNA's achievements on top of saved progress other students wrote, and can say where the pieces meet."
+      },
+      {
+        "id": "student-andres-naranjo",
+        "why": "Worked on three team games, and can show which code and footage are his own."
+      },
+      {
+        "id": "student-jacob-banducci",
+        "why": "Shares one scoring project with Shannyn, and can say how the two divided the questions and the analysis."
+      },
+      {
+        "id": "student-shannyn-cabi",
+        "why": "The other half of the scoring project, worth asking how the pair kept their results comparable."
+      }
+    ],
+    "evidence": [
+      {
+        "id": "student-jacob-banducci",
+        "why": "Ran accuracy and confidence scores over the same AI answers and found the rankings moved at different rates, which is why he is building a combined score."
+      },
+      {
+        "id": "student-timothy-felde",
+        "why": "Compared several audio similarity metrics against listening tests instead of taking one from the literature, and can show where the distributions still overlap."
+      },
+      {
+        "id": "student-shannyn-cabi",
+        "why": "Scored three models over about 1,500 questions before proposing a combined measure, and can say what the significance test has to show."
+      },
+      {
+        "id": "student-aliyah-mcdowell",
+        "why": "Read the job listings before choosing the broad Security+ certificate, and reviews each missed practice question against her notes before retesting."
+      },
+      {
+        "id": "student-julius-sumagang",
+        "why": "Tested file-change detection at the command line before building the dashboard, and can say what the tests separated."
+      },
+      {
+        "id": "student-alejandro-quezada",
+        "why": "Timed cached searches at about 0.9 seconds before trusting the smaller model, and plans a listening test for the similarity threshold."
+      },
+      {
+        "id": "student-rene-reyes",
+        "why": "Chose iOS first and can say what evidence backed that, and what user testing has to show before expanding."
+      }
+    ],
+    "pivot": [
+      {
+        "id": "student-ethan-stucky",
+        "why": "Built a Gazebo simulation of the vehicle's sensors when the real vehicle never arrived, and can say what testing that gave up."
+      },
+      {
+        "id": "student-alejandro-quezada",
+        "why": "Dropped song recommendation for a playlist organizer the listener controls, and moved to a smaller model to do it."
+      },
+      {
+        "id": "student-nikolii-proud",
+        "why": "Switched from React Native to Android Studio partway, and can say who that leaves out."
+      },
+      {
+        "id": "student-raphael-berjaoui",
+        "why": "Added a teach mode and an unsure state when recognition missed drawings, instead of forcing a guess."
+      }
+    ],
+    "partner": [
+      {
+        "id": "student-jasmeen-hothi",
+        "why": "Built the service tracker College Corps staff report from, and is planning tests with pod leaders."
+      },
+      {
+        "id": "student-ethan-stucky",
+        "why": "Built a sensor simulation for Aprentech after their vehicle did not arrive, and can say what the company can test with it."
+      },
+      {
+        "id": "student-lucas-tan",
+        "why": "Fixed a bug in Zeek, an open-source project, with a pull request to come once the IPv6 test passes."
+      }
+    ],
     "admin": [
       {
         "id": "student-ethan-stucky",
@@ -52,6 +152,10 @@ window.FESTIVAL_DATA = {
       {
         "id": "student-aliyah-mcdowell",
         "why": "Chose the broad Security+ certificate after reviewing job listings, and can say what specialization that gave up."
+      },
+      {
+        "id": "student-rene-reyes",
+        "why": "Built the iOS side of Influ, a marketplace that connects shops with local influencers, and can say what testing with real shops still has to show."
       }
     ],
     "d": [

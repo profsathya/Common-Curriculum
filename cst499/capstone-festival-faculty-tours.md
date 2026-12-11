@@ -75,3 +75,37 @@ When these eight are done, Visit next continues with students whose project is a
 - Fernando Alvarado has no project, tags or questions in the data, so he appears only at the end of the decisions list.
 - The decisions order is my judgment of which tables answer the question best. The area alternation is deliberate; the ranking within it is not.
 - The second-field words (biology, management, language, and so on) are mine, read from each question. They would go in the data file as one word per student.
+
+# Four more lists, drafted 12 December 2026
+Ready for Sathya's check. Since the merge of 10 December a faculty member picks one of six ways of working, and four of them (team, evidence, pivot, partner) were served from the decision list cut to the tag, so the reasons did not match the question. Each list below is written for its own question, from the student's claim, description and the questions already on their page, best answer first. On the page the list is walked room by room, so the stop numbers there differ from these. Directed AI and Brought in another field keep the lists above. Desiree Torres (partner) is left out while her poster is a placeholder.
+
+## Worked on a team or a shared codebase
+1. Lucas Tan (security) - Fixed a packet reassembly bug inside Zeek, a codebase he did not write, and can say how he found his way to the fault.
+2. Daniel Everman (games) - Built DisceRNA's world and level screens so that other students' levels load through one loader, and can say what a schema change would break.
+3. Justin Andreoli (games) - Scores RNA residues in the DisceRNA levels three other students build on, and can say how the team agreed what counts as a match.
+4. Ethan Ayaay (games) - Built one tutorial component the whole DisceRNA team reuses, instead of each level carrying its own instructions.
+5. Brandon Algarra (games) - Built the hub that joins the other DisceRNA pieces, and can say what still has to be tested together.
+6. Neil Cabanilla (games) - Built DisceRNA's achievements on top of saved progress other students wrote, and can say where the pieces meet.
+7. Andres Naranjo (games) - Worked on three team games, and can show which code and footage are his own.
+8. Jacob Banducci (ml) - Shares one scoring project with Shannyn, and can say how the two divided the questions and the analysis.
+9. Shannyn Cabi (ml) - The other half of the scoring project, worth asking how the pair kept their results comparable.
+
+## Gathered evidence before deciding
+1. Jacob Banducci (ml) - Ran accuracy and confidence scores over the same AI answers and found the rankings moved at different rates, which is why he is building a combined score.
+2. Timothy Felde (ml) - Compared several audio similarity metrics against listening tests instead of taking one from the literature, and can show where the distributions still overlap.
+3. Shannyn Cabi (ml) - Scored three models over about 1,500 questions before proposing a combined measure, and can say what the significance test has to show.
+4. Aliyah McDowell (security) - Read the job listings before choosing the broad Security+ certificate, and reviews each missed practice question against her notes before retesting.
+5. Julius Sumagang (security) - Tested file-change detection at the command line before building the dashboard, and can say what the tests separated.
+6. Alejandro Quezada (ml) - Timed cached searches at about 0.9 seconds before trusting the smaller model, and plans a listening test for the similarity threshold.
+7. Rene Reyes (mobile) - Chose iOS first and can say what evidence backed that, and what user testing has to show before expanding.
+
+## Changed direction when the plan broke
+1. Ethan Stucky (sim) - Built a Gazebo simulation of the vehicle's sensors when the real vehicle never arrived, and can say what testing that gave up.
+2. Alejandro Quezada (ml) - Dropped song recommendation for a playlist organizer the listener controls, and moved to a smaller model to do it.
+3. Nikolii Proud (mobile) - Switched from React Native to Android Studio partway, and can say who that leaves out.
+4. Raphael Berjaoui (games) - Added a teach mode and an unsure state when recognition missed drawings, instead of forcing a guess.
+
+## Built for a real partner or project
+1. Jasmeen Hothi (web) - Built the service tracker College Corps staff report from, and is planning tests with pod leaders.
+2. Ethan Stucky (sim) - Built a sensor simulation for Aprentech after their vehicle did not arrive, and can say what the company can test with it.
+3. Lucas Tan (security) - Fixed a bug in Zeek, an open-source project, with a pull request to come once the IPv6 test passes.

@@ -357,10 +357,13 @@ textarea{width:100%;min-height:76px;font:inherit;padding:12px 14px;border:1.5px 
    This page holds the design and the wording only. The data format is described in capstone-festival-site.md. */
 const DATA=window.FESTIVAL_DATA||{areas:{},students:[]};
 const TOURS=DATA.tours||{}; /* faculty tours: one ordered list per lens, each entry {id, why, ask}; drafted in capstone-festival-faculty-tours.md */
-const tourOf=k=>(TOURS[k]||[]).filter(e=>e&&byId(e.id));
+/* the administrator's curated stops are walked room by room: the room with the most stops first (ties to the curated first stop's room), the curated order kept inside each room */
+const byRoom=L=>{ if(!L.some(e=>byId(e.id).room!=null)) return L; const rooms=[]; for(const e of L){ const r=byId(e.id).room; const g=rooms.find(x=>x.room===r); if(g) g.stops.push(e); else rooms.push({room:r,stops:[e]}); }
+  return rooms.sort((a,b)=>b.stops.length-a.stops.length).flatMap(g=>g.stops); };
+const tourOf=k=>{ const L=(TOURS[k]||[]).filter(e=>e&&byId(e.id)); return k==="admin"?byRoom(L):L; };
 /* A faculty question is a "how" tag. Its tour is the curated list for the question the tag maps to, kept to students who carry the tag; an empty cut falls back to the whole list. */
 const lensOf=k=>LENS_FOR[k]||(LENS[k]?k:"d");
-function facultyList(k){ if(!k||k==="any") return []; const L=tourOf(lensOf(k)), cut=L.filter(e=>has(byId(e.id),"how",k)); return cut.length?cut:L; }
+function facultyList(k){ if(!k||k==="any") return []; if(tourOf(k).length) return byRoom(tourOf(k)); const L=tourOf(lensOf(k)), cut=L.filter(e=>has(byId(e.id),"how",k)); return byRoom(cut.length?cut:L); }
 const tourFor=k=>k==="admin"?tourOf("admin"):facultyList(k);
 const CATS=DATA.areas||{};
 /* Two kinds of tag on each student: what the work is (work) and how the work was done (how).
@@ -504,6 +507,7 @@ function buildRoute(){
   if(r==="family"){ fromFirst(byId(sub)); return; }
   const lensed=T.filter(s=>has(s,"how",sub)), inCat=T.filter(s=>has(s,"work",sub));
   if(r==="student"||r==="employer"){ fromFirst(sub!=="any"&&inCat.length?inCat[0]:coverage(T,1)[0]); return; }
+  if(r==="faculty"&&sub==="any"){ fromFirst(coverage(T,1)[0]); return; }
   if(r==="faculty"&&sub!=="any"&&facultyList(sub).length){ st.route=facultyList(sub).map(e=>e.id); save(); return; }
   if(r==="admin"&&tourOf("admin").length){ st.route=tourOf("admin").map(e=>e.id); save(); return; }
   if(r==="faculty") list=onePerRoom(sub!=="any"&&lensed.length?lensed:T,4);
@@ -534,6 +538,14 @@ function nextTwo(cur){
       WHY[s.id]=[room,where,b&&b.n>0?"Like "+b.x.first+(sh?" · "+sh:""):""].filter(Boolean).join(" · "); }
     const kept=st.route.filter(id=>id===cur||seen.has(id)||st.stamps[id]); st.route=kept.concat(nx.map(s=>s.id).filter(id=>!kept.includes(id))); save();
     return nx; }
+  /* a faculty member on a mix: two picks from the room on screen and one from another room, each carrying a way of working not yet seen */
+  if(st.role==="faculty"&&st.sub==="any"){ const here=me.room!=null?me.room:null, been=S.filter(s=>seen.has(s.id)||st.stamps[s.id]), have=new Set(been.flatMap(s=>s.how)), onTour=s=>planned.includes(s);
+    const fresh=s=>s.how.filter(h=>!have.has(h)), rank=l=>l.filter(onTour).concat(l.filter(s=>!onTour(s)).sort((x,y)=>fresh(y).length-fresh(x).length||((x.table||0)-(y.table||0))));
+    const open=planned.concat(pool), roomL=here!=null?open.filter(s=>s.room===here):[], outL=open.filter(s=>here==null||s.room!==here);
+    const inR=rank(roomL).slice(0,2); for(const s of inR) for(const h of s.how) have.add(h); const outR=rank(outL).slice(0,1);
+    const nx=inR.concat(outR); for(const s of rank(roomL).concat(rank(outL))) if(nx.length<3&&!nx.includes(s)) nx.push(s);
+    const seenHow=new Set(been.flatMap(s=>s.how)); for(const s of nx){ const n=s.how.filter(h=>!seenHow.has(h)).map(h=>HOW[h]||h); WHY[s.id]=[here!=null?(s.room===here?"In this room":"In another room"):"",n.length?"New: "+n[0]:""].filter(Boolean).join(" · "); for(const h of s.how) seenHow.add(h); }
+    const kept=st.route.filter(id=>id===cur||seen.has(id)||st.stamps[id]); st.route=kept.concat(nx.map(s=>s.id).filter(id=>!kept.includes(id))); save(); return nx; }
   /* a student is standing in the room of the student on screen: two picks from that room and one from another room. With an area, the area comes first, then the closest to what they have liked so far; with Show me a mix, the picks spread across areas and tags they have not seen yet */
   if(st.role==="student"){ const w=picture(), any=st.sub==="any", inArea=s=>!any&&has(s,"work",st.sub), here=me.room!=null?me.room:null;
     /* planned stops come first, so Visit next follows the tour the Tour tab shows */
@@ -721,7 +733,7 @@ function pages(s){
   const stopAt=st.role==="admin"?tourOf("admin").findIndex(e=>e.id===s.id):-1, stopWhy=stopAt>=0?tourOf("admin")[stopAt].why:"";
   const about=st.role==="admin"&&s.id===st.route[0]?`<p class="k">About this capstone <span class="draft">Draft wording</span></p>
     <p class="t">Each student in this capstone is preparing an Interactive Poster. It opens with one claim about a skill the student can show, then the work behind it, a decision they made, and an obstacle they met.</p>
-    <p class="t">Students present at their own laptops. Your tour has five stops, chosen to show the range of the program.</p>`:"";
+    <p class="t">Students present at their own laptops. Your tour has six stops, chosen to show the range of the program.</p>`:"";
   /* 1. who the student is, and what they did */
   P.push({who:1,pre:`<header class="hero"><div class="side">${LOGO_WHITE}${photo(s,f)}</div>
       <div><p class="k">${mine?"You are here for":stopAt>=0?"Stop "+(stopAt+1)+" · "+esc(area(s)):esc(area(s))}</p><h1 class="name${s.name.length>18?" long":""}">${esc(s.name)}</h1>
