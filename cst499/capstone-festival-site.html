@@ -500,7 +500,9 @@ function buildRoute(){
   const r=st.role, sub=st.sub; let list=[];
   const unstamped=S.filter(s=>!st.stamps[s.id]), T=unstamped.length?unstamped:S;
   if(r==="family"){ const me=byId(sub);
-    const rest=mostAlike(me,T.filter(s=>s.id!==me.id));
+    /* the family is standing in their student's room, so the tour stays there while the room has students to offer */
+    const room=me.room!=null?T.filter(s=>s.id!==me.id&&s.room===me.room):[];
+    const rest=mostAlike(me,room.length>=2?room:T.filter(s=>s.id!==me.id));
     list=[me,rest[0],rest[1]].filter(Boolean); st.route=list.map(s=>s.id); save(); return; }
   const lensed=T.filter(s=>has(s,"how",sub)), inCat=T.filter(s=>has(s,"work",sub));
   if(r==="faculty"&&sub!=="any"&&facultyList(sub).length){ st.route=facultyList(sub).map(e=>e.id); save(); return; }
@@ -530,16 +532,23 @@ function nextTwo(cur){
     for(const s of nx){ const b=stars.map(x=>({x,n:alike(x,s)})).sort((a,c)=>c.n-a.n)[0]; const sh=s.tags.filter(t=>b.x.tags.includes(t)).slice(0,2).join(", ");
       WHY[s.id]=(hasArea&&!has(s,"work",st.sub)?(area(s)||"Another area")+" · ":"")+"Like "+b.x.first+(sh?" · "+sh:s.cat===b.x.cat?" · same area":""); }
     return nx; }
-  if(st.role==="student"&&st.sub!=="any"){ const w=picture(), rank=l=>l.slice().sort((x,y)=>liking(y,w)-liking(x,w)||(st.route.includes(y.id)-st.route.includes(x.id)));
-    const open=planned.concat(pool), inA=rank(open.filter(s=>has(s,"work",st.sub))), outA=rank(open.filter(s=>!has(s,"work",st.sub)));
-    const safe=inA[0], stretch=outA.find(s=>liking(s,w)>0)||outA[0];
-    const nx=[safe,stretch].filter(Boolean); if(nx.length<2) for(const s of inA.concat(outA)) if(!nx.includes(s)&&nx.length<2) nx.push(s);
-    const plain=t=>!(t.startsWith(st.sub)||st.sub.startsWith(t)), say=l=>l.filter(plain).slice(0,2).join(", ");
-    for(const s of nx){ const sh=say(shared(s,w)); WHY[s.id]=has(s,"work",st.sub)?(sh?"Same area · also "+sh:"Same area"):(area(s)||"Another area")+(sh?" · also "+sh:" · something different"); }
+  /* a student is standing in the room of the student on screen: two picks from that room and one from another room, the chosen area first, then the closest to what they have liked so far */
+  if(st.role==="student"){ const w=picture(), any=st.sub==="any", inArea=s=>!any&&has(s,"work",st.sub), here=me.room!=null?me.room:null;
+    const rank=l=>l.slice().sort((x,y)=>(inArea(y)-inArea(x))||(liking(y,w)-liking(x,w))||(st.route.includes(y.id)-st.route.includes(x.id))||((x.table||0)-(y.table||0)));
+    const open=planned.concat(pool), inR=here!=null?rank(open.filter(s=>s.room===here)):[], outR=rank(open.filter(s=>here==null||s.room!==here));
+    const nx=inR.slice(0,2).concat(outR.slice(0,1)); for(const s of inR.concat(outR)) if(nx.length<3&&!nx.includes(s)) nx.push(s);
+    const plain=t=>any||!(t.startsWith(st.sub)||st.sub.startsWith(t)), say=l=>l.filter(plain).slice(0,2).join(", ");
+    for(const s of nx){ const sh=say(shared(s,w)), room=here!=null?(s.room===here?"In this room":"In another room"):"";
+      const why=any?(sh?"Also "+sh:area(s)||""):inArea(s)?(sh?"Same area · also "+sh:"Same area"):(area(s)||"Another area")+(sh?" · also "+sh:"");
+      WHY[s.id]=[room,why].filter(Boolean).join(" · "); }
     return nx; }
-  if(st.role==="student"&&st.sub==="any"&&planned.length<2) return planned.concat(coverage(pool,2-planned.length,S.filter(s=>seen.has(s.id)||st.stamps[s.id]).concat(planned)));
+  /* a family is standing in the room of the student on screen: two picks from that room and one from another room, each the most like their own student */
+  if(st.role==="family"&&byId(st.sub)){ const home=byId(st.sub), here=me.room!=null?me.room:home.room, rank=l=>l.slice().sort((x,y)=>alike(home,y)-alike(home,x)||((x.table||0)-(y.table||0)));
+    const open=planned.concat(pool).filter(s=>s.id!==home.id), inR=here!=null?rank(open.filter(s=>s.room===here)):[], outR=rank(open.filter(s=>here==null||s.room!==here));
+    const nx=inR.slice(0,2).concat(outR.slice(0,1)); for(const s of inR.concat(outR)) if(nx.length<3&&!nx.includes(s)) nx.push(s);
+    for(const s of nx) WHY[s.id]=here!=null?(s.room===here?"In this room":"In another room"):""; return nx; }
   const others=pool
-    .sort((x,y)=>(st.role==="family"?alike(me,y)-alike(me,x):0)||(fits(y)-fits(x))||(Math.abs((x.room||0)-(me.room||0))-Math.abs((y.room||0)-(me.room||0)))||((x.table||0)-(y.table||0)));
+    .sort((x,y)=>(fits(y)-fits(x))||(Math.abs((x.room||0)-(me.room||0))-Math.abs((y.room||0)-(me.room||0)))||((x.table||0)-(y.table||0)));
   return planned.concat(others).slice(0,2);
 }
 
