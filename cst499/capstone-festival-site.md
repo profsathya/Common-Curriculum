@@ -51,6 +51,18 @@ All students and projects are made up (the same fifteen as before).
 
 11 Dec, later still: a student's Visit next works the same way as a family's, with the area they are curious about in place of a person. Three options: the two unseen students in the room they are standing in, then one from another room. Within each, the chosen area comes first, then the closest to the tags they have stamped or seen so far, then the planned tour, then the table. With Show me a mix there is no area, so the tags decide. Each reason starts with In this room or In another room. Checked: from Ryan in room 112 with Machine learning, two in 112 and Jacob in 111; after moving to Jacob, two in 111 and one in 110.
 
+11 Dec, evening: with Show me a mix, a student's three options are breadth, not closeness. The two in the room and the one outside each cover an area or tags the student has not seen or stamped yet, picked by the same coverage rule as the mix tour, in table order; the reason shows the area and "new area" when it is one. A chosen area is unchanged. Checked from Kyan (machine learning) in room 110: security and cloud in the room, games outside.
+
+11 Dec, night: the Tour tab and Visit next disagreed for families and students, since the tour was still built by the older rules while Visit next used the room. Now both tours are the first stop plus the three Visit next picks from it, so the Tour tab lists four stops that match the cards, and Visit next gives planned stops precedence as the tour goes on. The first stop is unchanged: the family's own student, the first student in the chosen area, or the spread rule's first pick for a mix. Checked for all three after a round of the Students, Passport and Me tabs.
+
+12 Dec: a hiring manager's Visit next works like a student's, with the shortlist as a rank. Three options: two unseen students in the room they are standing in, then one from another room. Within each, the chosen area comes first, then the closest to the shortlist, then the planned tour, then the table. Shortlisted students are not offered again. The reason reads room, area, then Like [name] with the shared tags when the shortlist has someone alike. Because the shortlist changes the ranking, the remaining tour is rebuilt from the current stop each time Visit next is drawn, so the Tour tab always matches the cards. Checked with Game development and Any of these, before and after shortlisting the first stop, after a round of the other tabs.
+
+12 Dec, later: once a hiring manager has someone on the shortlist, shared tags with the shortlisted students rank first, ahead of the chosen area, so the picks stay in the same room with the same kind of work as the student they liked. With an empty shortlist the chosen area still leads. Checked with Game development and Any of these, with the tab round trip.
+
+12 Dec, later: the Me tab in the bottom bar says Me with the person icon until a role is picked, then carries the role's short name and icon (Family, Hiring, Faculty, Admin, Student), the same pair the pill uses. The page it opens is unchanged. Checked for every role and for no role.
+
+12 Dec, later: the role pill is gone from the top of every page (student screens, Tour, Students, Passport, the question page). The Me tab in the bottom bar now carries the role, and the Me page's Change buttons are the one place to change it. The sheet code stays for those buttons.
+
 ## Front door (fits one phone screen)
 - The Cal State Monterey Bay logo at the top left (the copy in cowork/fall-2026-courses/csumb-logo.jpg)
 - Eyebrow: B.S. Computer Science
