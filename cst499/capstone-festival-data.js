@@ -465,7 +465,7 @@ window.FESTIVAL_DATA = {
       "table": 5,
       "plain": "Rigoberto is exploring how households could use less water and electricity. He reports asking people about their utility habits and plans to add real numbers to his app or presentation.",
       "desc": "Explored household resource use through reported interviews; an app or presentation, measured usage, and savings evidence remain to be shown.",
-      "claim": "I can help reduce overconsumption of resources to help households save money.",
+      "claim": "I can compare household utility use with state averages and connect interview findings about awareness to the purpose of Project Save.",
       "fam": [
         "What did people tell you about their water or electricity use?",
         "How will you make the findings more precise?"
@@ -475,7 +475,8 @@ window.FESTIVAL_DATA = {
       "poster": "posters/rigoberto-rayon.html",
       "linkedin": "",
       "photo": "",
-      "approved": false
+      "approved": false,
+      "posterSource": "final"
     },
     {
       "id": "student-achsah-jojo",
@@ -559,7 +560,8 @@ window.FESTIVAL_DATA = {
       "poster": "posters/jack-maldonado.html",
       "linkedin": "",
       "photo": "",
-      "approved": false
+      "approved": false,
+      "posterSource": "final"
     },
     {
       "id": "student-abdalla-ali",
@@ -603,7 +605,7 @@ window.FESTIVAL_DATA = {
       "table": 6,
       "plain": "Kyan gathered music festival data and built an early model that tries to predict which artists will appear at an electronic dance music festival. He limited the music type so he could focus on improving the model.",
       "desc": "Collected festival data, explored it, and built a baseline lineup prediction model for electronic dance music; the front end remains unfinished.",
-      "claim": "I can create and evaluate a machine learning model from front to back and implement it into a user-friendly application.",
+      "claim": "I can create and evaluate a machine learning model, including data collection, model refinement, and presentation of results.",
       "fam": [
         "What information helps the model predict a lineup?",
         "What led you to focus on electronic dance music?"
@@ -615,7 +617,8 @@ window.FESTIVAL_DATA = {
       "poster": "posters/kyan-lee.html",
       "linkedin": "",
       "photo": "",
-      "approved": false
+      "approved": false,
+      "posterSource": "final"
     },
     {
       "id": "student-lucas-tan",
@@ -634,7 +637,7 @@ window.FESTIVAL_DATA = {
       "table": 3,
       "plain": "Lucas worked on a bug in Zeek, a tool that watches network traffic. It was putting pieces of data back together incorrectly. He set up a Linux computer inside his Windows machine to test the fix and is still working on an IPv6 test.",
       "desc": "Solved a packet reassembly issue in Zeek and set up a Linux VM for local testing; an IPv6 test and pull request remain.",
-      "claim": "I can approach an unsolved problem in a large codebase and I can find a solution using my own problem solving skills.",
+      "claim": "I can solve a bug in a large codebase I have never seen before.",
       "fam": [
         "What goes wrong when Zeek puts packets back together?",
         "What made a Linux test computer useful for this fix?"
@@ -646,7 +649,8 @@ window.FESTIVAL_DATA = {
       "poster": "posters/lucas-tan.html",
       "linkedin": "",
       "photo": "",
-      "approved": false
+      "approved": false,
+      "posterSource": "final"
     },
     {
       "id": "student-rene-reyes",
@@ -684,7 +688,7 @@ window.FESTIVAL_DATA = {
       "id": "student-eric-salazar",
       "tags": ["cybersecurity", "risk", "lab"],
       "name": "Eric Rubio Salazar",
-      "project": "Connecting cybersecurity findings with organizational risk",
+      "project": "CompTIA Security+ certificate preparation",
       "cat": "security",
       "work": [
         "security"
@@ -696,7 +700,7 @@ window.FESTIVAL_DATA = {
       "table": 7,
       "plain": "Eric reports setting a computer's firewall to block incoming connections and checking its log after a test from his Mac. He still needs to show the settings and log on the poster.",
       "desc": "Reported configuring a Kali Linux firewall and observing a blocked test connection; screenshots and broader organizational risk analysis remain to be shown.",
-      "claim": "I can apply technical cybersecurity skills while prioritizing the risks and information that matter most to an organization.",
+      "claim": "I can apply cybersecurity fundamentals to identify risks, protect organizational information, and make security decisions based on business impact.",
       "fam": [
         "What did your firewall block in the test?",
         "How will you show the firewall settings and log?"
@@ -709,7 +713,8 @@ window.FESTIVAL_DATA = {
       "poster": "posters/eric-rubio-salazar.html",
       "linkedin": "",
       "photo": "",
-      "approved": false
+      "approved": false,
+      "posterSource": "version1"
     },
     {
       "id": "student-carlos-cupa",
@@ -726,7 +731,7 @@ window.FESTIVAL_DATA = {
       "table": 2,
       "plain": "Carlos built a website that helps new computer support workers work through a user's connection problem. It starts with a library of problems, then shows checks, likely causes, and fixes. One internet scenario works so far.",
       "desc": "Built PacketPath with a problem library, troubleshooting map, command cards, and one playable DNS scenario; other support cases remain planned.",
-      "claim": "I can troubleshoot technical problems step by step by checking each part of the system, using the results to find the cause.",
+      "claim": "I can build an interactive troubleshooting guide that helps entry-level IT technicians turn vague user complaints into organized checks, evidence, and fixes.",
       "fam": [
         "How does PacketPath help someone find a connection problem?",
         "What happens after a user chooses a problem from the library?"
@@ -738,7 +743,8 @@ window.FESTIVAL_DATA = {
       "poster": "posters/carlos-cupa.html",
       "linkedin": "",
       "photo": "",
-      "approved": false
+      "approved": false,
+      "posterSource": "final"
     },
     {
       "id": "student-lucy-blanco",
@@ -756,7 +762,7 @@ window.FESTIVAL_DATA = {
       "table": 3,
       "plain": "Lucy made a tool that reads words from uploaded documents and pictures in several languages. It can process English, Spanish, and French. She fixed setup problems in the text reading tools; translation is still planned.",
       "desc": "Built PDF and image text extraction and analysis for English, Spanish, and French; resolved OCR model setup errors, with translation still planned.",
-      "claim": "I can develop Python applications that combine OCR and natural language processing to extract and analyze text from PDFs and images.",
+      "claim": "I can develop Python applications that use OCR and natural language processing to extract, analyze, and translate multilingual documents.",
       "fam": [
         "How does the tool read words from a picture?",
         "What changed after you fixed the language model setup?"
@@ -770,7 +776,8 @@ window.FESTIVAL_DATA = {
       "poster": "posters/lucy-blanco.html",
       "linkedin": "",
       "photo": "",
-      "approved": false
+      "approved": false,
+      "posterSource": "final"
     },
     {
       "id": "student-jasmeen-hothi",
@@ -820,7 +827,7 @@ window.FESTIVAL_DATA = {
       "table": 8,
       "plain": "Augustin built a process that collects air-quality readings, cleans them, and shows them on a dashboard, a screen of charts. When a reading came back blank, he treated it as not delivered yet and used a later overlapping run to recover it.",
       "desc": "Built an air-quality data pipeline and dashboard; preserved stored readings when the source returned blanks and recovered values through overlapping runs.",
-      "claim": "I can build a full-stack air-quality application that connects an external data source to backend processing and a user-facing dashboard.",
+      "claim": "I can build and keep running an app that collects, cleans and shares live air-quality data.",
       "fam": [
         "What does the dashboard show about air quality?",
         "How did a later run fill in a blank reading?"
@@ -833,7 +840,8 @@ window.FESTIVAL_DATA = {
       "poster": "posters/augustin-morales.html",
       "linkedin": "",
       "photo": "",
-      "approved": false
+      "approved": false,
+      "posterSource": "final"
     },
     {
       "id": "student-aliyah-mcdowell",
@@ -851,7 +859,7 @@ window.FESTIVAL_DATA = {
       "table": 6,
       "plain": "Aliyah studied the broad basics of computer security for the Security+ certificate. She chose it after finding it in several job listings, then reviewed the questions she missed on practice tests before trying them again.",
       "desc": "Prepared for Security+ across security topics and reviewed missed practice questions against her notes before retesting.",
-      "claim": "I can explain the different facets of cybersecurity and use the known standards to suggest improvements for different security systems.",
+      "claim": "I can understand and explain the different facets of cybersecurity and what makes them important.",
       "fam": [
         "What topics does the Security+ certificate cover?",
         "How did reviewing missed questions change your study plan?"
@@ -863,7 +871,8 @@ window.FESTIVAL_DATA = {
       "poster": "posters/aliyah-mcdowell.html",
       "linkedin": "",
       "photo": "",
-      "approved": false
+      "approved": false,
+      "posterSource": "final"
     },
     {
       "id": "student-andres-naranjo",
@@ -1131,7 +1140,7 @@ window.FESTIVAL_DATA = {
       "table": 1,
       "plain": "Jacob and his research partner compared two ways to score AI answers to estimation questions. The scores gave different rankings of the same models. Jacob is working on combining them into one score and testing whether it improves on either alone.",
       "desc": "Compared accuracy and confidence scores for AI estimates; model rankings changed 78% versus 44% across question sets, motivating a combined score.",
-      "claim": "I can combine two measurements of quality that disagree into one score, test statistically whether it is better than either one alone.",
+      "claim": "We can combine two measurements of quality that disagree into one score, test statistically whether it is really better than either one alone, and automate that check so it reruns on new models and datasets.",
       "fam": [
         "What makes the two scores rank the same AI answers differently?",
         "What would the combined score show that one score misses?"
@@ -1141,10 +1150,11 @@ window.FESTIVAL_DATA = {
         "d": "Why use the Winkler interval score instead of a right-or-wrong calibration measure?",
         "x": "How did the nature of estimation questions change the scoring method?"
       },
-      "poster": "posters/shannyn-cabi.html",
+      "poster": "posters/jacob-banducci.html",
       "linkedin": "",
       "photo": "",
-      "approved": false
+      "approved": false,
+      "posterSource": "final"
     },
     {
       "id": "student-tanner-butler",
@@ -1160,7 +1170,7 @@ window.FESTIVAL_DATA = {
       "table": 3,
       "plain": "Tanner studied how cloud services work together to run an application. He is preparing for the AWS Solutions Architect exam and plans to show an architecture diagram that weighs speed, cost, security, and growth.",
       "desc": "Studied AWS architecture, networking, storage, databases, security, and scalability; an application architecture diagram remains planned.",
-      "claim": "I can evaluate technical requirements and design secure, scalable, and cost-effective cloud solutions using AWS services.",
+      "claim": "I can evaluate cloud architecture choices and explain how they affect security, reliability, performance and cost.",
       "fam": [
         "What would your architecture diagram help someone understand?",
         "How do you choose between two cloud services?"
@@ -1172,7 +1182,8 @@ window.FESTIVAL_DATA = {
       "poster": "posters/tanner-butler.html",
       "linkedin": "",
       "photo": "",
-      "approved": false
+      "approved": false,
+      "posterSource": "final"
     },
     {
       "id": "student-neil-cabanilla",
@@ -1190,7 +1201,7 @@ window.FESTIVAL_DATA = {
       "table": 3,
       "plain": "Neil changed a game screen so players can see achievements they have earned and ones still locked. Printable certificates work, but the achievements and certificate name are still fixed in the code. He plans to connect them to each player's progress.",
       "desc": "Built an earned-and-locked achievement modal and printable certificates for DisceRNA; player-specific progress and certificate names remain unfinished.",
-      "claim": "I can turn a hardcoded feature in an existing application into a personalized feature by connecting it to saved user data",
+      "claim": "I worked on achievements and part of the settings modal in DisceRNA.",
       "fam": [
         "How can a player tell which achievements are still locked?",
         "What must happen before certificates show a player's own name?"
@@ -1200,7 +1211,8 @@ window.FESTIVAL_DATA = {
       "poster": "posters/neil-cabanilla.html",
       "linkedin": "",
       "photo": "",
-      "approved": false
+      "approved": false,
+      "posterSource": "final"
     },
     {
       "id": "student-daniel-everman",
@@ -1234,7 +1246,8 @@ window.FESTIVAL_DATA = {
       "poster": "posters/daniel-everman.html",
       "linkedin": "",
       "photo": "",
-      "approved": false
+      "approved": false,
+      "posterSource": "final"
     },
     {
       "id": "student-shannyn-cabi",
@@ -1254,7 +1267,7 @@ window.FESTIVAL_DATA = {
       "table": 1,
       "plain": "Shannyn and her research partner compared two scores for AI estimates. One measures how close an answer is; the other checks whether its stated range contains the answer. Their results showed that the scores tell different stories about the same models.",
       "desc": "Compared accuracy and confidence scores across three AI models and about 1,500 questions; model rankings shifted at different rates under the two scores.",
-      "claim": "I can combine two measurements of quality that disagree into one score, test statistically whether it is better than either one alone.",
+      "claim": "We can combine two measurements of quality that disagree into one score, test statistically whether it is really better than either one alone, and automate that check so it reruns on new models and datasets.",
       "fam": [
         "What do the two scores say about the same AI answers?",
         "What makes the model rankings change between question sets?"
@@ -1267,7 +1280,8 @@ window.FESTIVAL_DATA = {
       "poster": "posters/shannyn-cabi.html",
       "linkedin": "",
       "photo": "",
-      "approved": false
+      "approved": false,
+      "posterSource": "final"
     },
     {
       "id": "student-ethan-ayaay",
@@ -1590,7 +1604,7 @@ window.FESTIVAL_DATA = {
     {
       "id": "student-chris-rensel-smith",
       "name": "Chris Rensel-Smith",
-      "project": "A short game built from connected systems",
+      "project": "Potion Island",
       "cat": "games",
       "work": ["games"],
       "how": [],
@@ -1598,7 +1612,7 @@ window.FESTIVAL_DATA = {
       "table": 5,
       "plain": "Chris is making a short game in Unity. He says the individual systems exist, and he is working to make them interact so visitors can play a complete slice.",
       "desc": "Reported building individual Unity game systems; their integration and a playable demonstration remain to be shown.",
-      "claim": "I can create multiple systems in a game and link them together into a fun experience.",
+      "claim": "I can create separate systems and merge them together to create a game that is fun to play.",
       "fam": ["What systems have you built for the game?", "What happens when two systems interact?"],
       "pro": "What playable test shows that the systems work together as one game?",
       "lens": {"d": "Why use Unity rather than another engine, and how did that choice affect integration?"},
@@ -1606,12 +1620,12 @@ window.FESTIVAL_DATA = {
       "linkedin": "",
       "photo": "",
       "approved": false,
-      "placeholder": true
+      "posterSource": "version1"
     },
     {
       "id": "student-charles-stremel",
       "name": "Charles Stremel",
-      "project": "Decoding embedded-device management traffic",
+      "project": "Zephyr MCUmgr SMP Wireshark decoder",
       "cat": "security",
       "work": ["security"],
       "how": ["field"],
@@ -1619,7 +1633,7 @@ window.FESTIVAL_DATA = {
       "table": 1,
       "plain": "Charles is building a Wireshark add-on that reads messages sent to manage small devices. He reports a first outline of the decoder and still needs to test it with recorded messages.",
       "desc": "Developing a Lua decoder for Zephyr device-management messages; packet-capture validation and a device demonstration remain planned.",
-      "claim": "I know how to compare an SMP packet with Zephyr’s specification and decode its header in Wireshark.",
+      "claim": "I can check Zephyr MCUmgr SMP packets against the protocol specification and decode them in Wireshark. In an isolated QEMU lab, I can trace an authorized management operation, show its effect on the device, and document how to restore the system.",
       "fam": ["What can your decoder show about a device message?", "How will you know it read a packet correctly?"],
       "pro": "Which sample captures and expected fields will validate the decoder against Zephyr’s SMP specification?",
       "lens": {"d": "Why build a Wireshark decoder instead of a Python parser or general system-setup project?"},
@@ -1627,7 +1641,7 @@ window.FESTIVAL_DATA = {
       "linkedin": "",
       "photo": "",
       "approved": false,
-      "placeholder": true
+      "posterSource": "version1"
     },
     {
       "id": "student-kevin-crapo",

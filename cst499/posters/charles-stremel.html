@@ -1,55 +1,183 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Charles Stremel · Temporary Poster</title><style>
-:root{--blue:#31456b;--ocean:#6b92b6;--ink:#14283c;--muted:#536377;--line:#d5dce5;--pale:#eef2f8;--amber:#a96c00}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Charles Stremel · Interactive Poster</title>
+<style>
+:root{
+  --page:#E9EDF1; --paper:#FFFFFF; --ink:#14283C; --muted:#5A6878; --rule:#D5DCE3;
+  --route:#1E7C8A; --route-soft:#E3F1F3; --detour:#C98A00; --detour-soft:#FBF1D9;
+  --sans:"Archivo","Helvetica Neue",Arial,sans-serif; --serif:"Source Serif 4",Georgia,serif;
+}
+body.b{ --route:#5B4A9A; --route-soft:#ECE8F6; }
+body.t{ --route:#4A5866; --route-soft:#EEF1F4; }
+.hint{font-style:italic;color:var(--muted);margin:0;font-family:var(--serif);font-size:15px}
+body.t .claim .big{font-weight:600;font-style:italic;font-stretch:105%}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:#e9edf1;color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.48}
-a{color:var(--blue);text-underline-offset:3px}
-.poster{max-width:1180px;margin:22px auto 40px;background:#fff;border:12px solid #1d2733;border-radius:16px;box-shadow:0 12px 28px #14283c1a;overflow:hidden}
-.mast{padding:24px 34px 22px;border-bottom:1px solid var(--line)}
-.mast-top{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
-.eyebrow{margin:0;color:var(--muted);font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
-.draft{margin:0;border:1px solid var(--blue);border-radius:999px;padding:4px 10px;color:var(--blue);font-size:12px;font-weight:700}
-h1{font-size:clamp(22px,2.5vw,32px);line-height:1.15;margin:14px 0 3px}
-.project{font-size:16px;color:var(--muted);margin:0}
-.claim{background:var(--blue);color:#fff;padding:30px 34px 34px}
-.label{margin:0 0 10px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
-.claim h2{max-width:33ch;font-size:clamp(23px,3vw,38px);line-height:1.18;margin:0;overflow-wrap:anywhere}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:26px 34px}
-.card{min-width:0;border:2px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:12px;overflow-wrap:anywhere}
-.card:first-child{border-color:var(--blue)}
-.card:last-child{border-style:dashed;border-color:var(--amber)}
-.card .step{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--blue)}
-.card:last-child .step{color:var(--amber)}
-.card h3{font-size:19px;line-height:1.25;margin:0}
-.card p{margin:0;font-size:15px}
-.evidence{margin-top:auto;border-top:1px solid var(--line);padding-top:12px}
-.evidence strong{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-.evidence p{margin:5px 0 0}
-.evidence a{display:inline-block;margin-top:9px;font-weight:700}
-.status{border-top:1px solid var(--line);background:var(--pale);padding:18px 34px}
-.status h2{font-size:14px;margin:0 0 5px}
-.status p{margin:0;font-size:15px}
-.source-note{padding:15px 34px;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
-@media(max-width:760px){
- body{background:#fff}
- .poster{border:0;border-radius:0;box-shadow:none;margin:0}
- .mast{padding:20px}
- .claim{padding:24px 20px}
- .claim h2{font-size:clamp(22px,6vw,29px)}
- .cards{grid-template-columns:1fr;padding:20px;gap:12px}
- .card{padding:18px}
- .status{padding:18px 20px}
- .source-note{padding:16px 20px}
+body{background:var(--page);color:var(--ink);font-family:var(--serif);line-height:1.45}
+.top{max-width:1180px;margin:0 auto;padding:24px 16px 4px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+.top h1{font-family:var(--sans);font-stretch:110%;font-size:21px;margin:0 0 4px}
+.top p{margin:0;color:var(--muted);font-size:14.5px;max-width:68ch}
+.switch{display:flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:#fff}
+.switch button{font-family:var(--sans);font-size:14px;border:0;background:#fff;color:var(--ink);padding:9px 14px;cursor:pointer}
+.switch button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.switch button:focus-visible,.card:focus-visible,.close:focus-visible{outline:3px solid #F2B705;outline-offset:2px}
+
+/* laptop */
+.laptop{max-width:1180px;margin:14px auto 0;padding:0 16px}
+.bezel{background:#1D2733;border-radius:16px 16px 6px 6px;padding:14px}
+.screen{position:relative;aspect-ratio:16/10;background:var(--paper);border-radius:4px;overflow:hidden;display:grid;grid-template-rows:auto auto 1fr auto}
+.title{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:1.4% 4%;border-bottom:1px solid var(--rule);font-family:var(--sans)}
+.inst{display:flex;align-items:center;gap:14px;min-width:0}
+.logo{height:clamp(40px,4.6vw,58px);width:auto;display:block}
+.logo-slot{height:clamp(30px,3.6vw,46px);aspect-ratio:2.6;border:1.5px dashed var(--rule);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted)}
+.inst p{margin:0;line-height:1.25}
+.inst .school{font-weight:700;font-size:clamp(12px,1.25vw,15px)}
+.inst .degree{color:var(--muted);font-size:clamp(11px,1.1vw,14px)}
+.person{text-align:right}
+.slot{display:block;min-width:13em;border-bottom:1.5px dashed var(--muted);color:var(--muted);padding:1px 0 2px}
+.slot.name{font-weight:700;font-size:clamp(13px,1.4vw,17px);color:var(--ink)}
+.slot.conc{font-size:clamp(11px,1.1vw,14px);margin-top:4px}
+.base{height:14px;margin:0 -2%;background:#C3CBD4;border-radius:0 0 14px 14px}
+
+/* app */
+.claim{background:var(--route);color:#fff;padding:3.2% 4% 2.6%}
+.claim p{margin:0}
+.claim .big{font-family:var(--sans);font-stretch:118%;font-weight:750;font-size:clamp(20px,2.9vw,34px);line-height:1.14;max-width:30ch}
+.claim .who{font-family:var(--sans);font-size:clamp(11px,1.1vw,14px);opacity:.85;margin-top:10px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2%;padding:2.6% 4%;align-content:center;position:relative}
+.cards::before{content:"";position:absolute;left:4%;right:4%;top:50%;border-top:4px solid var(--route);opacity:.25}
+.card{position:relative;text-align:left;font:inherit;color:inherit;background:#fff;border:2px solid var(--rule);border-radius:8px;padding:6% 7% 7%;cursor:pointer;display:flex;flex-direction:column;gap:10px;min-height:100%}
+.card:hover{border-color:var(--route)}
+.card .step{font-family:var(--sans);font-size:clamp(11px,1vw,13px);font-weight:600;color:var(--route)}
+.card.work{border-color:var(--route);border-width:3px}
+.card.work .step{color:var(--route)}
+.term{margin:0;background:#14283C;color:#E8EEF3;border-radius:6px;padding:12px 14px;font-size:13px;line-height:1.6;overflow-x:auto;white-space:pre}
+.term .c{color:#9FB2C3}.term .f{color:#FF8A80}.term .p{color:#8FE3A7}
+.pk{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+.pk th,.pk td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--rule)}
+.pk th{color:var(--muted);font-weight:600}
+.pk tr.hl td{background:#FFF3C4}
+.note{margin:10px 0 0;font-family:var(--serif);font-size:15px}
+.turns .chk{border-left:4px solid var(--route)}
+.card.obstacle{border-style:dashed;border-color:var(--detour)}
+.card.obstacle .step{color:#8A5E00}
+.card .line{font-family:var(--sans);font-stretch:105%;font-weight:700;font-size:clamp(14px,1.5vw,19px);line-height:1.22;margin:0}
+.card .sub{margin:0;font-size:clamp(13px,1.25vw,15.5px);line-height:1.35;color:var(--ink)}
+.card .sub b{font-family:var(--sans);font-weight:600;color:var(--muted)}
+.card .open{margin-top:auto;font-family:var(--sans);font-size:clamp(11px,1vw,13px);color:var(--muted)}
+.now{border-top:1px solid var(--rule);background:#F6F8FA;padding:1.6% 4%;font-family:var(--sans);font-size:clamp(12px,1.15vw,15px)}
+.now b{color:var(--route)}
+
+/* evidence panel */
+.panel{position:absolute;inset:0;background:rgba(20,40,60,.35);display:none;align-items:stretch;justify-content:flex-end}
+.panel.on{display:flex}
+.sheet{width:min(58%,640px);background:#fff;height:100%;overflow:auto;padding:3.4% 4% 4%;box-shadow:-8px 0 24px rgba(20,40,60,.18);animation:in .22s ease-out}
+@keyframes in{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.sheet{animation:none}}
+.sheet h2{font-family:var(--sans);font-stretch:105%;font-size:clamp(17px,1.8vw,22px);line-height:1.2;margin:0 0 14px;padding-right:40px}
+.close{position:absolute;top:14px;right:16px;font-family:var(--sans);font-size:14px;border:1px solid var(--rule);background:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+.ev{background:var(--route-soft);border-radius:6px;padding:14px 16px;font-family:var(--sans);font-size:14px}
+.ev.d{background:var(--detour-soft)}
+.cap{display:block;color:var(--muted);font-size:12.5px;margin-top:8px}
+.facts{margin:16px 0 0;display:grid;gap:12px}
+.facts dt{font-family:var(--sans);font-size:12.5px;font-weight:600;color:var(--muted)}
+.facts dd{margin:2px 0 0;font-size:15.5px}
+.turns{display:grid;gap:8px;margin-top:4px}
+.turns div{border-radius:6px;padding:8px 11px;font-size:14.5px}
+.turns .got{background:#F2F4F6;color:var(--muted)}
+.turns .me{background:var(--route-soft)}
+.turns span{display:block;font-family:var(--sans);font-size:11.5px;font-weight:600;color:var(--muted)}
+
+/* evidence widgets */
+.tally{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;max-width:300px}
+.tally i{aspect-ratio:1;border-radius:50%;background:#fff;border:1px solid var(--rule)}
+.tally i.on{background:var(--route);border-color:var(--route)}
+.runs{display:grid;grid-template-columns:70px 1fr;gap:8px 10px;align-items:center}
+.bar{height:16px;border-radius:2px;display:flex;overflow:hidden}
+.fail{background:#C2453A}.pass{background:#2E8B57}
+.quote{font-family:var(--serif);font-style:italic;font-size:16px;margin:0}
+.hbars{display:grid;grid-template-columns:80px 1fr 28px;gap:8px 10px;align-items:center}
+.track{height:14px;background:#fff;border-radius:2px}.fill{height:100%;background:var(--route);border-radius:2px}
+.lab{display:flex;gap:8px;flex-wrap:wrap;align-items:center;border:2px dashed var(--route);border-radius:6px;padding:10px}
+.lab span{background:#fff;border:1px solid var(--rule);border-radius:4px;padding:6px 10px;font-weight:600}
+.ev svg{width:100%;height:auto;display:block}
+
+.notes{max-width:1180px;margin:22px auto 40px;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.notes div{background:#fff;border-radius:6px;padding:14px 16px;font-size:14.5px}
+.notes h3{font-family:var(--sans);font-size:14px;margin:0 0 4px}
+.notes p{margin:0;color:var(--muted)}
+
+@media (max-width:760px){
+  .bezel{padding:6px;border-radius:10px}
+  .base{display:none}
+  .screen{aspect-ratio:auto}
+  .cards{grid-template-columns:1fr;gap:10px}
+  .cards::before{display:none}
+  .sheet{width:100%}
 }
 
-.missing{margin:14px 0 0;color:#704b04;font-size:13px;font-weight:700}
+[contenteditable]:focus{outline:2px solid #15647a;outline-offset:3px}
+dialog.panel{position:fixed;inset:0;width:min(900px,95vw);height:85vh;max-width:95vw;border:0;padding:0;background:transparent}
+dialog.panel[open]{display:block}dialog::backdrop{background:#0008}
+dialog .sheet{width:100%;max-width:none;height:100%;overflow:auto}
+.editor{max-width:1180px;margin:16px auto;padding:0 16px}.editor button,.editor a{margin-right:12px}
+.evidence-link{width:100%;font:inherit} [contenteditable]{overflow-wrap:anywhere}
+@media print{.editor{display:none}}
+.feedback-note{margin:10px 0 0;padding:10px 14px;border-left:4px solid #C98A00;background:#FBF1D9;color:#14283C;font-size:14.5px;line-height:1.45;max-width:72ch}
+.feedback-note a{color:#14283C;margin:0;padding:0;display:inline;min-width:0}
+.feedback-note a::after{content:none}
+.editor .feedback-note{margin:12px 0 14px}
+
+/* Public poster viewer: let the student work use the available screen. */
+.screen{aspect-ratio:auto;min-height:650px;overflow:visible}
+.slot{overflow-wrap:anywhere;border-bottom:0}
+.claim,.card,.sheet{overflow-wrap:anywhere}
+.card .open{min-height:44px;border:1px solid var(--route);border-radius:6px;background:var(--route-soft);color:var(--ink);padding:9px 12px;font-weight:600;cursor:pointer}
+.card.obstacle .open{border-color:var(--detour);background:var(--detour-soft)}
+@media (max-width:760px){
+  body{background:#fff}
+  .laptop{margin:0;padding:0}
+  .bezel{padding:0;background:transparent;border-radius:0}
+  .screen{min-height:0;border-radius:0}
+  .title{flex-wrap:wrap;align-items:flex-start;padding:18px 20px}
+  .person{text-align:left}
+  .slot{min-width:0}
+  .claim{padding:24px 20px}
+  .claim .big{font-size:clamp(22px,6vw,28px)}
+  .cards{padding:20px;gap:12px}
+  .card{padding:18px;gap:9px}
+  .card .line{font-size:17px}
+  .card .sub{font-size:15px}
+  .now{padding:16px 20px}
+  dialog.panel{inset:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0}
+  dialog .sheet{padding:26px 20px}
+}
+
+
 </style></head><body>
-<main class="poster">
-<header class="mast"><div class="mast-top"><p class="eyebrow">CST499 · Capstone Festival</p><p class="draft">Generated by AI — yet to be reviewed by Charles Stremel.</p></div><h1>Charles Stremel</h1><p class="project">Decoding embedded-device management traffic</p><p class="missing">No Poster Version 1 submitted · Temporary page from earlier coursework</p></header>
-<section class="claim" aria-label="Proposed claim"><p class="label">Proposed claim from an earlier assignment</p><h2>I know how to compare an SMP packet with Zephyr’s specification and decode its header in Wireshark.</h2></section>
-<section class="cards" aria-label="The work, decision, and obstacle"><article class="card"><span class="step">The work</span><h3>A Wireshark decoder for SMP</h3><p>Charles is building a Lua dissector to show fields in Zephyr MCUmgr Simple Management Protocol packets. His earlier claim submission says he had a dissector skeleton and was comparing it with the specification.</p><div class="evidence"><strong>Student-reported progress</strong><p>No finished capture, decoded packet screenshot, or working decoder is attached to this temporary page.</p></div></article><article class="card"><span class="step">Decision</span><h3>Make packet behavior visible</h3><p>He chose a Wireshark dissector rather than a general system-setup project. At midterm, he also explained choosing Wireshark over a custom Python packet parser because its filters and visual inspection help explain the traffic.</p><div class="evidence"><strong>Reason in coursework</strong><p>A custom parser might show more programming, but would take time away from analyzing the security question.</p></div></article><article class="card"><span class="step">Obstacle</span><h3>Validate against real traffic</h3><p>Charles planned to compare decoded fields with sample packets, then test against traffic from an isolated Zephyr device and document recovery after an authorized management command.</p><div class="evidence"><strong>Still to show</strong><p>The packet capture, expected fields, device test, and recovery evidence were plans in the earlier submissions.</p></div></article></section>
-<section class="status"><h2>Where it stands</h2><p>The project direction and partial decoder are described in earlier coursework. Charles has not submitted Poster Version 1 or the planned validation evidence here.</p></section>
-<footer class="source-note">Generated by AI — yet to be reviewed by Charles Stremel. This page was assembled from the student's earlier CST499 submissions; it is not a poster the student submitted or approved.</footer>
-</main></body></html>
+<div class="laptop"><div class="bezel"><main class="screen" id="screen"><header class="title"><div class="inst"><div><p class="school">CST499 · Capstone</p><p class="degree">Interactive Poster</p></div></div><div class="person"><span class="slot name" aria-label="Student name">Charles Stremel</span><span class="slot conc" aria-label="Concentration">CYBERSECURITY</span></div></header>
+<section class="claim"><p class="big" aria-label="My claim">I can check Zephyr MCUmgr SMP packets against the protocol specification and decode them in Wireshark. In an isolated QEMU lab, I can trace an authorized management operation, show its effect on the device, and document how to restore the system.</p><p class="who" aria-label="My project">Capstone: Zephyr MCUmgr SMP Wireshark decoder</p></section><section class="cards" aria-label="My poster cards">
+<div class="card work"><span class="step">The work</span><p class="line" aria-label="The work title">Wireshark dissector for Zephyr MCUmgr SMP.<br></p><p class="sub"><b>Why it matters:</b> <span aria-label="The work summary">Embedded-device management traffic is difficult to understand as raw bytes. The dissector makes requests, responses, group IDs, and command IDs visible to people analyzing firmware and device security.&nbsp;<br></span></p><button type="button" data-open="work" class="open">Open the work card</button></div>
+<div class="card decision"><span class="step">Decision</span><p class="line" aria-label="Decision title">A Wireshark Lua dissector instead of a general secure-boot or firmware project.</p><p class="sub"><b>Because:</b> <span aria-label="Decision summary">It is more focused. It demonstrates protocol analysis, systems programming, and is practical for embedded-security.</span></p><button type="button" data-open="decision" class="open">Open the decision card</button></div>
+<div class="card obstacle"><span class="step">Obstacle or open question</span><p class="line" aria-label="Obstacle or open question title">The first MCUmgr QEMU build tried to include MCUboot and failed because the QEMU board lacked a boot partition.</p><p class="sub"><b>What I did or will try:</b> <span aria-label="Obstacle or open question summary">I separated the application from the MCUboot sysbuild, confirmed the Zephyr SDK and QEMU setup, and will rebuild the SMP server without MCUboot before enabling UDP capture.</span></p><button type="button" data-open="obstacle" class="open">Open the obstacle or open question card</button></div>
+</section><p class="now" aria-label="Current status">The Zephyr workspace, West, SDK, and QEMU are installed. QEMU reaches SeaBIOS. The MCUmgr server and Wireshark dissector still need to be built and tested.<br></p></main></div></div>
+<dialog class="panel" id="work" aria-labelledby="work-heading"><div class="sheet"><button type="button" class="close">Close</button><h2 id="work-heading">The work</h2><div class="ev"><h3>Evidence</h3><p><a class="evidence-target" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1B2d2OzbcNEphPqQze7Z1zOsH3fw4_LIi/view?usp=share_link">Open evidence</a></p></div><h3>What I’m still not sure about</h3><p aria-label="The work interpretation">After this screenshot, I updated the build to enable UDP. I'm unsure how it will interact with Wireshark.<br></p><h3>How I worked with AI</h3><p aria-label="AI process">What tools were needed and how to set up the SeaBIOS virtual environment using West.<br></p></div></dialog>
+<dialog class="panel" id="decision" aria-labelledby="decision-heading"><div class="sheet"><button type="button" class="close">Close</button><h2 id="decision-heading">Decision</h2><div class="ev"><h3>Evidence</h3><p><a class="evidence-target" target="_blank" rel="noopener" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZrbqV9S6P9sbGlHM1SnG6s0KXJtjN-prfdW81XYR6jw&amp;s=10">Open evidence</a></p></div><h3>What it cost me</h3><p aria-label="Trade-off">I knew I was interested in Core Boot and low-level operations, but it was too broad of a topic. What I lose from focusing the project on a smaller topic is the wide-reaching scope of understanding and working with boot operations.</p></div></dialog>
+<dialog class="panel" id="obstacle" aria-labelledby="obstacle-heading"><div class="sheet"><button type="button" class="close">Close</button><h2 id="obstacle-heading">Obstacle or open question</h2><div class="ev"><h3>Evidence</h3><p><a class="evidence-target" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1-4b8h89oPNUmcYQHew22lssZ5C_Tp0RH/view?usp=share_link">Open evidence</a></p></div><h3>What it cost me</h3><p aria-label="Trade-off">I no longer have MCUboot-related testing.&nbsp;</p></div></dialog>
+<script>
+(() => {
+  document.querySelectorAll('[data-open]').forEach(button => button.addEventListener('click', () => {
+    const dialog = document.getElementById(button.dataset.open);
+    if (dialog) dialog.showModal();
+  }));
+  document.querySelectorAll('dialog .close').forEach(button => button.addEventListener('click', () => button.closest('dialog').close()));
+  document.querySelectorAll('dialog.panel').forEach(dialog => {
+    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+    const evidence = dialog.querySelector('.ev');
+    if (evidence && evidence.textContent.trim() === 'Evidence') evidence.remove();
+    dialog.querySelectorAll('h3').forEach(heading => {
+      const next = heading.nextElementSibling;
+      if (!next || next.tagName === 'H3') heading.remove();
+    });
+  });
+})();
+</script></body></html>
