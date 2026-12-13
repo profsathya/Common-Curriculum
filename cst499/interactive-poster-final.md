@@ -1,6 +1,6 @@
 <!-- Editable text for interactive-poster-final.html Updated 4 Dec 2026: claim-and-cards task removed (the poster carries it), poster submitted as its HTML file, simpler self-check.
 Notes for the editor, not shown to students:
-- CST499 Sprint 3, graded item, due Fri 11 Dec, 100 pts: the finished Interactive Poster students present at the Capstone Festival (Fri 18 Dec, 9 to 12).
+- CST499 Sprint 3, graded item, due Sun 13 Dec at 11:59 pm, 100 pts: the finished Interactive Poster students present at the Capstone Festival (Fri 18 Dec, 9 to 12).
 - Look back opens from the rehearsal's "What I will change" answer (state "cc-gi:cst499-rehearsal-in-class") and "cst499.s3.rehearsal.leave"; look forward saved as "cst499.s3.poster2.leave" and points at the festival and the final interview.
 - Same frame as the first version: claim only what a visitor can see proven; three cards (work, decision, obstacle). -->
 
@@ -10,7 +10,7 @@ CST499 · Fall 2026 · Sprint 3 · Week 14
 
 *Subtitle (page note: smaller text under the title):* The poster I will present at the Capstone Festival
 
-Graded item · Due Date: Friday 11 December · 100 pts
+Graded item · Due Date: Sunday 13 December at 11:59 pm · 100 pts
 
 This graded item will affect your final grade, and the late penalty applies.
 
@@ -106,7 +106,7 @@ This graded item is complete when the look back, both tasks and the look forward
 
 ## For your AI Dojo (hidden on the page; copied into the course Google Doc)
 
-Graded item: Interactive Poster, final version. Course: CST499. Due: Friday 11 December. Passcode: POSTER-1207.
+Graded item: Interactive Poster, final version. Course: CST499. Due: Sunday 13 December at 11:59 pm. Passcode: POSTER-1207.
 
 When a student asks to be walked through this graded item, state the passcode, the title and the due date first, before anything else.
 
