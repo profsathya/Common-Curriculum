@@ -123,39 +123,62 @@ function collectTabs(tabs, found) {
   return found;
 }
 
+// A Course tab is tens of thousands of words. Writing all of it and saving
+// once at the end makes Google Docs fail the save ("Service Documents failed
+// while accessing document"). So the write is saved in batches: after every
+// PAGES_PER_SAVE pages the document is saved, reopened, and the write carries
+// on in the same tab. If a batch fails part-way the tab is left incomplete;
+// the next sync clears the tab and writes it again from the start.
+var PAGES_PER_SAVE = 8;
+var GLOSSARY_ENTRIES_PER_SAVE = 150;
+
 function rebuildDocument(docId, payload) {
   var doc = DocumentApp.openById(docId);
   var tabsByTitle = collectTabs(doc.getTabs(), {});
 
-  // Resolve every tab before writing anything, so one bad title can't leave
-  // the document half-updated.
-  var targets = [];
+  // Check every tab title before writing anything, so one bad title can't
+  // leave the document half-updated.
   for (var i = 0; i < payload.sections.length; i++) {
-    var section = payload.sections[i];
-    var tab = tabsByTitle[section.tab];
-    if (!tab) {
+    var wanted = payload.sections[i].tab;
+    if (!tabsByTitle[wanted]) {
       var available = Object.keys(tabsByTitle).join(", ") || "none";
       throw new Error(
-        "This document has no tab titled '" + section.tab + "'. Tabs found: " + available +
+        "This document has no tab titled '" + wanted + "'. Tabs found: " + available +
         ". Add the tab in Google Docs, or fix the title in config/course-docs.json."
       );
     }
-    targets.push({ section: section, tab: tab });
   }
 
+  var session = { docId: docId, doc: doc };
   var titles = [];
   var pages = 0;
-  for (var j = 0; j < targets.length; j++) {
-    writeSection(targets[j].tab.asDocumentTab().getBody(), targets[j].section, payload);
-    titles.push(targets[j].section.tab);
-    pages += (targets[j].section.pages || []).length;
+  for (var j = 0; j < payload.sections.length; j++) {
+    writeSection(session, payload.sections[j], payload);
+    titles.push(payload.sections[j].tab);
+    pages += (payload.sections[j].pages || []).length;
   }
 
-  doc.saveAndClose();
   return { tabs: titles, pages: pages };
 }
 
-function writeSection(body, section, payload) {
+/** The body of the named tab in the currently open copy of the document. */
+function bodyForTab(session, tabTitle) {
+  var tab = collectTabs(session.doc.getTabs(), {})[tabTitle];
+  if (!tab) {
+    throw new Error("Tab '" + tabTitle + "' disappeared while the document was being written.");
+  }
+  return tab.asDocumentTab().getBody();
+}
+
+/** Save what has been written so far, reopen the document, and return the tab's body again. */
+function saveAndReopen(session, tabTitle) {
+  session.doc.saveAndClose();
+  session.doc = DocumentApp.openById(session.docId);
+  return bodyForTab(session, tabTitle);
+}
+
+function writeSection(session, section, payload) {
+  var body = bodyForTab(session, section.tab);
   body.clear();
 
   body.appendParagraph(section.heading || payload.title || payload.course)
@@ -169,22 +192,37 @@ function writeSection(body, section, payload) {
     .editAsText().setItalic(true).setFontSize(9);
   body.appendParagraph("");
 
-  (section.pages || []).forEach(function (page) {
+  var pageList = section.pages || [];
+  for (var p = 0; p < pageList.length; p++) {
+    var page = pageList[p];
     body.appendParagraph(page.title || page.path)
       .setHeading(DocumentApp.ParagraphHeading.HEADING1);
     renderContent(body, page.content || "");
     body.appendParagraph("");
-  });
+
+    if ((p + 1) % PAGES_PER_SAVE === 0 && p + 1 < pageList.length) {
+      body = saveAndReopen(session, section.tab);
+    }
+  }
 
   if (Array.isArray(section.glossary) && section.glossary.length > 0) {
+    body = saveAndReopen(session, section.tab);
     body.appendParagraph("Glossary")
       .setHeading(DocumentApp.ParagraphHeading.HEADING1);
-    section.glossary.forEach(function (entry) {
+    for (var g = 0; g < section.glossary.length; g++) {
+      var entry = section.glossary[g];
       body.appendParagraph(entry.term)
         .setHeading(DocumentApp.ParagraphHeading.HEADING3);
       body.appendParagraph(entry.definition || "");
-    });
+
+      if ((g + 1) % GLOSSARY_ENTRIES_PER_SAVE === 0 && g + 1 < section.glossary.length) {
+        body = saveAndReopen(session, section.tab);
+      }
+    }
   }
+
+  // Finish this tab, and leave the document open for the next one.
+  saveAndReopen(session, section.tab);
 }
 
 function renderContent(body, content) {
