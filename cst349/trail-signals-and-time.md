@@ -8,6 +8,8 @@ Editable companion to `trail-signals-and-time.html`. Edit the student-facing wor
 
 Shape (v2 backward chain, 16 Nov 2026; revised 18 Nov 2026 from Nancy's review): six boxes that run backward from a role the student wants to the next 30 days and the next 7 days, then a short check-in interview that walks the chain forward. In Boxes 2 to 4 the student writes a first answer, makes one quick guess, sees one finding from a recent study, and updates the answer. The numbers and sources sit behind a "See the numbers and where they come from" expander. Reviewer shortcut: press **Open all boxes** at the top right, or add `?unlock=1` to the URL.
 
+What changed on 12 Dec 2026 (Nancy's second review, wording only): the italics in the title are removed; the Box 1 line about My Sprint 3 report says what to do if the student does not remember it; Another Tech Path says the student enters their own role; the line at the top of Boxes 2 to 4 says the student is imagining a path that has not happened yet; "Make the offer" is now "Make your choice and explain it".
+
 What changed on 3 Dec 2026: Box 1 and the 7-day step in Box 5 each point the student to their My Sprint 3 report (winter break goal, first step before 18 December), which they can keep, revise or replace.
 
 What changed on 26 Nov 2026: in Box 2 the quick guess is replaced by a short scenario in which the student is the hiring manager choosing between two finalists, Morgan and Jamie. The Veracode numbers moved behind a wondering question. Boxes 3 and 4 keep their quick guess.
@@ -40,14 +42,14 @@ We want what you do this week to connect to the role you want after graduation. 
 
 ## Box 1 - Imagine Day 1 in a role you genuinely want
 
-If you have not settled on a role, choose one to explore today. You can come back and change it. You have set goals in this course before, most recently the winter break goal in My Sprint 3 report. You can open that submission on Canvas and build on it here, or start from a different role.
+If you have not settled on a role, choose one to explore today. You can come back and change it. You have set goals in this course before, most recently the winter break goal in My Sprint 3 report, which was due 30 November. You can open that submission on Canvas and build on it here. If you do not remember it, you can start from a different role, because this trail does not depend on that report.
 
 **How each box works:** you start at the day you are aiming for and work backward to this week. In Boxes 2 to 4 you do the same three things:
 - Write your first answer.
 - See what one recent study found.
 - Keep your answer or revise it, and say why.
 
-1. **Which path is this role in?** Software Engineering · Cybersecurity & Networking · Data Science & Analytics · Game Development · Another Tech Path (with a box to specify it).
+1. **Which path is this role in?** Software Engineering · Cybersecurity & Networking · Data Science & Analytics · Game Development · Another Tech Path (under its name: Any role not in the other four, such as IT systems, UX / product design, hardware / embedded, tech PM or research. You enter your role after you choose this. Once chosen, a box appears: Enter the role or path you want to explore:).
 2. **Roughly how far from today is that Day 1?** A 6-month plan and a 2-year plan need different steps, so pick the one closest to your situation. (About 6 months out · About 1 year out · About 2+ years out)
 3. **Write one sentence describing your Day 1.** Describe the role, the kind of organization or team, and the real problem you are helping them with.
 
@@ -86,9 +88,9 @@ Shown while the box holds an example that has not been changed (Box 2 stays clos
 
 ## Box 2 - What convinced the hiring manager to pick you over other finalists?
 
-(Page note: Box 2 is split into steps, so its bands carry no number. Step 2, "Now sit on the other side of the table", is in two parts, each starting with a band across the page: "Ask your three questions" (under the step heading: the scene, the two claims and the five questions) and "Choose your finalist" (above "Make the offer", with the questions under it and the study button). "Choose your finalist" appears after three questions are asked. Steps 1, 3 and 4 are one part each and have no band.)
+(Page note: Box 2 is split into steps, so its bands carry no number. Step 2, "Now sit on the other side of the table", is in two parts, each starting with a band across the page: "Ask your three questions" (under the step heading: the scene, the two claims and the five questions) and "Choose your finalist" (above "Make your choice and explain it", with the questions under it and the study button). "Choose your finalist" appears after three questions are asked. Steps 1, 3 and 4 are one part each and have no band.)
 
-You are looking back from Day 1. Answer as the person who got there. (Page note: the same line is at the top of Boxes 3 and 4.)
+You are imagining this path, because it has not happened yet. Picture yourself on Day 1 and answer as the person who got there. Work you have already done can be part of your answer. (Page note: the same line is at the top of Boxes 3 and 4.)
 
 **1. Write your first answer.** Go back to the week the hiring team chose you over the other candidates. What do you think mattered most to them?
 - Several working projects or demos I built
@@ -131,7 +133,7 @@ Both finalists claim the same three things. You have time for three questions. C
    - **Morgan:** "Nothing I can think of. I am confident in it."
    - **Jamie:** "Two people taking the last seat in the same second, and what happens when the email to the next person fails."
 
-**Make the offer** (Page note: appears once three questions have been asked.)
+**Make your choice and explain it** (Page note: appears once three questions have been asked.)
 
 **Which finalist gets the job?** Morgan · Jamie
 
