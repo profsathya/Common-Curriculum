@@ -1,0 +1,638 @@
+{
+  "timestamp_utc": "2026-11-01T02:45:49.313628+00:00",
+  "validation_scope": "Editor compilation and structural inspection only",
+  "saved_assets": [],
+  "started_pie": false,
+  "checks": [
+    {
+      "name": "Native class is loaded: EntityAIAdapterComponent",
+      "passed": true,
+      "evidence": "/Script/SuburbiaAI.EntityAIAdapterComponent"
+    },
+    {
+      "name": "Native class is loaded: EntityEvidenceComponent",
+      "passed": true,
+      "evidence": "/Script/SuburbiaAI.EntityEvidenceComponent"
+    },
+    {
+      "name": "Native class is loaded: EntityPerceptionTuning",
+      "passed": true,
+      "evidence": "/Script/SuburbiaAI.EntityPerceptionTuning"
+    },
+    {
+      "name": "Native class is loaded: EntityDecisionComponent",
+      "passed": true,
+      "evidence": "/Script/SuburbiaAI.EntityDecisionComponent"
+    },
+    {
+      "name": "Asset exists: /Game/AI/BP_AI_Controller",
+      "passed": true
+    },
+    {
+      "name": "Asset exists: /Game/AI/EntityRevamp/BP_ER_Controller",
+      "passed": true
+    },
+    {
+      "name": "Asset exists: /Game/AI/BP_AI",
+      "passed": true
+    },
+    {
+      "name": "Entity pawn uses the upgraded controller",
+      "passed": true,
+      "evidence": "/Game/AI/EntityRevamp/BP_ER_Controller.BP_ER_Controller_C"
+    },
+    {
+      "name": "No game map directly references the retired parent-only controller bootstrap",
+      "passed": true,
+      "evidence": []
+    },
+    {
+      "name": "Asset exists: /Game/AI/EntityRevamp/BT_ER_Entity",
+      "passed": true
+    },
+    {
+      "name": "Asset exists: /Game/AI/EntityRevamp/StateTree/ST_EntityIntent",
+      "passed": true
+    },
+    {
+      "name": "Asset exists: /Game/AI/EntityRevamp/StateTree/DA_EntityPerception",
+      "passed": true
+    },
+    {
+      "name": "Asset exists: /Game/AI/EntityRevamp/BTTask_NV_Travel",
+      "passed": true
+    },
+    {
+      "name": "Asset exists: /Game/AI/EntityRevamp/BT_ER_PickGoal",
+      "passed": true
+    },
+    {
+      "name": "Asset exists: /Game/AI/EntityRevamp/BT_ER_Inspect",
+      "passed": true
+    },
+    {
+      "name": "Blueprint compiles without node messages: BP_AI_Controller",
+      "passed": true,
+      "evidence": []
+    },
+    {
+      "name": "Blueprint compiles without node messages: BP_ER_Controller",
+      "passed": true,
+      "evidence": []
+    },
+    {
+      "name": "Blueprint compiles without node messages: BTTask_NV_Travel",
+      "passed": true,
+      "evidence": []
+    },
+    {
+      "name": "Blueprint compiles without node messages: BT_ER_PickGoal",
+      "passed": true,
+      "evidence": []
+    },
+    {
+      "name": "Blueprint compiles without node messages: BT_ER_Inspect",
+      "passed": true,
+      "evidence": []
+    },
+    {
+      "name": "Perception tuning uses native data-asset type",
+      "passed": true,
+      "evidence": "/Script/SuburbiaAI.EntityPerceptionTuning"
+    },
+    {
+      "name": "Evidence storage has an explicit finite bound",
+      "passed": true,
+      "evidence": 32
+    },
+    {
+      "name": "Intent asset is a native StateTree",
+      "passed": true
+    },
+    {
+      "name": "Native StateTree compiles and is ready to run",
+      "passed": true
+    },
+    {
+      "name": "Active native hearing scoring hook",
+      "passed": true,
+      "evidence": [
+        "AI_HearLocation",
+        "AI_HearLoudNoise",
+        "AcknowledgeHearing",
+        "ClearValue",
+        "ConsiderHearing",
+        "GetSenseClassForStimulus",
+        "InitializeEntityAI",
+        "NI_ApplySelectedNoise",
+        "NI_EnsureNativeAI",
+        "NI_ReceiveScoredNoise",
+        "SetValueAsBool",
+        "SetValueAsVector"
+      ]
+    },
+    {
+      "name": "Legacy hearing cannot bypass scored selection",
+      "passed": true,
+      "evidence": []
+    },
+    {
+      "name": "Parent BeginPlay does not start competing legacy BT",
+      "passed": true,
+      "evidence": [
+        "ClearValue",
+        "SetIgnoreMoveInput",
+        "SetValueAsBool",
+        "SetValueAsString",
+        "UseBlackboard"
+      ]
+    },
+    {
+      "name": "Child bootstraps the retained action-executor BT",
+      "passed": true,
+      "evidence": [
+        "/Game/AI/EntityRevamp/BT_ER_Entity.BT_ER_Entity"
+      ]
+    },
+    {
+      "name": "Native decision hook executes after controller diagnostics",
+      "passed": true,
+      "evidence": [
+        "AI_Maintenance",
+        "AI_UpdateAwareness",
+        "ER_Diagnostics",
+        "ER_UpdateMemory",
+        "ER_UpdateNativeDecision",
+        "RR_Update",
+        "RunBehaviorTree"
+      ]
+    },
+    {
+      "name": "Decision hook invokes EntityAIAdapterComponent.UpdateEntity",
+      "passed": true,
+      "evidence": [
+        "NI_ApplySelectedNoise",
+        "NI_EnsureNativeAI",
+        "PollHearing",
+        "UpdateEntity"
+      ]
+    },
+    {
+      "name": "Stored hearing clues are reconsidered after the sensory snapshot",
+      "passed": true
+    },
+    {
+      "name": "Polling admits clues through the shared acknowledgement path",
+      "passed": true
+    },
+    {
+      "name": "Existing confirmed-target pursuit grace is retained",
+      "passed": true
+    },
+    {
+      "name": "Observed-motion prediction feeds the existing search function",
+      "passed": true
+    },
+    {
+      "name": "Native prediction still goes through navigation projection",
+      "passed": true
+    },
+    {
+      "name": "Prediction retains full-path validation and partial-path rejection",
+      "passed": true
+    },
+    {
+      "name": "Native AI initialization is execution-reachable",
+      "passed": true,
+      "evidence": [
+        "AI_Diagnostics",
+        "AI_GrabPathClear",
+        "AI_HearLocation",
+        "AI_HearLoudNoise",
+        "AI_Maintenance",
+        "AI_PredictLead",
+        "AI_RecoverPath",
+        "AI_SearchPoint",
+        "AI_TouchPlayer",
+        "AI_UpdateAwareness",
+        "AcknowledgeHearing",
+        "ClearValue",
+        "DR_DebugDetails",
+        "DR_Sample",
+        "DR_UpdateAdvisor",
+        "Draw Debug Cone",
+        "DrawDebugSphere",
+        "ER_ConsumeTestNoise",
+        "ER_Diagnostics",
+        "ER_InspectionAbort",
+        "ER_UpdateMemory",
+        "ER_UpdateNativeDecision",
+        "FindPathToLocationSynchronously",
+        "GetAllActorsWithTag",
+        "InitializeEntityAI",
+        "MG_Display",
+        "MG_Update",
+        "NI_ApplySelectedNoise",
+        "NI_EnsureNativeAI",
+        "NI_GetSearchPrediction",
+        "Parent: BeginPlay",
+        "PollHearing",
+        "PrintString",
+        "RR_ClassifyRoom",
+        "RR_ConsiderRoom",
+        "RR_Update",
+        "RestartLogic",
+        "RunBehaviorTree",
+        "SetValueAsBool",
+        "SetValueAsFloat",
+        "SetValueAsObject",
+        "SetValueAsString",
+        "SetValueAsVector",
+        "Sphere Trace By Channel",
+        "StartChokeKill",
+        "StopLogic",
+        "StopMovement",
+        "UnCrouch",
+        "UpdateEntity"
+      ]
+    },
+    {
+      "name": "Behavior-tree executor has a runtime root",
+      "passed": true
+    },
+    {
+      "name": "Behavior-tree executor retains five action branches",
+      "passed": true,
+      "evidence": 5
+    },
+    {
+      "name": "StateTree alone gates action branch ST_Relief",
+      "passed": true,
+      "evidence": {
+        "index": 0,
+        "keys": [
+          "ST_Relief"
+        ],
+        "tasks": [
+          {
+            "class": "/Game/AI/EntityRevamp/BTTask_NV_Travel.BTTask_NV_Travel_C",
+            "logical_goal": "DirectorGoal"
+          },
+          {
+            "class": "/Script/AIModule.BTTask_Wait"
+          }
+        ]
+      }
+    },
+    {
+      "name": "StateTree alone gates action branch ST_Chase",
+      "passed": true,
+      "evidence": {
+        "index": 1,
+        "keys": [
+          "ST_Chase"
+        ],
+        "tasks": [
+          {
+            "class": "/Game/AI/EntityRevamp/BTTask_NV_Travel.BTTask_NV_Travel_C",
+            "logical_goal": "LastSeenLocation"
+          },
+          {
+            "class": "/Script/AIModule.BTTask_Wait"
+          }
+        ]
+      }
+    },
+    {
+      "name": "StateTree alone gates action branch ST_Guide",
+      "passed": true,
+      "evidence": {
+        "index": 2,
+        "keys": [
+          "ST_Guide"
+        ],
+        "tasks": [
+          {
+            "class": "/Game/AI/EntityRevamp/BTTask_NV_Travel.BTTask_NV_Travel_C",
+            "logical_goal": "DirectorGoal"
+          },
+          {
+            "class": "/Script/AIModule.BTTask_Wait"
+          }
+        ]
+      }
+    },
+    {
+      "name": "StateTree alone gates action branch ST_Search",
+      "passed": true,
+      "evidence": {
+        "index": 3,
+        "keys": [
+          "ST_Search"
+        ],
+        "tasks": [
+          {
+            "class": "/Game/AI/EntityRevamp/BT_ER_PickGoal.BT_ER_PickGoal_C"
+          },
+          {
+            "class": "/Game/AI/EntityRevamp/BTTask_NV_Travel.BTTask_NV_Travel_C",
+            "logical_goal": "InvestigationGoal"
+          },
+          {
+            "class": "/Game/AI/EntityRevamp/BT_ER_Inspect.BT_ER_Inspect_C"
+          }
+        ]
+      }
+    },
+    {
+      "name": "StateTree alone gates action branch ST_Patrol",
+      "passed": true,
+      "evidence": {
+        "index": 4,
+        "keys": [
+          "ST_Patrol"
+        ],
+        "tasks": [
+          {
+            "class": "/Game/AI/Tasks/BT_TASK_ROAMAROUND.BT_TASK_ROAMAROUND_C"
+          },
+          {
+            "class": "/Game/AI/EntityRevamp/BTTask_NV_Travel.BTTask_NV_Travel_C",
+            "logical_goal": "PatrolLocation"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Retained single-owner navigation for ST_Relief",
+      "passed": true,
+      "evidence": [
+        {
+          "class": "/Game/AI/EntityRevamp/BTTask_NV_Travel.BTTask_NV_Travel_C",
+          "logical_goal": "DirectorGoal"
+        }
+      ]
+    },
+    {
+      "name": "Retained single-owner navigation for ST_Chase",
+      "passed": true,
+      "evidence": [
+        {
+          "class": "/Game/AI/EntityRevamp/BTTask_NV_Travel.BTTask_NV_Travel_C",
+          "logical_goal": "LastSeenLocation"
+        }
+      ]
+    },
+    {
+      "name": "Retained single-owner navigation for ST_Guide",
+      "passed": true,
+      "evidence": [
+        {
+          "class": "/Game/AI/EntityRevamp/BTTask_NV_Travel.BTTask_NV_Travel_C",
+          "logical_goal": "DirectorGoal"
+        }
+      ]
+    },
+    {
+      "name": "Retained single-owner navigation for ST_Search",
+      "passed": true,
+      "evidence": [
+        {
+          "class": "/Game/AI/EntityRevamp/BTTask_NV_Travel.BTTask_NV_Travel_C",
+          "logical_goal": "InvestigationGoal"
+        }
+      ]
+    },
+    {
+      "name": "Retained single-owner navigation for ST_Patrol",
+      "passed": true,
+      "evidence": [
+        {
+          "class": "/Game/AI/EntityRevamp/BTTask_NV_Travel.BTTask_NV_Travel_C",
+          "logical_goal": "PatrolLocation"
+        }
+      ]
+    },
+    {
+      "name": "Evidence search preserves choose/travel/physical-inspect sequence",
+      "passed": true,
+      "evidence": [
+        "/Game/AI/EntityRevamp/BT_ER_PickGoal.BT_ER_PickGoal_C",
+        "/Game/AI/EntityRevamp/BTTask_NV_Travel.BTTask_NV_Travel_C",
+        "/Game/AI/EntityRevamp/BT_ER_Inspect.BT_ER_Inspect_C"
+      ]
+    },
+    {
+      "name": "Action executor has a Blackboard",
+      "passed": true
+    },
+    {
+      "name": "All StateTree intent gates are Boolean Blackboard keys",
+      "passed": true,
+      "evidence": {
+        "ST_Relief": "BlackboardKeyType_Bool",
+        "ST_Chase": "BlackboardKeyType_Bool",
+        "ST_Guide": "BlackboardKeyType_Bool",
+        "ST_Search": "BlackboardKeyType_Bool",
+        "ST_Patrol": "BlackboardKeyType_Bool"
+      }
+    }
+  ],
+  "blueprints": {
+    "/Game/AI/BP_AI_Controller.BP_AI_Controller": {
+      "compiled": true,
+      "node_messages": []
+    },
+    "/Game/AI/EntityRevamp/BP_ER_Controller.BP_ER_Controller": {
+      "compiled": true,
+      "node_messages": []
+    },
+    "/Game/AI/EntityRevamp/BTTask_NV_Travel.BTTask_NV_Travel": {
+      "compiled": true,
+      "node_messages": []
+    },
+    "/Game/AI/EntityRevamp/BT_ER_PickGoal.BT_ER_PickGoal": {
+      "compiled": true,
+      "node_messages": []
+    },
+    "/Game/AI/EntityRevamp/BT_ER_Inspect.BT_ER_Inspect": {
+      "compiled": true,
+      "node_messages": []
+    }
+  },
+  "assets": {
+    "/Game/AI/BP_AI_Controller": {
+      "exists": true,
+      "class": "/Script/Engine.Blueprint"
+    },
+    "/Game/AI/EntityRevamp/BP_ER_Controller": {
+      "exists": true,
+      "class": "/Script/Engine.Blueprint"
+    },
+    "/Game/AI/BP_AI": {
+      "exists": true,
+      "class": "/Script/Engine.Blueprint"
+    },
+    "/Game/AI/EntityRevamp/BT_ER_Entity": {
+      "exists": true,
+      "class": "/Script/AIModule.BehaviorTree"
+    },
+    "/Game/AI/EntityRevamp/StateTree/ST_EntityIntent": {
+      "exists": true,
+      "class": "/Script/StateTreeModule.StateTree"
+    },
+    "/Game/AI/EntityRevamp/StateTree/DA_EntityPerception": {
+      "exists": true,
+      "class": "/Script/SuburbiaAI.EntityPerceptionTuning"
+    },
+    "/Game/AI/EntityRevamp/BTTask_NV_Travel": {
+      "exists": true,
+      "class": "/Script/Engine.Blueprint"
+    },
+    "/Game/AI/EntityRevamp/BT_ER_PickGoal": {
+      "exists": true,
+      "class": "/Script/Engine.Blueprint"
+    },
+    "/Game/AI/EntityRevamp/BT_ER_Inspect": {
+      "exists": true,
+      "class": "/Script/Engine.Blueprint"
+    }
+  },
+  "warnings": [],
+  "dirty_before_compilation": {
+    "content": [],
+    "maps": []
+  },
+  "perception_tuning": {
+    "recency_weight": 0.5,
+    "distance_weight": 0.30000001192092896,
+    "priority_weight": 0.20000000298023224,
+    "selection_hysteresis": 0.019999999552965164,
+    "maximum_clues": 32,
+    "repeat_window_seconds": 1.5,
+    "repeat_threshold": 3,
+    "prediction_seconds": 1.0,
+    "maximum_prediction_distance": 350.0
+  },
+  "behavior_tree_branches": [
+    {
+      "index": 0,
+      "keys": [
+        "ST_Relief"
+      ],
+      "tasks": [
+        {
+          "class": "/Game/AI/EntityRevamp/BTTask_NV_Travel.BTTask_NV_Travel_C",
+          "logical_goal": "DirectorGoal"
+        },
+        {
+          "class": "/Script/AIModule.BTTask_Wait"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "keys": [
+        "ST_Chase"
+      ],
+      "tasks": [
+        {
+          "class": "/Game/AI/EntityRevamp/BTTask_NV_Travel.BTTask_NV_Travel_C",
+          "logical_goal": "LastSeenLocation"
+        },
+        {
+          "class": "/Script/AIModule.BTTask_Wait"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "keys": [
+        "ST_Guide"
+      ],
+      "tasks": [
+        {
+          "class": "/Game/AI/EntityRevamp/BTTask_NV_Travel.BTTask_NV_Travel_C",
+          "logical_goal": "DirectorGoal"
+        },
+        {
+          "class": "/Script/AIModule.BTTask_Wait"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "keys": [
+        "ST_Search"
+      ],
+      "tasks": [
+        {
+          "class": "/Game/AI/EntityRevamp/BT_ER_PickGoal.BT_ER_PickGoal_C"
+        },
+        {
+          "class": "/Game/AI/EntityRevamp/BTTask_NV_Travel.BTTask_NV_Travel_C",
+          "logical_goal": "InvestigationGoal"
+        },
+        {
+          "class": "/Game/AI/EntityRevamp/BT_ER_Inspect.BT_ER_Inspect_C"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "keys": [
+        "ST_Patrol"
+      ],
+      "tasks": [
+        {
+          "class": "/Game/AI/Tasks/BT_TASK_ROAMAROUND.BT_TASK_ROAMAROUND_C"
+        },
+        {
+          "class": "/Game/AI/EntityRevamp/BTTask_NV_Travel.BTTask_NV_Travel_C",
+          "logical_goal": "PatrolLocation"
+        }
+      ]
+    }
+  ],
+  "blackboard": {
+    "path": "/Game/AI/BD_AI.BD_AI",
+    "keys": {
+      "SelfActor": "BlackboardKeyType_Object",
+      "seeingPlayer": "BlackboardKeyType_Bool",
+      "TargetPlayer": "BlackboardKeyType_Object",
+      "LastSeenLocation": "BlackboardKeyType_Vector",
+      "SearchLocation": "BlackboardKeyType_Vector",
+      "Confidence": "BlackboardKeyType_Float",
+      "RoamLocation": "BlackboardKeyType_Vector",
+      "HasLead": "BlackboardKeyType_Bool",
+      "LastHeardLocation": "BlackboardKeyType_Vector",
+      "LastKnownLocation": "BlackboardKeyType_Vector",
+      "InvestigationGoal": "BlackboardKeyType_Vector",
+      "PathDestination": "BlackboardKeyType_Vector",
+      "State": "BlackboardKeyType_String",
+      "CanHearPlayer": "BlackboardKeyType_Bool",
+      "PatrolLocation": "BlackboardKeyType_Vector",
+      "CanTouchPlayer": "BlackboardKeyType_Bool",
+      "VisualSuspicion": "BlackboardKeyType_Float",
+      "HasConfirmedTarget": "BlackboardKeyType_Bool",
+      "ActiveSense": "BlackboardKeyType_String",
+      "DirectorGoal": "BlackboardKeyType_Vector",
+      "DirectorRelief": "BlackboardKeyType_Bool",
+      "DirectorGuide": "BlackboardKeyType_Bool",
+      "ST_Relief": "BlackboardKeyType_Bool",
+      "ST_Chase": "BlackboardKeyType_Bool",
+      "ST_Guide": "BlackboardKeyType_Bool",
+      "ST_Search": "BlackboardKeyType_Bool",
+      "ST_Patrol": "BlackboardKeyType_Bool",
+      "ST_Suspended": "BlackboardKeyType_Bool"
+    }
+  },
+  "dirty_after_compilation": {
+    "content": [],
+    "maps": []
+  },
+  "dirty_owned_packages": [],
+  "passed": true,
+  "passed_checks": 52,
+  "failed_checks": 0
+}

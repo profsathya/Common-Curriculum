@@ -1,0 +1,138 @@
+#include "DemoParanormalSystem.h"
+#include "Components/LightComponent.h"
+#include "Components/PrimitiveComponent.h"
+#include "Engine/World.h"
+#include "EngineUtils.h"
+#include "GameFramework/PlayerController.h"
+#include "HAL/IConsoleManager.h"
+#include "Materials/MaterialInterface.h"
+#include "ProfilingDebugging/CpuProfilerTrace.h"
+#include "UObject/UnrealType.h"
+
+namespace
+{
+    TAutoConsoleVariable<int32> NativeFilaments(TEXT("suburbia.Performance.NativeFilaments"),1,
+        TEXT("Share fitted bulb visibility updates instead of separate Blueprint ticks. 0 restores authored ticks."));
+    TAutoConsoleVariable<int32> InteriorActivity(TEXT("suburbia.Performance.InteriorActivity"),1,
+        TEXT("Suspend distant unseen decorative fan updates; preserves actors, lights, collision and save references."));
+    UObject* Ref(const UObject* Object,FName Name)
+    {
+        const auto* Property=Object?FindFProperty<FObjectPropertyBase>(Object->GetClass(),Name):nullptr;
+        return Property?Property->GetObjectPropertyValue_InContainer(Object):nullptr;
+    }
+}
+
+void ADemoParanormalSystem::BindPerformanceUpdates()
+{
+    for(TActorIterator<AActor> It(GetWorld());It;++It)
+    {
+        AActor* Actor=*It;
+        const FName Class=Actor->GetClass()->GetFName();
+        if(Class==TEXT("BP_ParkIncandescent_C"))
+        {
+            FFittedBulbVisual Visual;
+            Visual.Actor=Actor;
+            Visual.Mesh=Actor->FindComponentByClass<UPrimitiveComponent>();
+            Visual.Light=Cast<ULightComponent>(Ref(Actor,TEXT("SourceLight")));
+            Visual.Alternate=Cast<ULightComponent>(Ref(Actor,TEXT("AlternateLight")));
+            Visual.Lit=Cast<UMaterialInterface>(Ref(Actor,TEXT("LitMaterial")));
+            Visual.Cold=Cast<UMaterialInterface>(Ref(Actor,TEXT("ColdMaterial")));
+            if(const auto* Slot=FindFProperty<FIntProperty>(Actor->GetClass(),TEXT("FilamentSlot")))
+                Visual.Slot=Slot->GetPropertyValue_InContainer(Actor);
+            Visual.WasTicking=Actor->IsActorTickEnabled();
+            if(Visual.Light.IsValid()&&Visual.Mesh.IsValid()&&Visual.Lit.IsValid()&&Visual.Cold.IsValid()&&
+                Visual.Slot>=0&&Visual.Slot<Visual.Mesh->GetNumMaterials())FittedBulbVisuals.Add(Visual);
+        }
+        // Restrict activity scheduling to decorative rotation. Breakers, room
+        // relays, doors, pickups and story actors keep their existing updates.
+        if(Class==TEXT("BP_DiningCeilingFan_C")||Class==TEXT("BP_MasterBedroomCeilingFan_C"))
+        {
+            FInteriorUpdate Update;Update.Actor=Actor;Update.WasTicking=Actor->IsActorTickEnabled();
+            TInlineComponentArray<UPrimitiveComponent*> Meshes(Actor);
+            for(auto* Mesh:Meshes)Update.VisibleMeshes.Add(Mesh);
+            if(Update.WasTicking&&!Update.VisibleMeshes.IsEmpty())InteriorUpdates.Add(MoveTemp(Update));
+        }
+        if(Class==TEXT("BP_PH_FixtureBounce_C"))
+        {
+            const auto* Fill=Cast<ULightComponent>(Ref(Actor,TEXT("FillLight")));
+            // The native fixture pass already owns the final visibility and
+            // partial-bulb response. Retire only relays with a confirmed binding.
+            if(Fill&&FixtureFills.ContainsByPredicate([Fill](const FFixtureFill& Row){return Row.Light.Get()==Fill;}))
+            {
+                FInteriorUpdate Update;Update.Actor=Actor;Update.WasTicking=Actor->IsActorTickEnabled();Update.NativeRelay=true;
+                if(Update.WasTicking)InteriorUpdates.Add(MoveTemp(Update));
+            }
+        }
+    }
+    UE_LOG(LogTemp,Display,TEXT("Shared performance updates: %d fitted bulbs, %d decorative fans"),
+        FittedBulbVisuals.Num(),InteriorUpdates.Num());
+}
+
+void ADemoParanormalSystem::UpdatePerformanceUpdates(float DeltaSeconds)
+{
+    TRACE_CPUPROFILER_EVENT_SCOPE(DemoSharedPerformanceUpdates);
+    const bool Native=NativeFilaments.GetValueOnGameThread()!=0;
+    if(Native!=NativeFilamentsActive)
+    {
+        for(auto& Visual:FittedBulbVisuals)if(auto* Actor=Visual.Actor.Get())
+        {
+            Actor->SetActorTickEnabled(Native?false:Visual.WasTicking);
+            Visual.NeedsSync=true;
+        }
+        NativeFilamentsActive=Native;
+    }
+    if(Native)
+    {
+        for(auto& Visual:FittedBulbVisuals)
+        {
+            auto* Mesh=Visual.Mesh.Get();auto* Actor=Visual.Actor.Get();
+            if(!Mesh||!Actor)continue;
+            auto Emitting=[](const ULightComponent* Light){return Light&&Light->IsVisible()&&Light->Intensity>.01f;};
+            const bool Lit=Emitting(Visual.Light.Get())||Emitting(Visual.Alternate.Get());
+            auto* Material=Lit?Visual.Lit.Get():Visual.Cold.Get();
+            const bool Changed=Material&&Mesh->GetMaterial(Visual.Slot)!=Material;
+            if(Changed)Mesh->SetMaterial(Visual.Slot,Material);
+            // Keep the Blueprint cache valid for debugging and the reversible
+            // runtime A/B switch. Material assignments occur only on changes.
+            if(Changed||Visual.NeedsSync)
+            {
+                if(auto* Glowing=FindFProperty<FBoolProperty>(Actor->GetClass(),TEXT("Glowing")))
+                    Glowing->SetPropertyValue_InContainer(Actor,Lit);
+                Visual.NeedsSync=false;
+            }
+        }
+    }
+    InteriorUpdateDelay-=DeltaSeconds;
+    if(InteriorUpdateDelay>0.f)return;
+    InteriorUpdateDelay=.20f;
+    auto* Controller=GetWorld()->GetFirstPlayerController();
+    FVector Eye;FRotator Rotation;
+    if(Controller)Controller->GetPlayerViewPoint(Eye,Rotation);
+    for(auto& Update:InteriorUpdates)
+    {
+        auto* Actor=Update.Actor.Get();if(!Actor)continue;
+        bool Suspend=Update.NativeRelay&&Native;
+        if(!Update.NativeRelay&&Controller&&InteriorActivity.GetValueOnGameThread()!=0)
+        {
+            const float DistanceSquared=FVector::DistSquared(Eye,Actor->GetActorLocation());
+            // Hysteresis avoids repeatedly stopping a fan on a distance boundary.
+            Suspend=DistanceSquared>FMath::Square(Update.Suspended?3000.f:4000.f);
+            if(Suspend)for(const auto& Mesh:Update.VisibleMeshes)
+                if(Mesh.IsValid()&&Mesh->WasRecentlyRendered(.75f)){Suspend=false;break;}
+        }
+        if(Update.Suspended!=Suspend)
+        {
+            Actor->SetActorTickEnabled(Suspend?false:Update.WasTicking);
+            Update.Suspended=Suspend;
+        }
+    }
+}
+
+void ADemoParanormalSystem::RestorePerformanceUpdates()
+{
+    if(NativeFilamentsActive)for(const auto& Visual:FittedBulbVisuals)
+        if(auto* Actor=Visual.Actor.Get())Actor->SetActorTickEnabled(Visual.WasTicking);
+    for(const auto& Update:InteriorUpdates)if(Update.Suspended)
+        if(auto* Actor=Update.Actor.Get())Actor->SetActorTickEnabled(Update.WasTicking);
+    FittedBulbVisuals.Empty();InteriorUpdates.Empty();NativeFilamentsActive=false;
+}

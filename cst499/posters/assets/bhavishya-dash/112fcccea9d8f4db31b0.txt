@@ -1,0 +1,324 @@
+#include "EntityAIAdapter.h"
+#include "EntityEvidence.h"
+#include "EntityDecisionComponent.h"
+#include "AIController.h"
+#include "GameFramework/Pawn.h"
+#include "Engine/World.h"
+#include "Kismet/KismetSystemLibrary.h"
+
+UEntityAIAdapterComponent::UEntityAIAdapterComponent()
+{
+    PrimaryComponentTick.bCanEverTick = false;
+}
+
+void UEntityAIAdapterComponent::Initialize(UStateTree* Tree, UEntityPerceptionTuning* Tuning)
+{
+    AActor* Owner = GetOwner();
+    if (!Owner) return;
+    if (!Evidence)
+    {
+        Evidence = NewObject<UEntityEvidenceComponent>(Owner, TEXT("EntityEvidence"));
+        Owner->AddInstanceComponent(Evidence);
+        Evidence->RegisterComponent();
+    }
+    if (!Decision)
+    {
+        Decision = NewObject<UEntityDecisionComponent>(Owner, TEXT("EntityIntent"));
+        Owner->AddInstanceComponent(Decision);
+        Decision->RegisterComponent();
+    }
+    if (Tuning) Evidence->Tuning = Tuning;
+    if (Tree) Decision->DecisionTree = Tree;
+}
+
+UEntityAIAdapterComponent* UEntityAIIntegrationLibrary::InitializeEntityAI(AAIController* Controller,
+    UStateTree* Tree, UEntityPerceptionTuning* Tuning)
+{
+    if (!IsValid(Controller)) return nullptr;
+    UEntityAIAdapterComponent* Adapter = Controller->FindComponentByClass<UEntityAIAdapterComponent>();
+    if (!Adapter)
+    {
+        Adapter = NewObject<UEntityAIAdapterComponent>(Controller, TEXT("EntityAIAdapter"));
+        Controller->AddInstanceComponent(Adapter);
+        Adapter->RegisterComponent();
+    }
+    Adapter->Initialize(Tree, Tuning);
+    return Adapter;
+}
+
+bool UEntityAIIntegrationLibrary::IsRelevantNoise(AAIController* Controller, AActor* Source, FName SoundTag)
+{
+    if (!IsValid(Controller) || !IsValid(Source) || Source == Controller || Source == Controller->GetPawn()) return false;
+    const FString Tag = SoundTag.ToString();
+    // Ambient rain/thunder never become an omniscient player clue. New gameplay
+    // emitters opt in through Noise.*; existing player footfalls/test signal work unchanged.
+    return Tag == TEXT("PlayerFootstep") || Tag == TEXT("PlayerTestNoise")
+        || Tag.StartsWith(TEXT("Noise."));
+}
+
+void UEntityAIAdapterComponent::CompleteInspection(bool Success)
+{
+    FEntityEvidenceClue Clue;
+    if (Success && Evidence && Evidence->GetHearingClue(InspectingClueId, Clue)
+        && Clue.Revision == InspectingClueRevision) Evidence->MarkClueInvestigated(InspectingClueId);
+    InspectingClueId = INDEX_NONE;
+    InspectingClueRevision = INDEX_NONE;
+}
+
+void UEntityAIAdapterComponent::BeginInspection(bool HearingDriven, FVector EvidenceLocation)
+{
+    InspectingClueId = INDEX_NONE;
+    InspectingClueRevision = INDEX_NONE;
+    const AAIController* Controller = Cast<AAIController>(GetOwner());
+    const APawn* Pawn = Controller ? Controller->GetPawn() : nullptr;
+    FEntityEvidenceClue Clue;
+    if (HearingDriven && Evidence && Evidence->GetBestHearingClue(Pawn ? Pawn->GetActorLocation() : EvidenceLocation, Clue)
+        && Clue.Id == LastPublishedId && !Clue.bInvestigated && FVector::DistSquared(Clue.Location, EvidenceLocation) <= FMath::Square(175.0))
+    {
+        InspectingClueId = Clue.Id;
+        InspectingClueRevision = Clue.Revision;
+    }
+}
+
+void UEntityAIAdapterComponent::AcknowledgeHearing(bool Accepted)
+{
+    if (Accepted && PendingId != INDEX_NONE)
+    {
+        const double Time = GetWorld() ? GetWorld()->GetTimeSeconds() : 0.0;
+        PrunePublishedClues(Time);
+        ++AcceptedHearingCount;
+        LastPublishedId = PendingId;
+        LastPublishedRevision = PendingRevision;
+        PublishedClues.Add(PendingId, { PendingRevision, Time });
+        if (bPendingEscalation)
+        {
+            LastEscalatedId = PendingId;
+            LastEscalatedTime = Time;
+        }
+    }
+    PendingId = PendingRevision = INDEX_NONE;
+    bPendingEscalation = false;
+}
+
+bool UEntityAIAdapterComponent::ConsiderHearing(AActor* Source, FVector HeardLocation, float Strength,
+    FName SoundTag, FVector& SelectedLocation, bool& Urgent, FString& Reason)
+{
+    if (!Evidence) Initialize(nullptr, nullptr);
+    if (Evidence) Evidence->SubmitHearingStimulus(Source, HeardLocation, Strength, SoundTag);
+    return SelectHearing(SelectedLocation, Urgent, Reason);
+}
+
+bool UEntityAIAdapterComponent::PollHearing(FVector& SelectedLocation, bool& Urgent, FString& Reason)
+{
+    SelectedLocation = FVector::ZeroVector;
+    Urgent = false;
+    Reason.Reset();
+    const double Time = GetWorld() ? GetWorld()->GetTimeSeconds() : 0.0;
+    if (!bCanPollHearing || Time - LastHearingPoll < 0.25) return false;
+    LastHearingPoll = Time;
+    return SelectHearing(SelectedLocation, Urgent, Reason);
+}
+
+bool UEntityAIAdapterComponent::TryGetLostTargetPrediction(FVector& Location) const
+{
+    Location = FVector::ZeroVector;
+    return Evidence && Evidence->PredictLostTargetLocation(Location);
+}
+
+void UEntityAIAdapterComponent::PrunePublishedClues(double Time)
+{
+    const UEntityPerceptionTuning* Config = Evidence && Evidence->Tuning
+        ? Evidence->Tuning.Get() : GetDefault<UEntityPerceptionTuning>();
+    for (auto It = PublishedClues.CreateIterator(); It; ++It)
+    {
+        FEntityEvidenceClue Current;
+        if (!Evidence || !Evidence->GetHearingClue(It.Key(), Current)
+            || Time - It.Value().PublishedAt > FMath::Max(0.1f, Config->HearingMemorySeconds)) It.RemoveCurrent();
+    }
+    // Include acknowledgement history in the cache bound. The source evidence
+    // is bounded independently; continuous unique sounds cannot grow this map.
+    const int32 Limit = FMath::Clamp(Config->MaximumClues, 4, 128);
+    while (PublishedClues.Num() > Limit)
+    {
+        int32 OldestId = INDEX_NONE;
+        double OldestTime = TNumericLimits<double>::Max();
+        for (const auto& Pair : PublishedClues)
+        {
+            if (Pair.Value.PublishedAt < OldestTime)
+            {
+                OldestTime = Pair.Value.PublishedAt;
+                OldestId = Pair.Key;
+            }
+        }
+        PublishedClues.Remove(OldestId);
+    }
+}
+
+bool UEntityAIAdapterComponent::SelectHearing(FVector& SelectedLocation, bool& Urgent, FString& Reason)
+{
+    SelectedLocation = FVector::ZeroVector;
+    Urgent = false;
+    Reason.Reset();
+    PendingId = PendingRevision = INDEX_NONE;
+    bPendingEscalation = false;
+    if (!Evidence) return false;
+    const AAIController* Controller = Cast<AAIController>(GetOwner());
+    const APawn* Pawn = Controller ? Controller->GetPawn() : nullptr;
+    const FVector Observer = Pawn ? Pawn->GetActorLocation()
+        : (GetOwner() ? GetOwner()->GetActorLocation() : FVector::ZeroVector);
+    const double Time = GetWorld() ? GetWorld()->GetTimeSeconds() : 0.0;
+    PrunePublishedClues(Time);
+    FEntityEvidenceClue Winner;
+    if (!Evidence->GetBestHearingClue(Observer, Winner) || Winner.bInvestigated)
+    {
+        Reason = TEXT("No unresolved audible clue");
+        return false;
+    }
+    Reason = Winner.Reason;
+    DebugReason = Reason;
+    const FPublishedClue* Published = PublishedClues.Find(Winner.Id);
+    if (Published && Winner.Revision == Published->Revision) return false;
+    PendingId = Winner.Id;
+    PendingRevision = Winner.Revision;
+    SelectedLocation = Winner.Location;
+    // A deliberate test signal and strong/repeated clues may interrupt inspection;
+    // a routine footfall retains the project's existing quiet-footstep rules.
+    const int32 Threshold = Evidence->Tuning ? Evidence->Tuning->RepeatThreshold : 3;
+    const bool bEscalationAllowed = Winner.Id != LastEscalatedId || Time - LastEscalatedTime >= 2.5;
+    Urgent = Winner.SoundTag == TEXT("PlayerTestNoise") || (bEscalationAllowed && (Winner.RepeatedCount >= Threshold
+        || Winner.Kind == EEntityStimulusKind::Alarm || Winner.Kind == EEntityStimulusKind::Impact));
+    bPendingEscalation = Urgent;
+    return true;
+}
+
+void UEntityAIAdapterComponent::UpdateEntity(float DeltaSeconds, bool Captured, bool AttackPaused,
+    bool CanSee, bool CanTouch, bool PursuitGrace, bool HasLead, bool Guide, bool Relief, int32 InspectionPhase,
+    FVector LastSeenLocation, bool Debug)
+{
+    if (!Evidence || !Decision) return;
+    const double Time = GetWorld() ? GetWorld()->GetTimeSeconds() : 0.0;
+    bCanPollHearing = !Captured && !AttackPaused && !CanSee && !CanTouch && !PursuitGrace;
+    if (CanSee && (!bPreviouslyVisible || Time - LastSightSample >= 0.1))
+    {
+        Evidence->SubmitSightStimulus(nullptr, LastSeenLocation, true);
+        Evidence->DiscardHearingBefore(Time);
+        LastSightSample = Time;
+    }
+    else if (!CanSee && bPreviouslyVisible)
+    {
+        Evidence->SubmitSightStimulus(nullptr, FVector::ZeroVector, false);
+    }
+    bPreviouslyVisible = CanSee;
+    const bool bInspecting = InspectionPhase == 2 || InspectionPhase == 4;
+    const UEntityPerceptionTuning* Config = Evidence->Tuning ? Evidence->Tuning.Get() : GetDefault<UEntityPerceptionTuning>();
+    if (CanSee || CanTouch || HasLead) HeightenedUntil = Time + Config->HeightenedHoldSeconds;
+    const bool bHeightened = CanSee || CanTouch || HasLead || Time < HeightenedUntil;
+    Evidence->SetHeightenedSenses(bHeightened);
+    FocusHalfAngle = bHeightened ? Config->HeightenedFocusHalfAngle : Config->NormalFocusHalfAngle;
+    FocusRange = bHeightened ? Config->HeightenedFocusRange : Config->NormalFocusRange;
+    Decision->bLogDecisionChanges = Debug;
+    Decision->UpdateDecisionInputs(Captured, AttackPaused, CanSee || CanTouch || PursuitGrace, HasLead, Guide, Relief, bInspecting);
+    DebugReason = Decision->GetDecisionDebugText() + TEXT(" | ") + Evidence->DecisionReason;
+    LastDebugElapsed += FMath::Clamp(DeltaSeconds, 0.0f, 0.25f);
+    if (Debug && LastDebugElapsed >= 1.0f)
+    {
+        LastDebugElapsed = 0.0f;
+        UKismetSystemLibrary::PrintString(this, DebugReason, true, false, FLinearColor(0.4f,0.9f,0.8f), 1.1f, TEXT("EntityNativeAI"));
+    }
+}
+
+#if WITH_DEV_AUTOMATION_TESTS
+#include "Misc/AutomationTest.h"
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FEntityAdapterQueuedEvidenceTest,
+    "ProjectSuburbia.AI.Evidence.AdapterQueuedEvidence",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+
+bool FEntityAdapterQueuedEvidenceTest::RunTest(const FString& Parameters)
+{
+    UEntityAIAdapterComponent* Adapter = NewObject<UEntityAIAdapterComponent>();
+    Adapter->Evidence = NewObject<UEntityEvidenceComponent>();
+    Adapter->Decision = NewObject<UEntityDecisionComponent>();
+    UEntityPerceptionTuning* Config = NewObject<UEntityPerceptionTuning>();
+    Adapter->Evidence->Tuning = Config;
+    Config->RepeatThreshold = 12;
+    Config->PriorityOverrides.Add(TEXT("Noise.Primary"), 1.0f);
+    Config->PriorityOverrides.Add(TEXT("Noise.Secondary"), 0.3f);
+    FVector Location;
+    bool Urgent = false;
+    FString Reason;
+    TestTrue(TEXT("First observed clue is offered"), Adapter->ConsiderHearing(nullptr,
+        FVector::ZeroVector, 1.0f, TEXT("Noise.Primary"), Location, Urgent, Reason));
+    Adapter->AcknowledgeHearing(true);
+    TestFalse(TEXT("A weaker callback does not refresh acknowledged primary"), Adapter->ConsiderHearing(nullptr,
+        FVector(200,0,0), 1.0f, TEXT("Noise.Secondary"), Location, Urgent, Reason));
+    FEntityEvidenceClue Before;
+    Adapter->Evidence->GetBestHearingClue(FVector::ZeroVector, Before);
+    Adapter->BeginInspection(true, FVector::ZeroVector);
+    Adapter->CompleteInspection(true);
+    // No world or game simulation is needed. An unconfigured decision tree fails
+    // closed while the adapter still exercises its evidence eligibility contract.
+    Adapter->UpdateEntity(0.1f, false,false,false,false,false,true,false,false,0,FVector::ZeroVector,false);
+    TestTrue(TEXT("Completing primary inspection offers queued secondary without a new callback"),
+        Adapter->PollHearing(Location, Urgent, Reason));
+    TestTrue(TEXT("Queued lead retains its actually heard location"), Location.Equals(FVector(200,0,0)));
+    Adapter->AcknowledgeHearing(true);
+    FEntityEvidenceClue After;
+    Adapter->Evidence->GetBestHearingClue(FVector::ZeroVector, After);
+    TestEqual(TEXT("Polling does not create another observation"), After.Revision, 1);
+    TestEqual(TEXT("Polling does not refresh the timestamp"), After.ReceivedAtSeconds, 0.0);
+    TestFalse(TEXT("An unrelated weaker callback cannot republish the same secondary revision"),
+        Adapter->ConsiderHearing(nullptr, FVector(2000,0,0), 0.1f, TEXT("Low.Environment"), Location, Urgent, Reason));
+
+    // A brand-new observation merged into a clue during inspection must survive
+    // that old inspection's completion, even if task/controller tick ordering varies.
+    Adapter->BeginInspection(true, FVector(200,0,0));
+    Adapter->ConsiderHearing(nullptr, FVector(200,0,0), 1.0f, TEXT("Noise.Secondary"), Location, Urgent, Reason);
+    Adapter->AcknowledgeHearing(true);
+    Adapter->CompleteInspection(true);
+    Adapter->Evidence->GetBestHearingClue(FVector::ZeroVector, After);
+    TestFalse(TEXT("Old inspection cannot consume a newer merged observation"), After.bInvestigated);
+    TestEqual(TEXT("New observation advances revision"), After.Revision, 2);
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FEntityAdapterPublicationHistoryTest,
+    "ProjectSuburbia.AI.Evidence.AdapterPublicationHistory",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+
+bool FEntityAdapterPublicationHistoryTest::RunTest(const FString& Parameters)
+{
+    UEntityAIAdapterComponent* Adapter = NewObject<UEntityAIAdapterComponent>();
+    Adapter->Evidence = NewObject<UEntityEvidenceComponent>();
+    Adapter->Decision = NewObject<UEntityDecisionComponent>();
+    UEntityPerceptionTuning* Config = NewObject<UEntityPerceptionTuning>();
+    Adapter->Evidence->Tuning = Config;
+    Config->RepeatThreshold = 12;
+    Config->SelectionHysteresis = 0.0f;
+    Config->PriorityOverrides.Add(TEXT("Noise.A"), 1.0f);
+    Config->PriorityOverrides.Add(TEXT("Noise.B"), 0.9f);
+    FVector Location;
+    bool Urgent = false;
+    FString Reason;
+    TestTrue(TEXT("First clue publishes"), Adapter->ConsiderHearing(nullptr,
+        FVector(1500,0,0), 1.0f, TEXT("Noise.A"), Location, Urgent, Reason));
+    Adapter->AcknowledgeHearing(true);
+    TestTrue(TEXT("Closer competing clue can preempt"), Adapter->ConsiderHearing(nullptr,
+        FVector::ZeroVector, 1.0f, TEXT("Noise.B"), Location, Urgent, Reason));
+    Adapter->AcknowledgeHearing(true);
+    // Reweighting represents a score order change; it is not a sensory observation.
+    Config->DistanceWeight = 0.0f;
+    TestFalse(TEXT("A-B-A score order cannot republish an old acknowledged A revision"),
+        Adapter->ConsiderHearing(nullptr, FVector::ZeroVector, 0.1f, TEXT("Low.Environment"), Location, Urgent, Reason));
+    Adapter->Evidence->SubmitSightStimulus(nullptr, FVector(100,200,50), true);
+    Adapter->Evidence->SubmitSightStimulus(nullptr, FVector(90000,90000,90000), false);
+    TestTrue(TEXT("Adapter exposes frozen observed prediction"), Adapter->TryGetLostTargetPrediction(Location));
+    TestTrue(TEXT("Loss callback cannot supply a hidden position"), Location.Equals(FVector(100,200,50)));
+    Adapter->UpdateEntity(0.1f, false,false,false,false,true,true,false,false,0,FVector::ZeroVector,false);
+    TestFalse(TEXT("Pursuit grace blocks queued hearing replacement"), Adapter->PollHearing(Location, Urgent, Reason));
+    TestFalse(TEXT("Pursuit grace does not create visual observations"), Adapter->Evidence->bHasVisibleTarget);
+    Adapter->Evidence->ClearEvidence();
+    TestFalse(TEXT("Cleared evidence has no lost-target prediction"), Adapter->TryGetLostTargetPrediction(Location));
+    return true;
+}
+#endif

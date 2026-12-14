@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ethan Ayaay · Interactive Poster</title>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Ethan Ayaay · Interactive Poster</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <style>
 :root{
   --page:#E9EDF1; --paper:#FFFFFF; --ink:#14283C; --muted:#5A6878; --rule:#D5DCE3;
@@ -127,6 +128,99 @@ dialog .sheet{width:100%;max-width:none;height:100%;overflow:auto}
 .feedback-note a::after{content:none}
 .editor .feedback-note{margin:12px 0 14px}
 
+.claim .big{max-width:48ch}
+.screen{overflow:visible}
+
+/* ===== DisceRNA poster theme ===== */
+:root{
+  --indigo:#4C51A2; --indigo-light:#6165AE; --indigo-dark:#35368D; --violet:#6561F2;
+  --green:#63C084; --green-ink:#287A52; --lav:#ECEBF7;
+  --page:#E6E5F3; --ink:var(--indigo); --muted:#676BAA; --rule:#D6D5EC;
+  --route:var(--indigo); --route-soft:var(--lav); --detour:var(--green); --detour-soft:#EAF6EE;
+  --sans:"Outfit","Century Gothic","Avenir Next","Segoe UI",Arial,sans-serif; --serif:var(--sans);
+  --stripe:clamp(8px,1.1vw,14px); --drop:clamp(7px,1vw,13px);
+}
+body{font-family:var(--sans);color:var(--indigo);background:var(--page)}
+
+/* editor bar */
+.editor h1{font-weight:800;letter-spacing:-.01em;color:var(--indigo)}
+.editor button{font:600 14px var(--sans);border-radius:999px;padding:9px 18px;cursor:pointer;border:2px solid var(--indigo);background:#fff;color:var(--indigo)}
+.editor #download{background:var(--indigo);color:#fff}
+.editor button:hover{background:var(--indigo-dark);border-color:var(--indigo-dark);color:#fff}
+.editor #status{color:var(--muted);font-size:14px}
+.feedback-note{border-left-color:var(--green);background:#EAF6EE;color:var(--indigo)}
+.feedback-note a{color:var(--indigo)}
+
+/* poster frame (replaces the laptop bezel) */
+.bezel{background:none;padding:0;border-radius:0}
+.base{display:none}
+.laptop{margin-bottom:40px}
+.screen{aspect-ratio:auto;overflow:hidden;border-radius:10px;box-shadow:0 18px 40px rgba(53,54,141,.18);background:#ECEBF7}
+
+/* title row: course on the left, divider, name on the right */
+.title{border-bottom:0;padding:3.2% 4% 1.2%;align-items:stretch}
+.inst{align-items:center}
+.inst .school{font-weight:800;font-size:clamp(18px,2.3vw,30px);color:var(--indigo);letter-spacing:-.01em}
+.inst .degree{color:var(--green-ink);font-weight:500;font-size:clamp(13px,1.35vw,18px)}
+.person{text-align:left;border-left:clamp(3px,.35vw,5px) solid var(--indigo);padding:2px 0 2px clamp(12px,1.6vw,22px)}
+.slot{border-bottom:1.5px dashed rgba(76,81,162,.35)}
+.slot.name{font-weight:800;font-size:clamp(17px,2vw,26px);color:var(--indigo);letter-spacing:-.01em}
+.slot.conc{color:var(--green-ink);font-weight:500;font-size:clamp(13px,1.35vw,18px)}
+
+/* claim */
+.claim{background:none;color:var(--indigo);padding:1.6% 4% 3.4%}
+.claim .big{font-family:var(--sans);font-stretch:normal;font-weight:800;letter-spacing:-.015em;font-size:clamp(22px,3vw,38px);line-height:1.12}
+.claim .who{color:var(--green-ink);opacity:1;font-weight:500;font-size:clamp(13px,1.4vw,18px);margin-top:12px}
+
+/* indigo band with a lab-bench ledge on top and notches into the footer */
+.cards{background:var(--indigo);gap:3%;padding:calc(30px + 3%) 4% calc(30px + 3.4%)}
+.cards::before,.cards::after{content:"";position:absolute;left:0;right:0;border:0;opacity:1;pointer-events:none;background-repeat:repeat-x}
+.cards::before{display:block;top:0;height:30px;background-color:var(--indigo);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='30'%3E%3Cpath d='M0 0H360V12H250L232 28H40L22 12H0Z' fill='%236165AE'/%3E%3Cpath d='M250 12H268L250 28H232Z' fill='%2335368D'/%3E%3C/svg%3E")}
+.cards::after{bottom:0;height:26px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='26'%3E%3Cpath d='M200 6H216L234 20H218Z' fill='%2335368D'/%3E%3Cpath d='M0 26V20H60L78 6H200L218 20H360V26Z' fill='%23ffffff'/%3E%3C/svg%3E");background-position:-40px 0}
+
+/* cards */
+.card,.card.work,.card.obstacle{background:#fff;border:0;border-left:var(--stripe) solid var(--green);border-radius:0 clamp(24px,3.4vw,44px) 0 0;
+  box-shadow:var(--drop) var(--drop) 0 var(--indigo-dark);padding:8% 8% 9%;gap:12px;transition:transform .15s ease,box-shadow .15s ease}
+.card:hover{transform:translate(-2px,-2px);box-shadow:calc(var(--drop) + 3px) calc(var(--drop) + 3px) 0 var(--indigo-dark)}
+.card .step,.card.work .step,.card.obstacle .step{color:var(--indigo);font-weight:800;text-transform:lowercase;letter-spacing:-.01em;font-size:clamp(18px,2vw,27px);line-height:1.05}
+.card .line{font-weight:600;font-stretch:normal;color:var(--indigo);font-size:clamp(14px,1.45vw,19px)}
+.card .sub{color:var(--indigo);font-size:clamp(13px,1.2vw,15.5px)}
+.card .sub b{color:var(--green-ink);font-weight:600}
+.card .open{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;border:2px solid var(--indigo);background:#fff;color:var(--indigo);
+  border-radius:999px;padding:6px 14px;font-weight:600;font-size:clamp(12px,1vw,14px);cursor:pointer}
+.card .open::before{content:"";width:7px;height:7px;border:2px solid var(--green);transform:rotate(45deg);flex:none}
+.card .open:hover{background:var(--indigo);color:#fff}
+
+/* where it stands */
+.now{margin:0;border-top:0;background:#fff;color:var(--indigo);font-weight:600;padding:1.4% 4% 2.4%;font-size:clamp(13px,1.3vw,17px)}
+
+/* evidence dialogs */
+dialog.panel{overflow:visible}
+dialog::backdrop{background:rgba(53,54,141,.55)}
+dialog .sheet{width:calc(100% - 14px);height:calc(100% - 14px);color:var(--indigo);border-left:14px solid var(--green);border-radius:0 48px 0 0;
+  box-shadow:14px 14px 0 var(--indigo-dark);padding:4.5% 5.5% 5%}
+.sheet h2{font-weight:800;text-transform:lowercase;letter-spacing:-.01em;font-size:clamp(24px,2.8vw,34px);color:var(--indigo)}
+.sheet h3{font-weight:700;text-transform:lowercase;font-size:clamp(17px,1.7vw,21px);color:var(--indigo);margin:22px 0 6px}
+.sheet .ev h3{margin-top:0}
+.sheet p{font-size:15.5px;line-height:1.5}
+.ev{background:var(--lav);border-radius:0 22px 0 0;padding:16px 18px}
+.ev label{display:block;font-weight:600;font-size:13px;color:var(--muted);margin-top:10px}
+.evidence-link{margin-top:4px;padding:8px 10px;border:2px solid var(--rule);border-radius:8px;background:#fff;color:var(--indigo)}
+.evidence-link:focus{outline:none;border-color:var(--green)}
+.evidence-target{color:var(--indigo);font-weight:600}
+.close{top:18px;right:36px;border:2px solid var(--indigo);color:var(--indigo);border-radius:999px;padding:5px 14px;font-weight:600}
+.close:hover{background:var(--indigo);color:#fff}
+[contenteditable]:focus{outline-color:var(--green)}
+
+@media (max-width:760px){
+  .title{flex-wrap:wrap}
+  .cards{gap:22px;padding-left:6%;padding-right:calc(6% + var(--drop))}
+  .cards::before{display:block}
+}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+
 /* Public poster viewer: let the student work use the available screen. */
 .screen{aspect-ratio:auto;min-height:650px;overflow:visible}
 .slot{overflow-wrap:anywhere;border-bottom:0}
@@ -152,16 +246,17 @@ dialog .sheet{width:100%;max-width:none;height:100%;overflow:auto}
   dialog .sheet{padding:26px 20px}
 }
 
+
 </style></head><body>
-<div class="laptop"><div class="bezel"><main class="screen" id="screen"><header class="title"><div class="inst"><div><p class="school">CST499 · Capstone</p><p class="degree">Interactive Poster</p></div></div><div class="person"><span class="slot name" aria-label="Student name">Ethan Ayaay</span><span class="slot conc" aria-label="Concentration">Software Engineering</span></div></header>
-<section class="claim"><p class="big" aria-label="My claim">I can implement and design a robust full-stack web application, integrating interactive frontend components with backend APIs and databases in order to create a functional and user-friendly experience<br></p><p class="who" aria-label="My project">Capstone: DisceRNA</p></section><section class="cards" aria-label="My poster cards">
-<div class="card work"><span class="step">The work</span><p class="line" aria-label="The work title">I'm developing a Tutorial System for DisceRNA.</p><p class="sub"><b>Why it matters:</b> <span aria-label="The work summary">An effective tutorial makes the game more accessible to non-researchers and new players while improving the reliability of the data collected for scientific research.</span></p><button type="button" data-open="work" class="open">Open the work card</button></div>
-<div class="card decision"><span class="step">Decision</span><p class="line" aria-label="Decision title">Build a modular, reusable tutorial component instead of hardcoding tutorial instructions and popups into each individual level.</p><p class="sub"><b>Because:</b> <span aria-label="Decision summary">With multiple tutorial levels that teach different gameplay mechanics, rather than rewriting the same tutorial logic for every level, a reusable component allows us to customize tutorial text, highlight different UI elements, and guide players through specific actions.</span></p><button type="button" data-open="decision" class="open">Open the decision card</button></div>
-<div class="card obstacle"><span class="step">Obstacle or open question</span><p class="line" aria-label="Obstacle or open question title">Integrating the new modular tutorial component into an existing codebase.</p><p class="sub"><b>What I did or will try:</b> <span aria-label="Obstacle or open question summary">I examined the existing codebase to understand how the components interact and where the tutorial system could fit in. I focused on keeping the tutorial logic separate from the existing gameplay code so that new instructions, popups, and highlights could be added without major changes to the rest of the application.</span></p><button type="button" data-open="obstacle" class="open">Open the obstacle or open question card</button></div>
-</section></main></div></div>
-<dialog class="panel" id="work" aria-labelledby="work-heading"><div class="sheet"><button type="button" class="close">Close</button><h2 id="work-heading">The work</h2><div class="ev"><h3>Evidence</h3></div></div></dialog>
-<dialog class="panel" id="decision" aria-labelledby="decision-heading"><div class="sheet"><button type="button" class="close">Close</button><h2 id="decision-heading">Decision</h2><div class="ev"><h3>Evidence</h3></div></div></dialog>
-<dialog class="panel" id="obstacle" aria-labelledby="obstacle-heading"><div class="sheet"><button type="button" class="close">Close</button><h2 id="obstacle-heading">Obstacle or open question</h2><div class="ev"><h3>Evidence</h3></div></div></dialog>
+<div class="laptop"><div class="bezel"><main class="screen" id="screen"><header class="title"><div class="inst"><div><p class="school">CST499 · Capstone</p><p class="degree">Interactive Poster</p></div></div><div class="person"><span aria-label="Student name" class="slot name">Ethan Ayaay</span><span aria-label="Concentration" class="slot conc">Software Engineering</span></div></header>
+<section class="claim"><p aria-label="My claim" class="big">I can improve an existing game by refactoring its tutorial code and refining instructions through user feedback.</p><p aria-label="My project" class="who">Capstone: DisceRNA · Tutorial Improvements and User Testing</p></section><section aria-label="My poster cards" class="cards">
+<div class="card work"><span class="step">The work</span><p aria-label="The work title" class="line">I refactored the tutorial code and rewrote instructions for our demo levels.</p><p class="sub"><b>Why it matters:</b> <span aria-label="The work summary">Clearer step-by-step instructions help new players learn how to interact with and compare RNA structures.</span></p><button class="open" data-open="work" type="button">Open the work card</button></div>
+<div class="card decision"><span class="step">Decision</span><p aria-label="Decision title" class="line">I prioritized clearer, player-focused instructions instead of keeping the original tutorial wording.</p><p class="sub"><b>Because:</b> <span aria-label="Decision summary">New players need to understand the controls and goals without already knowing how the game works. I revised the text and asked beta testers for feedback.</span></p><button class="open" data-open="decision" type="button">Open the decision card</button></div>
+<div class="card obstacle"><span class="step">Obstacle or open question</span><p aria-label="Obstacle or open question title" class="line">Some tutorial directions were hard for new players to follow without extra explanation.</p><p class="sub"><b>What I did or will try:</b> <span aria-label="Obstacle or open question summary">I had users beta test the demo tutorials, collected feedback about clarity, and used it to guide revisions to the instructions.</span></p><button class="open" data-open="obstacle" type="button">Open the obstacle or open question card</button></div>
+</section><p aria-label="Current status" class="now">Where it stands: I refactored tutorial code, updated the demo-level instructions, and gathered feedback from beta testers to evaluate their clarity.</p></main></div></div>
+<dialog aria-labelledby="work-heading" class="panel" id="work"><div class="sheet"><button class="close" type="button">Close</button><h2 id="work-heading">The work</h2><div class="ev"><h3>Evidence</h3><p aria-label="The work evidence">I refactored the tutorial code and revised the instructions for DisceRNA’s demo levels to give players clearer guidance on the controls and objectives. I also gathered beta tester feedback to evaluate the instructions.</p></div><h3>What I’m still not sure about</h3><p aria-label="The work interpretation"></p><h3>How I worked with AI</h3><p aria-label="AI process"></p></div></dialog>
+<dialog aria-labelledby="decision-heading" class="panel" id="decision"><div class="sheet"><button class="close" type="button">Close</button><h2 id="decision-heading">Decision</h2><div class="ev"><h3>Evidence</h3><p aria-label="Decision evidence">I chose to revise the instructions for first-time players and use beta testing to check their clarity. Knowing the game myself could hide confusing language, so feedback from other users helped me evaluate the directions from a new player’s perspective.</p></div><h3>What it cost me</h3><p aria-label="Trade-off">Rewriting and testing tutorial text took additional time, but provided a better basis for deciding what explanations players needed.</p></div></dialog>
+<dialog aria-labelledby="obstacle-heading" class="panel" id="obstacle"><div class="sheet"><button class="close" type="button">Close</button><h2 id="obstacle-heading">Obstacle or open question</h2><div class="ev"><h3>Evidence</h3><p aria-label="Obstacle or open question evidence">Some tutorial directions were hard for new players to follow without extra explanation. I had users beta test the demo tutorials and share feedback, then used that feedback to refine the wording.</p></div><h3>What it cost me</h3><p aria-label="Trade-off">The testing and revisions added iteration time, but helped me focus on the player experience rather than only whether the code worked.</p></div></dialog>
 <script>
 (() => {
   document.querySelectorAll('[data-open]').forEach(button => button.addEventListener('click', () => {

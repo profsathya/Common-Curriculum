@@ -1,0 +1,185 @@
+"""Install infrequent, evidence-subordinate Director advice and slower menace.
+
+Editor authoring only. Existing native tree, locomotion and sensory evidence
+remain responsible for executing a frozen suggestion. Run with PIE stopped.
+"""
+import datetime
+import json
+import pathlib
+import shutil
+import unreal
+
+R = pathlib.Path(unreal.Paths.project_dir()).resolve()
+O = R / 'Saved/EntityRevamp/AdvisorFix'
+O.mkdir(parents=True, exist_ok=True)
+exec((R / 'SourceArt/Interaction/common.py').read_text(encoding='utf-8-sig'))
+assert not unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor()
+bp = EA.load_asset('/Game/AI/EntityRevamp/BP_ER_Controller')
+assert not BL.find_graph(bp, 'DR_UpdateAdvisor'), 'Already installed; inspect before reapplying'
+shutil.copy2(R / 'Content/AI/EntityRevamp/BP_ER_Controller.uasset',
+             O / ('Before_' + datetime.datetime.now().strftime('%Y%m%d_%H%M%S') + '.uasset'))
+vars(bp, [('DR_NoEvidenceTime', 'real', 0),
+          ('DR_QuietDelay', 'real', 45),
+          ('DR_RequestCooldown', 'real', 90),
+          ('DR_RequestDuration', 'real', 15),
+          ('DR_ReliefPendingUntil', 'real', -1000),
+          ('DR_ReliefQuietDelay', 'real', 8)])
+
+g = Graph(bp, 'DR_UpdateAdvisor', reset=False)
+def AND(*args):
+    result = args[0]
+    for item in args[1:]:
+        result = g.op('BooleanAND', result, item)
+    return result
+def OR(a, b): return g.op('BooleanOR', a, b)
+def NOT(a): return g.op('Not_PreBool', a)
+def loc(a): return g.pure('actor', 'K2_GetActorLocation', self=a)
+def dist(a, b): return g.pure('math', 'Vector_Distance', V1=a, V2=b)
+def end(a): return g.ret(a)
+def clear(a, reason):
+    return g.chain(a, g.set('DR_Relief', False), g.set('DR_Guide', False),
+        g.bbset('DirectorRelief', False, 'Bool'),
+        g.bbset('DirectorGuide', False, 'Bool'), g.set('DR_Status', reason))
+def finish(a, reason):
+    return g.chain(clear(a, reason),
+        g.set('DR_CooldownUntil', g.op('Add_DoubleDouble', now, g.get('DR_RequestCooldown'))),
+        g.set('DR_OutsideTime', 0.0))
+
+now = g.pure('sys', 'GetGameTimeInSeconds')
+pawn = g.pure('ctrl', 'K2_GetPawn')
+p = g.pure('game', 'GetPlayerPawn', PlayerIndex=0)
+dt = g.pure('math', 'FClamp', Value=g.get('TickDelta'), Min=0.0, Max=.25)
+ready, off = g.branch(g.entry(), AND(g.get('DR_Enabled'), valid(g, pawn), valid(g, p)))
+end(g.chain(clear(off, 'Disabled / unavailable'), g.set('DR_OutsideTime', 0.0),
+    g.set('DR_NoEvidenceTime', 0.0), g.set('DR_ReliefPendingUntil', -1000.0)))
+contact, alive = g.branch(ready, OR(g.get('CaughtPlayer'),
+    OR(g.get('CanTouchPlayer'), g.get('AttackPaused'))))
+end(g.chain(clear(contact, 'Contact / capture'), g.set('DR_OutsideTime', 0.0),
+    g.set('DR_NoEvidenceTime', 0.0), g.set('DR_ReliefPendingUntil', -1000.0)))
+
+# Heat queues a later suggestion. It cannot interrupt a chase or a real search.
+hot, cool = g.branch(alive, g.get('MG_Hot'))
+pending = g.flow(hot, g.set('DR_ReliefPendingUntil', g.op('Add_DoubleDouble', now, 120.0)))
+evidence = OR(OR(g.get('CanSeePlayer'), g.get('HasConfirmedTarget')),
+    OR(g.bbget('HasLead', 'Bool'), g.op('Greater_DoubleDouble', g.get('VisualSuspicion'), 0.0)))
+engaged, idle = g.branch(pending, evidence)
+g.flow(cool, PL.get_owning_node(engaged))
+end(g.chain(clear(engaged, 'Entity following its senses'),
+    g.set('DR_OutsideTime', 0.0), g.set('DR_NoEvidenceTime', 0.0)))
+head = g.flow(idle, g.set('DR_NoEvidenceTime',
+    g.op('Add_DoubleDouble', g.get('DR_NoEvidenceTime'), dt)))
+
+active, inactive = g.branch(head, OR(g.get('DR_Relief'), g.get('DR_Guide')))
+expired, ongoing = g.branch(active, g.op('GreaterEqual_DoubleDouble', now, g.get('DR_Expires')))
+end(finish(expired, 'Advice expired; free roaming'))
+arrived, travel = g.branch(ongoing,
+    g.op('LessEqual_DoubleDouble', dist(loc(pawn), g.get('DR_Goal')), 160.0))
+end(finish(arrived, 'Advice reached; free roaming'))
+head = g.flow(travel, g.set('PathDestination', g.get('DR_Goal')))
+relief, guide = g.branch(head, g.get('DR_Relief'))
+end(guide)
+component = g.named('Actor|GetComponentbyClass', self=pawn, ComponentClass=MOV)
+end(g.chain(relief, g.set('MG_Value', 0.0), g.set('MG_Hot', False),
+    g.set('MG_Reason', 'Brief relief'),
+    g.seton('MaxWalkSpeed', MOV, g.out(component), g.get('DR_ReliefSpeed'))))
+
+outside, inside = g.branch(inactive,
+    g.op('Greater_DoubleDouble', dist(loc(pawn), loc(p)), g.get('DR_Radius')))
+increment = g.flow(outside, g.set('DR_OutsideTime',
+    g.op('Add_DoubleDouble', g.get('DR_OutsideTime'), dt)))
+reset = g.flow(inside, g.set('DR_OutsideTime', 0.0))
+eligible, cooldown = g.branch(increment,
+    g.op('GreaterEqual_DoubleDouble', now, g.get('DR_CooldownUntil')))
+g.flow(reset, PL.get_owning_node(eligible))
+end(cooldown)
+decide, wait = g.branch(eligible,
+    g.op('GreaterEqual_DoubleDouble', now, g.get('DR_NextDecision')))
+end(wait)
+head = g.flow(decide, g.set('DR_NextDecision', g.op('Add_DoubleDouble', now, 2.0)))
+relief_due = AND(g.op('Greater_DoubleDouble', g.get('DR_ReliefPendingUntil'), now),
+    g.op('GreaterEqual_DoubleDouble', g.get('DR_NoEvidenceTime'), g.get('DR_ReliefQuietDelay')))
+guide_due = AND(g.op('GreaterEqual_DoubleDouble', g.get('DR_OutsideTime'), g.get('DR_OutsideDelay')),
+    g.op('GreaterEqual_DoubleDouble', g.get('DR_NoEvidenceTime'), g.get('DR_QuietDelay')))
+request, none = g.branch(head, OR(relief_due, guide_due))
+end(g.flow(none, g.set('DR_Status', 'Free roaming')))
+head = g.chain(request, g.set('DR_SeekingRelief', relief_due), g.set('DR_Center', loc(p)))
+center = g.pure('math', 'SelectVector', A=loc(pawn), B=g.get('DR_Center'),
+    bPickA=g.get('DR_SeekingRelief'))
+radius = g.pure('math', 'SelectFloat', A=3000.0, B=g.get('DR_Radius'),
+    bPickA=g.get('DR_SeekingRelief'))
+sample = g.fn('DR_Sample', Origin=center, Radius=radius)
+g.flow(head, sample)
+found, missing = g.branch(sample, g.out(sample, 'Found'))
+end(g.flow(missing, g.set('DR_Status', 'No reachable advice; free roaming')))
+head = g.flow(found, g.set('DR_Candidate', g.out(sample, 'Point')))
+separation = dist(g.get('DR_Candidate'), g.get('DR_Center'))
+minimum = g.pure('math', 'SelectFloat', A=1500.0, B=1000.0, bPickA=g.get('DR_SeekingRelief'))
+dot = g.op('Dot_VectorVector', g.op('Subtract_VectorVector', g.get('DR_Candidate'), loc(pawn)),
+    g.op('Subtract_VectorVector', g.get('DR_Center'), loc(pawn)))
+candidate_ok = AND(g.op('GreaterEqual_DoubleDouble', separation, minimum),
+    OR(g.get('DR_SeekingRelief'), g.op('LessEqual_DoubleDouble', separation, g.get('DR_Radius'))),
+    OR(NOT(g.get('DR_SeekingRelief')), g.op('LessEqual_DoubleDouble', dot, 0.0)))
+candidate, rejected = g.branch(head, candidate_ok)
+end(rejected)
+path = g.call('nav', 'FindPathToLocationSynchronously', PathStart=loc(pawn),
+    PathEnd=g.get('DR_Candidate'), PathfindingContext=pawn)
+g.flow(candidate, path)
+path_exists, no_path = g.branch(path, valid(g, g.out(path)))
+end(no_path)
+complete, partial = g.branch(path_exists, AND(
+    g.pure('/Script/NavigationSystem.NavigationPath', 'IsValid', self=g.out(path)),
+    NOT(g.pure('/Script/NavigationSystem.NavigationPath', 'IsPartial', self=g.out(path)))))
+end(partial)
+head = g.chain(complete, g.set('DR_PathClearance', dist(loc(pawn), g.get('DR_Center'))),
+    g.set('DR_PreviousPoint', loc(pawn)))
+loop = g.named('Utilities|Array|ForEachLoop')
+g.val(g.pin(loop, 'Array'), g.geton('PathPoints', '/Script/NavigationSystem.NavigationPath', g.out(path)))
+g.val(g.pin(loop, 'Exec'), g.out(head, 'then'))
+point = g.out(loop, 'Array Element')
+clearance = g.pure('math', 'GetPointDistanceToSegment', Point=g.get('DR_Center'),
+    SegmentStart=g.get('DR_PreviousPoint'), SegmentEnd=point)
+g.chain(g.out(loop, 'LoopBody'), g.set('DR_PathClearance',
+    g.pure('math', 'FMin', A=g.get('DR_PathClearance'), B=clearance)), g.set('DR_PreviousPoint', point))
+safe, unsafe = g.branch(g.out(loop, 'Completed'), OR(NOT(g.get('DR_SeekingRelief')),
+    g.op('GreaterEqual_DoubleDouble', g.get('DR_PathClearance'),
+        g.op('Subtract_DoubleDouble', dist(loc(pawn), g.get('DR_Center')), 100.0))))
+end(unsafe)
+head = g.chain(safe, g.set('DR_Goal', g.get('DR_Candidate')),
+    g.bbset('DirectorGoal', g.get('DR_Goal'), 'Vector'), g.set('PathDestination', g.get('DR_Goal')),
+    g.set('DR_OutsideTime', 0.0), g.set('DR_Requests', g.op('Add_IntInt', g.get('DR_Requests'), 1)),
+    g.set('DR_Expires', g.op('Add_DoubleDouble', now, g.get('DR_RequestDuration'))),
+    g.set('DR_CooldownUntil', g.op('Add_DoubleDouble', now, g.get('DR_RequestCooldown'))))
+relief, guide = g.branch(head, g.get('DR_SeekingRelief'))
+end(g.chain(relief, g.set('DR_ReliefPendingUntil', -1000.0),
+    g.set('DR_Relief', True), g.bbset('DirectorRelief', True, 'Bool'),
+    g.set('DR_Status', 'Suggested brief relief'), g.set('DR_LastRequest', 'Relief advice'),
+    g.set('MG_Value', 0.0), g.set('MG_Hot', False)))
+end(g.chain(guide, g.set('DR_Guide', True), g.bbset('DirectorGuide', True, 'Bool'),
+    g.set('DR_Status', 'Suggested broad search area'), g.set('DR_LastRequest', 'Area advice')))
+compile_check(bp)
+
+g = Graph(bp, 'ER_Diagnostics', reset=False)
+old = [n for n in g.g.list_all_nodes() if str(BL.get_node_title(n)) == 'DR_UpdateStable']
+assert len(old) == 1, 'Expected one active old policy call'
+before = list(PL.list_connected_pins(g.pin(old[0], 'execute')))
+after = list(PL.list_connected_pins(g.out(old[0], 'then')))
+assert len(before) == len(after) == 1
+PL.break_pin_links(g.pin(old[0], 'execute'))
+PL.break_pin_links(g.out(old[0], 'then'))
+new = g.fn('DR_UpdateAdvisor')
+g.flow(before[0], new)
+assert PL.try_create_connection(g.out(new, 'then'), after[0])
+compile_check(bp)
+cdo = unreal.get_default_object(bp.generated_class())
+tuning = {'MG_NearRadius': 500.0, 'MG_SearchRadius': 1000.0,
+    'MG_CloseRate': .12, 'MG_SearchRate': .45, 'MG_ChaseRate': .65,
+    'MG_HotThreshold': 90.0, 'DR_Radius': 2500.0, 'DR_OutsideDelay': 45.0,
+    'DR_QuietDelay': 45.0, 'DR_RequestCooldown': 90.0, 'DR_RequestDuration': 15.0,
+    'DR_ReliefQuietDelay': 8.0, 'DR_ReliefSpeed': 260.0}
+for key, value in tuning.items():
+    cdo.set_editor_property(key, value)
+assert EA.save_loaded_asset(bp)
+(O / 'installation.json').write_text(json.dumps({'status': 'SAVED', 'tuning': tuning,
+    'policy': 'DR_UpdateAdvisor', 'senses_preempt_all_advice': True,
+    'hot_menace_queues_relief_until_evidence_ends': True,
+    'tree_topology_changed': False}, indent=2))

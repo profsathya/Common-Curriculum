@@ -1,53 +1,233 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fernando Alvarado · Interactive Poster Draft</title><style>
-:root{--blue:#31456b;--ocean:#6b92b6;--ink:#14283c;--muted:#536377;--line:#d5dce5;--pale:#eef2f8;--amber:#a96c00}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fernando Alvarado · Interactive Poster</title>
+<style>
+:root{
+  --page:#E9EDF1; --paper:#FFFFFF; --ink:#14283C; --muted:#5A6878; --rule:#D5DCE3;
+  --route:#1E7C8A; --route-soft:#E3F1F3; --detour:#C98A00; --detour-soft:#FBF1D9;
+  --sans:"Archivo","Helvetica Neue",Arial,sans-serif; --serif:"Source Serif 4",Georgia,serif;
+}
+body.b{ --route:#5B4A9A; --route-soft:#ECE8F6; }
+body.t{ --route:#4A5866; --route-soft:#EEF1F4; }
+.hint{font-style:italic;color:var(--muted);margin:0;font-family:var(--serif);font-size:15px}
+body.t .claim .big{font-weight:600;font-style:italic;font-stretch:105%}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:#e9edf1;color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.48}
-a{color:var(--blue);text-underline-offset:3px}
-.poster{max-width:1180px;margin:22px auto 40px;background:#fff;border:12px solid #1d2733;border-radius:16px;box-shadow:0 12px 28px #14283c1a;overflow:hidden}
-.mast{padding:24px 34px 22px;border-bottom:1px solid var(--line)}
-.mast-top{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
-.eyebrow{margin:0;color:var(--muted);font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
-.draft{margin:0;border:1px solid var(--blue);border-radius:999px;padding:4px 10px;color:var(--blue);font-size:12px;font-weight:700}
-h1{font-size:clamp(22px,2.5vw,32px);line-height:1.15;margin:14px 0 3px}
-.project{font-size:16px;color:var(--muted);margin:0}
-.claim{background:var(--blue);color:#fff;padding:30px 34px 34px}
-.label{margin:0 0 10px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
-.claim h2{max-width:33ch;font-size:clamp(23px,3vw,38px);line-height:1.18;margin:0;overflow-wrap:anywhere}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:26px 34px}
-.card{min-width:0;border:2px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:12px;overflow-wrap:anywhere}
-.card:first-child{border-color:var(--blue)}
-.card:last-child{border-style:dashed;border-color:var(--amber)}
-.card .step{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--blue)}
-.card:last-child .step{color:var(--amber)}
-.card h3{font-size:19px;line-height:1.25;margin:0}
-.card p{margin:0;font-size:15px}
-.evidence{margin-top:auto;border-top:1px solid var(--line);padding-top:12px}
-.evidence strong{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-.evidence p{margin:5px 0 0}
-.evidence a{display:inline-block;margin-top:9px;font-weight:700}
-.status{border-top:1px solid var(--line);background:var(--pale);padding:18px 34px}
-.status h2{font-size:14px;margin:0 0 5px}
-.status p{margin:0;font-size:15px}
-.source-note{padding:15px 34px;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
-@media(max-width:760px){
- body{background:#fff}
- .poster{border:0;border-radius:0;box-shadow:none;margin:0}
- .mast{padding:20px}
- .claim{padding:24px 20px}
- .claim h2{font-size:clamp(22px,6vw,29px)}
- .cards{grid-template-columns:1fr;padding:20px;gap:12px}
- .card{padding:18px}
- .status{padding:18px 20px}
- .source-note{padding:16px 20px}
+body{background:var(--page);color:var(--ink);font-family:var(--serif);line-height:1.45}
+.top{max-width:1180px;margin:0 auto;padding:24px 16px 4px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+.top h1{font-family:var(--sans);font-stretch:110%;font-size:21px;margin:0 0 4px}
+.top p{margin:0;color:var(--muted);font-size:14.5px;max-width:68ch}
+.switch{display:flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:#fff}
+.switch button{font-family:var(--sans);font-size:14px;border:0;background:#fff;color:var(--ink);padding:9px 14px;cursor:pointer}
+.switch button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.switch button:focus-visible,.card:focus-visible,.close:focus-visible{outline:3px solid #F2B705;outline-offset:2px}
+
+/* laptop */
+.laptop{max-width:1180px;margin:14px auto 0;padding:0 16px}
+.bezel{background:#1D2733;border-radius:16px 16px 6px 6px;padding:14px}
+.screen{position:relative;aspect-ratio:16/10;background:var(--paper);border-radius:4px;overflow:hidden;display:grid;grid-template-rows:auto auto 1fr auto}
+.title{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:1.4% 4%;border-bottom:1px solid var(--rule);font-family:var(--sans)}
+.inst{display:flex;align-items:center;gap:14px;min-width:0}
+.logo{height:clamp(40px,4.6vw,58px);width:auto;display:block}
+.logo-slot{height:clamp(30px,3.6vw,46px);aspect-ratio:2.6;border:1.5px dashed var(--rule);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted)}
+.inst p{margin:0;line-height:1.25}
+.inst .school{font-weight:700;font-size:clamp(12px,1.25vw,15px)}
+.inst .degree{color:var(--muted);font-size:clamp(11px,1.1vw,14px)}
+.person{text-align:right}
+.slot{display:block;min-width:13em;border-bottom:1.5px dashed var(--muted);color:var(--muted);padding:1px 0 2px}
+.slot.name{font-weight:700;font-size:clamp(13px,1.4vw,17px);color:var(--ink)}
+.slot.conc{font-size:clamp(11px,1.1vw,14px);margin-top:4px}
+.base{height:14px;margin:0 -2%;background:#C3CBD4;border-radius:0 0 14px 14px}
+
+/* app */
+.claim{background:var(--route);color:#fff;padding:3.2% 4% 2.6%}
+.claim p{margin:0}
+.claim .big{font-family:var(--sans);font-stretch:118%;font-weight:750;font-size:clamp(20px,2.9vw,34px);line-height:1.14;max-width:30ch}
+.claim .who{font-family:var(--sans);font-size:clamp(11px,1.1vw,14px);opacity:.85;margin-top:10px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2%;padding:2.6% 4%;align-content:center;position:relative}
+.cards::before{content:"";position:absolute;left:4%;right:4%;top:50%;border-top:4px solid var(--route);opacity:.25}
+.card{position:relative;text-align:left;font:inherit;color:inherit;background:#fff;border:2px solid var(--rule);border-radius:8px;padding:6% 7% 7%;cursor:pointer;display:flex;flex-direction:column;gap:10px;min-height:100%}
+.card:hover{border-color:var(--route)}
+.card .step{font-family:var(--sans);font-size:clamp(11px,1vw,13px);font-weight:600;color:var(--route)}
+.card.work{border-color:var(--route);border-width:3px}
+.card.work .step{color:var(--route)}
+.term{margin:0;background:#14283C;color:#E8EEF3;border-radius:6px;padding:12px 14px;font-size:13px;line-height:1.6;overflow-x:auto;white-space:pre}
+.term .c{color:#9FB2C3}.term .f{color:#FF8A80}.term .p{color:#8FE3A7}
+.pk{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+.pk th,.pk td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--rule)}
+.pk th{color:var(--muted);font-weight:600}
+.pk tr.hl td{background:#FFF3C4}
+.note{margin:10px 0 0;font-family:var(--serif);font-size:15px}
+.turns .chk{border-left:4px solid var(--route)}
+.card.obstacle{border-style:dashed;border-color:var(--detour)}
+.card.obstacle .step{color:#8A5E00}
+.card .line{font-family:var(--sans);font-stretch:105%;font-weight:700;font-size:clamp(14px,1.5vw,19px);line-height:1.22;margin:0}
+.card .sub{margin:0;font-size:clamp(13px,1.25vw,15.5px);line-height:1.35;color:var(--ink)}
+.card .sub b{font-family:var(--sans);font-weight:600;color:var(--muted)}
+.card .open{margin-top:auto;font-family:var(--sans);font-size:clamp(11px,1vw,13px);color:var(--muted)}
+.now{border-top:1px solid var(--rule);background:#F6F8FA;padding:1.6% 4%;font-family:var(--sans);font-size:clamp(12px,1.15vw,15px)}
+.now b{color:var(--route)}
+
+/* evidence panel */
+.panel{position:absolute;inset:0;background:rgba(20,40,60,.35);display:none;align-items:stretch;justify-content:flex-end}
+.panel.on{display:flex}
+.sheet{width:min(58%,640px);background:#fff;height:100%;overflow:auto;padding:3.4% 4% 4%;box-shadow:-8px 0 24px rgba(20,40,60,.18);animation:in .22s ease-out}
+@keyframes in{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.sheet{animation:none}}
+.sheet h2{font-family:var(--sans);font-stretch:105%;font-size:clamp(17px,1.8vw,22px);line-height:1.2;margin:0 0 14px;padding-right:40px}
+.close{position:absolute;top:14px;right:16px;font-family:var(--sans);font-size:14px;border:1px solid var(--rule);background:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+.ev{background:var(--route-soft);border-radius:6px;padding:14px 16px;font-family:var(--sans);font-size:14px}
+.ev.d{background:var(--detour-soft)}
+.cap{display:block;color:var(--muted);font-size:12.5px;margin-top:8px}
+.facts{margin:16px 0 0;display:grid;gap:12px}
+.facts dt{font-family:var(--sans);font-size:12.5px;font-weight:600;color:var(--muted)}
+.facts dd{margin:2px 0 0;font-size:15.5px}
+.turns{display:grid;gap:8px;margin-top:4px}
+.turns div{border-radius:6px;padding:8px 11px;font-size:14.5px}
+.turns .got{background:#F2F4F6;color:var(--muted)}
+.turns .me{background:var(--route-soft)}
+.turns span{display:block;font-family:var(--sans);font-size:11.5px;font-weight:600;color:var(--muted)}
+
+/* evidence widgets */
+.tally{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;max-width:300px}
+.tally i{aspect-ratio:1;border-radius:50%;background:#fff;border:1px solid var(--rule)}
+.tally i.on{background:var(--route);border-color:var(--route)}
+.runs{display:grid;grid-template-columns:70px 1fr;gap:8px 10px;align-items:center}
+.bar{height:16px;border-radius:2px;display:flex;overflow:hidden}
+.fail{background:#C2453A}.pass{background:#2E8B57}
+.quote{font-family:var(--serif);font-style:italic;font-size:16px;margin:0}
+.hbars{display:grid;grid-template-columns:80px 1fr 28px;gap:8px 10px;align-items:center}
+.track{height:14px;background:#fff;border-radius:2px}.fill{height:100%;background:var(--route);border-radius:2px}
+.lab{display:flex;gap:8px;flex-wrap:wrap;align-items:center;border:2px dashed var(--route);border-radius:6px;padding:10px}
+.lab span{background:#fff;border:1px solid var(--rule);border-radius:4px;padding:6px 10px;font-weight:600}
+.ev svg{width:100%;height:auto;display:block}
+
+.notes{max-width:1180px;margin:22px auto 40px;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.notes div{background:#fff;border-radius:6px;padding:14px 16px;font-size:14.5px}
+.notes h3{font-family:var(--sans);font-size:14px;margin:0 0 4px}
+.notes p{margin:0;color:var(--muted)}
+
+@media (max-width:760px){
+  .bezel{padding:6px;border-radius:10px}
+  .base{display:none}
+  .screen{aspect-ratio:auto}
+  .cards{grid-template-columns:1fr;gap:10px}
+  .cards::before{display:none}
+  .sheet{width:100%}
 }
+
+[contenteditable]:focus{outline:2px solid #15647a;outline-offset:3px}
+dialog.panel{position:fixed;inset:0;width:min(900px,95vw);height:85vh;max-width:95vw;border:0;padding:0;background:transparent}
+dialog.panel[open]{display:block}dialog::backdrop{background:#0008}
+dialog .sheet{width:100%;max-width:none;height:100%;overflow:auto}
+.editor{max-width:1180px;margin:16px auto;padding:0 16px}.editor button,.editor a{margin-right:12px}
+.evidence-link{width:100%;font:inherit} [contenteditable]{overflow-wrap:anywhere}
+.ev p[contenteditable],.sheet>p[contenteditable]{white-space:pre-line}
+@media print{.editor{display:none}}
+.feedback-note{margin:10px 0 0;padding:10px 14px;border-left:4px solid #C98A00;background:#FBF1D9;color:#14283C;font-size:14.5px;line-height:1.45;max-width:72ch}
+.feedback-note a{color:#14283C;margin:0;padding:0;display:inline;min-width:0}
+.feedback-note a::after{content:none}
+.editor .feedback-note{margin:12px 0 14px}
+
+/* let the screen grow instead of cutting off the cards and status line */
+.screen{overflow:visible}
+
+/* Public poster viewer: let the student work use the available screen. */
+.screen{aspect-ratio:auto;min-height:650px;overflow:visible}
+.slot{overflow-wrap:anywhere;border-bottom:0}
+.claim,.card,.sheet{overflow-wrap:anywhere}
+.card .open{min-height:44px;border:1px solid var(--route);border-radius:6px;background:var(--route-soft);color:var(--ink);padding:9px 12px;font-weight:600;cursor:pointer}
+.card.obstacle .open{border-color:var(--detour);background:var(--detour-soft)}
+@media (max-width:760px){
+  body{background:#fff}
+  .laptop{margin:0;padding:0}
+  .bezel{padding:0;background:transparent;border-radius:0}
+  .screen{min-height:0;border-radius:0}
+  .title{flex-wrap:wrap;align-items:flex-start;padding:18px 20px}
+  .person{text-align:left}
+  .slot{min-width:0}
+  .claim{padding:24px 20px}
+  .claim .big{font-size:clamp(22px,6vw,28px)}
+  .cards{padding:20px;gap:12px}
+  .card{padding:18px;gap:9px}
+  .card .line{font-size:17px}
+  .card .sub{font-size:15px}
+  .now{padding:16px 20px}
+  dialog.panel{inset:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0}
+  dialog .sheet{padding:26px 20px}
+}
+
+
 </style></head><body>
-<main class="poster">
-<header class="mast"><div class="mast-top"><p class="eyebrow">CST499 · Capstone Festival</p><p class="draft">AI-assembled draft · Student review pending</p></div><h1>Fernando Alvarado</h1><p class="project">Fixing bad-input errors in the OpenAQ API</p></header>
-<section class="claim" aria-label="Working claim"><p class="label">Claim from an earlier skill submission</p><h2>When the API fails on bad inputs I can trace the failure to its root cause, and ship a tested fix.</h2></section>
-<section class="cards" aria-label="The work, decision, and obstacle"><article class="card"><span class="step">The work</span><h3>Bad requests should return useful errors</h3><p>Fernando reports testing bad inputs against the OpenAQ API. His later reflection says a script sent 485 requests across 39 endpoints: 30 crashed before his shared validation change, and none crashed afterward.</p><div class="evidence"><strong>Reported results</strong><p>The before-and-after counts come from his reflection. The test script, output table, and code change are not linked in the uploaded poster.</p></div></article><article class="card"><span class="step">Decision</span><h3>Fix the shared validation path</h3><p>He chose to change the shared QueryBaseModel validation path instead of only fixing the reported bounding-box case or adding a general error handler. His reproduction table suggested several validators had the same failure.</p><div class="evidence"><strong>Tradeoff reported</strong><p>He says another contributor opened a similar pull request, so he planned to contribute tests and results there rather than duplicate the fix.</p></div></article><article class="card"><span class="step">Obstacle</span><h3>Explain a misleading server error</h3><p>A bad user request sometimes produced a 500 server error because the validation error could not be turned into JSON. Fernando planned to show a bad request before and after the change, with the intended 422 response.</p><div class="evidence"><strong>Still needed</strong><p>A visitor needs the actual test output and a link to the contribution. The submitted HTML file contains only the unfilled poster template.</p></div></article></section>
-<section class="status"><h2>Where it stands</h2><p>The midterm and decision reflection provide a concrete problem, method, and reported test result. The uploaded HTML poster remains unfilled, and the underlying code and tests still need public evidence links.</p></section>
-<footer class="source-note">AI-assembled temporary draft from Fernando’s midterm, claim, decision reflection, and rehearsal submissions. His Poster Version 1 HTML upload was an unfilled template; he has not approved this draft.</footer>
-</main></body></html>
+<div class="laptop"><div class="bezel"><main class="screen" id="screen"><header class="title"><div class="inst"><div><p class="school">CST499 · Capstone</p><p class="degree">Interactive Poster</p></div></div><div class="person"><span class="slot name" aria-label="Student name">Fernando Alvarado</span><span class="slot conc" aria-label="Concentration">Software Engineering</span></div></header>
+<section class="claim"><p class="big" aria-label="My claim">I can trace an API failure on bad input to its root cause, ship a tested fix that an outside maintainer can review, and show with before/after numbers that the fix holds across every v3 endpoint.</p><p class="who" aria-label="My project">Capstone: hardening error handling in the OpenAQ air-quality API (open source, Python/FastAPI)</p></section><section class="cards" aria-label="My poster cards">
+<div class="card work"><span class="step">The work</span><p class="line" aria-label="The work title">Bad input to all 39 OpenAQ v3 endpoints: 30 crashes → 0</p><p class="sub"><b>Why it matters:</b> <span aria-label="The work summary">a researcher's typo should get a clear error, not a crash or a fake “no data”.</span></p><button type="button" data-open="work" class="open">Open the work card</button></div>
+<div class="card decision"><span class="step">Decision</span><p class="line" aria-label="Decision title">Fixing the one shared line every validator goes through instead of only the bbox code in the bug report</p><p class="sub"><b>Because:</b> <span aria-label="Decision summary">my input table showed the crash happens for anything a custom validator rejects, not just bbox.</span></p><button type="button" data-open="decision" class="open">Open the decision card</button></div>
+<div class="card obstacle"><span class="step">Obstacle or open question</span><p class="line" aria-label="Obstacle or open question title">An AI fix passed its own test, but it explained the bug wrong and tested a test app</p><p class="sub"><b>What I did or will try:</b> <span aria-label="Obstacle or open question summary">I ran it myself, kept what worked, and tested the real /v3 routes.</span></p><button type="button" data-open="obstacle" class="open">Open the obstacle or open question card</button></div>
+</section><p class="now" aria-label="Current status">Dec 4: the maintainer merged the same shared-path fix I chose (#417). My other fixes (tests, CI, iso) are tested on local branches; opening PRs is next.</p></main></div></div>
+<dialog class="panel" id="work" aria-labelledby="work-heading"><div class="sheet"><button type="button" class="close">Close</button><h2 id="work-heading">The work</h2><div class="ev"><h3>Evidence</h3><p aria-label="The work evidence">My reproduction of #388, running the API on my laptop (GET /v3/locations?bbox=…):
+bbox=1,2,3 → 422 (correct: fails the format check)
+bbox=1,2,3,4,5 → 500 (crash)
+bbox=1,2,3,4abc → 500 (crash)
+bbox=200,0,0,0 → 500 (crash)
+
+What matters: the 422 vs 500 split. Anything that fails the format check gets a proper error, but anything the custom validator rejects crashes the server. That told me the bug isn't in the bbox code.
+
+Dec 2: my counting script (count_500s.py) sent 485 bad requests to all 39 v3 endpoints on the release branch that shipped that day (after = all my fixes plus the #406 change):
+500 crashes: 30 → 0
+Bad values reaching the database: 6 → 0
+Proper 422 errors: 449 → 485
+(Chart of these numbers: open the evidence link.)
+• The 30 crashes hit 3 endpoints (10 each: /locations, /parameters, /providers), and every one had the same cause as #388.
+• 220 of the 422s come back as a Python string instead of JSON (#328). The maintainer's #417 (Dec 4) now returns these as structured JSON.
+
+Second domain, data measurement: I designed a set of 485 bad inputs and report crash rates per endpoint, not one example. The iso bug matters to air-quality researchers: a bad country code returned an empty result that looks like "no data" instead of an error.
+
+Five fixes, each on its own branch, tested, and public on my fork (evidence link):
+1. #388 crash (30 → 0): the same shared change as another contributor's open PR #406, so I'm adding my route-level test and these numbers to it instead of opening a duplicate.
+2. iso check (new bug I found): iso=USA or iso=123 went straight to the database and came back as an empty result. Now it's a 422 with "iso must be a 2-letter country code (ISO 3166-1 alpha-2), e.g. US".
+3. Startup crash on Pydantic 2.12+ (new bug I found): the Int32 change from the night before (#413) crashed the app at startup. Production was safe only because the lock file pins 2.11.1. Tested on 2.11, 2.12 and 2.13.
+4. Tests that couldn't run: after a rename in #412 the unit test file failed to load (0 tests ran). I also fixed 5 date tests whose expectations were wrong. Now 88 of 88 pass.
+5. CI: the test workflow installs a file deleted in Feb 2025, so 0 of 7 runs ever passed. It now installs from poetry.lock, and I ran the same steps in a clean environment.
+All fixes together: 97 of 97 tests pass on Pydantic 2.11.1 and 2.13.5.
+
+Update, Dec 4: the maintainer merged PR #417, which fixes #388 the same way (it drops the raw ValueError in the shared base class) and returns structured JSON errors (#328/#300). The tests, CI and iso fixes are still needed upstream.</p><p><a class="evidence-target" target="_blank" rel="noopener" href="https://github.com/Fernando-A831/openaq-api/blob/capstone-evidence/capstone/README.md">Open evidence</a></p></div><h3>What I’m still not sure about</h3><p aria-label="The work interpretation">Whether the maintainer would accept a fix in the shared base class was my big question. #417 answered it: he fixed it there himself on Dec 4. Now I'm not sure whether he'll take my test and CI fixes as they are, since #417 changed the error type 10 of the tests expect, and the project moved to Python 3.14. For iso I didn't uppercase "us" to "US", because I can't see how the database stores the codes. That's a question for the maintainer.</p><h3>How I worked with AI</h3><p aria-label="AI process">I gave Google AI Studio the issue and the code. It found the same root cause and suggested a fix. I ran that fix in a copy of the repo: its test failed before and passed after, but its explanation of the bug was wrong, and its test used a test app. See the obstacle card. In December I used Claude Code to help run tests across Pydantic versions and trace the CI failure, and I'm reviewing every change before I open the PRs.</p></div></dialog>
+<dialog class="panel" id="decision" aria-labelledby="decision-heading"><div class="sheet"><button type="button" class="close">Close</button><h2 id="decision-heading">Decision</h2><div class="ev"><h3>Evidence</h3><p aria-label="Decision evidence">Where the 500 comes from: QueryBaseModel.__init__ in v3/models/queries.py
+    except ValidationError as e:
+        errors = e.errors()
+        ...
+        raise HTTPException(422, detail=errors)
+Errors from custom validators carry the raw ValueError object inside them (ctx={'error': ValueError(...)}). That object can’t be turned into JSON, so building the 422 response crashes and becomes a 500. Format-check errors don’t carry it, so they work.
+Every v3 query model inherits this class, and queries.py has 6 custom validators, so fixing only bbox would leave the rest broken.
+Before/after across all 39 v3 endpoints (Dec 2, 485 bad requests): all 30 crashes had this one cause, on 3 endpoints, from 5 kinds of input: bad bbox (12), bad coordinates (9), radius without coordinates (3), bbox + coordinates together (3), countries_id + iso together (3). With the shared change (drop the ValueError from the error list), 30 → 0, each with a readable message, e.g. "Invalid bounding box. Error(s): X min must be between -180 and 180". A bbox-only fix would have covered at most 15 of the 30.
+Another contributor's open PR (#406) makes the same shared-path change, and on Dec 4 the maintainer merged his own fix in the same place (#417), which confirms this decision.</p><p><a class="evidence-target" target="_blank" rel="noopener" href="https://github.com/openaq/openaq-api/pull/417">Open evidence</a></p></div><h3>What it cost me</h3><p aria-label="Trade-off">The change touches every query model instead of one validator, so it needs more testing and is a bigger ask for the maintainers to review.</p></div></dialog>
+<dialog class="panel" id="obstacle" aria-labelledby="obstacle-heading"><div class="sheet"><button type="button" class="close">Close</button><h2 id="obstacle-heading">Obstacle or open question</h2><div class="ev"><h3>Evidence</h3><p aria-label="Obstacle or open question evidence">What I checked when I ran the AI’s fix myself:
+✔ The core fix works: its test failed before and passed after.
+✘ Its explanation (works locally, breaks only in production because of a Pydantic version difference) doesn’t hold: production pins Pydantic 2.11.1, and my 2.13.5 also returns 500.
+✘ Its tests used a small test app, so they don’t prove the real /v3 routes are fixed.
+✘ It missed a second bug: the coordinates validator returns the placeholder "Invalid coordinates. Error(s): foo foo".
+
+What changed: I kept the fix idea, and my test now calls the real /v3 routes. It tests 5 inputs that crashed, like bbox=10,10,0,0, plus one that already got a 422, to make sure that stays a 422. The "foo foo" placeholder is gone in the current code.
+
+It happened again in December. The first version of the Pydantic startup fix passed on the new Pydantic versions but broke 2.11.1, the version production runs. I only caught it because I tested every version with and without the fix:
+Pydantic 2.12 / 2.13: fails without the fix, passes with it.
+Pydantic 2.11.1 (production), first version of the fix: fails. It broke production's version.
+Pydantic 2.11.1 (production), final version: passes.
+So now I test across versions, not just the one on my laptop.</p><p><a class="evidence-target" target="_blank" rel="noopener" href="https://github.com/openaq/openaq-api/pull/417">Open evidence</a></p></div><h3>What it cost me</h3><p aria-label="Trade-off">Checking the AI's work took time I could have spent opening a PR: re-running its fix, rewriting the test against the real /v3 routes, and proving its explanation wrong. While I was still verifying locally, the maintainer shipped the same fix himself (#417, Dec 4), so being careful cost me the chance to be the one whose fix got merged. Next time I'd open a draft PR early and do the verifying in public.</p></div></dialog>
+<script>
+(() => {
+  document.querySelectorAll('[data-open]').forEach(button => button.addEventListener('click', () => {
+    const dialog = document.getElementById(button.dataset.open);
+    if (dialog) dialog.showModal();
+  }));
+  document.querySelectorAll('dialog .close').forEach(button => button.addEventListener('click', () => button.closest('dialog').close()));
+  document.querySelectorAll('dialog.panel').forEach(dialog => {
+    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+    const evidence = dialog.querySelector('.ev');
+    if (evidence && evidence.textContent.trim() === 'Evidence') evidence.remove();
+    dialog.querySelectorAll('h3').forEach(heading => {
+      const next = heading.nextElementSibling;
+      if (!next || next.tagName === 'H3') heading.remove();
+    });
+  });
+})();
+</script></body></html>
