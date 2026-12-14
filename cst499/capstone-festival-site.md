@@ -178,3 +178,14 @@ Students present at their own laptops. Your tour has six stops, chosen to show t
 - Hosting and the QR code
 - Open question: Spanish version of the family path
 - What stamps the passport on the day. In the prototype it is a tap.
+
+## 14 December 2026: see everyone in a room
+
+Guests asked for a way to see the projects in a given room. Two doors to the same list, neither touching the tour or Visit next:
+
+- **Room chips on the Students tab.** All, Room 110, Room 111, Room 112 above the search box. A chip narrows the list to that room, sorted by table, with the heading "Room 111 · 10 students, by table"; search then works inside the room and the placeholder says so. A faculty member's "Your tour" block shows only while no chip and no search is active. The pick is kept while the page is open, not saved.
+- **The room pill on a student's page is a button.** "Room 111 · See all 10" opens a sheet with everyone in that room by table, the student on screen outlined and tagged "You are here". Tapping a row closes the sheet and opens that student. The hero pills now wrap so the Table pill stays on screen at 375 px.
+
+Design options (five, with phone mockups) are on the canvas https://claude.ai/artifact/BJPUvxw9Ajs2NUp9QQuHHS; A plus C were built.
+
+Checked at 375×812: chips fit on one line; Room 111 list; the pill, the sheet and a row tap; the tab round-trip check for family, student (ml, any), employer (games) and faculty (mix), all agree.
