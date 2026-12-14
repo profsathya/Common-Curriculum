@@ -482,7 +482,7 @@ window.FESTIVAL_DATA = {
       "id": "student-achsah-jojo",
       "tags": ["ai", "text", "fact-checking", "education"],
       "name": "Achsah Jojo",
-      "project": "Verifiable facts for graduate application drafts",
+      "project": "GradQuest: source-checked graduate program matching",
       "cat": "data",
       "work": [
         "data"
@@ -490,8 +490,8 @@ window.FESTIVAL_DATA = {
       "how": [],
       "room": 112,
       "table": 8,
-      "plain": "Achsah gathered facts from university pages for a tool that helps students draft application essays. She saved the source and exact quote for each fact, then made a check that rejects facts whose quotes are missing from the saved page.",
-      "desc": "Built a source-linked fact layer for GradQuest drafts and a checker that rejects facts whose quoted evidence is absent from the saved page.",
+      "plain": "Achsah built a fact layer for GradQuest, which matches prospective students with graduate programs and helps outline application essays. Its 1,039 program facts retain quotes from official sources, and a checker tests those quotes against saved pages.",
+      "desc": "Built 1,039 source-linked program facts and a quote checker for GradQuest matching and application drafts.",
       "claim": "I can turn messy public pages into structured facts that can be checked back against their original sources.",
       "fam": [
         "How can someone check a fact against the university page?",
@@ -504,13 +504,14 @@ window.FESTIVAL_DATA = {
       "poster": "posters/achsah-jojo.html",
       "linkedin": "",
       "photo": "",
-      "approved": false
+      "approved": false,
+      "posterSource": "final"
     },
     {
       "id": "student-joshua-lum",
       "tags": ["homelab", "networking", "security-plus", "certification"],
       "name": "Joshua Lum",
-      "project": "Homelab supplementing Security+ certification",
+      "project": "Security homelab: build, test, and recover",
       "cat": "security",
       "work": [
         "security"
@@ -518,9 +519,9 @@ window.FESTIVAL_DATA = {
       "how": [],
       "room": 111,
       "table": 4,
-      "plain": "Joshua built a practice network with a firewall, a gate that controls which computers can talk. He separated three test computers from his home network and confirmed that they can connect. The full firewall rules and attack tests are still ahead.",
-      "desc": "Built an isolated practice network with a firewall and three test computers; connectivity tests work, while rule and attack tests remain.",
-      "claim": "I can build a network where a firewall decides which computers are allowed to talk, then test that it works.",
+      "plain": "Joshua built a practice network with a firewall and three virtual machines. Connectivity works. He aims to test its defenses and recovery steps, but the poster does not yet establish completed attack tests.",
+      "desc": "Built a firewall-based lab with three connected virtual machines; attack and recovery results still need confirmation.",
+      "claim": "I can build a business network, test its defenses, and recover it after an attack.",
       "fam": [
         "How can the three computers reach each other through the firewall?",
         "What led you to keep the practice network separate from home?"
@@ -532,7 +533,8 @@ window.FESTIVAL_DATA = {
       "poster": "posters/joshua-lum.html",
       "linkedin": "",
       "photo": "",
-      "approved": false
+      "approved": false,
+      "posterSource": "final"
     },
     {
       "id": "student-jack-maldonado",
@@ -567,7 +569,7 @@ window.FESTIVAL_DATA = {
       "id": "student-abdalla-ali",
       "tags": ["homelab", "networking", "zeek", "logging"],
       "name": "Abdalla Mohamed Ali",
-      "project": "Virtualized Homelab",
+      "project": "Lightweight IT Homelab",
       "cat": "security",
       "work": [
         "security"
@@ -575,9 +577,9 @@ window.FESTIVAL_DATA = {
       "how": [],
       "room": 110,
       "table": 1,
-      "plain": "Abdalla built a virtual office-like computer environment. He chose to study network logs, records of computer traffic, instead of practicing support tickets. The environment is ready; logging and a written runbook are next.",
-      "desc": "Completed a Proxmox virtual homelab and chose network logging over ticket handling; Zeek logs and the runbook remain.",
-      "claim": "I can navigate my way through setting up virtual machines for a simulated IT environment",
+      "plain": "Abdalla set up three virtual machines to simulate an IT workplace. They can communicate, an HTTPS test succeeds, and Zeek records network connections. Recognizing TLS traffic and writing a repeatable runbook remain.",
+      "desc": "Built a three-VM homelab and tested HTTPS traffic; Zeek records connections, with TLS identification and a runbook still in progress.",
+      "claim": "I can set up a virtual environment that simulates an IT workplace.",
       "fam": [
         "What can the virtual computers do together now?",
         "What will the network logs help you notice?"
@@ -589,7 +591,8 @@ window.FESTIVAL_DATA = {
       "poster": "posters/abdalla-ali.html",
       "linkedin": "",
       "photo": "",
-      "approved": false
+      "approved": false,
+      "posterSource": "final"
     },
     {
       "id": "student-kyan-lee",
@@ -667,9 +670,9 @@ window.FESTIVAL_DATA = {
       ],
       "room": 112,
       "table": 8,
-      "plain": "Rene built parts of an iPhone app where local shops can find social media promoters and propose exchanges. It has profiles, search filters, and requests. He chose iPhone after observing shop owners use theirs, but still needs to test the app with both groups.",
-      "desc": "Built iOS profiles, search filters, and collaboration requests for Influ; account integration and testing with shops and influencers remain.",
-      "claim": "I can take ownership of a technical project by identifying what needs to be built and troubleshooting issues.",
+      "plain": "Rene built an iPhone app where local shops and social media creators can sign up, create profiles, search, and request collaborations. He is adding Meta API integration for verified creator metrics; testing with real users remains.",
+      "desc": "Built SwiftUI and Firebase signup, profiles, search, and collaboration requests; verified metrics and user testing remain.",
+      "claim": "I can take ownership of a technical project by breaking complex problems into tasks and troubleshooting toward a reliable, user-centered solution.",
       "fam": [
         "How can a shop find a local promoter in the app?",
         "What do you still need to learn from shop owners?"
@@ -682,7 +685,8 @@ window.FESTIVAL_DATA = {
       "poster": "posters/rene-reyes.html",
       "linkedin": "",
       "photo": "",
-      "approved": false
+      "approved": false,
+      "posterSource": "final"
     },
     {
       "id": "student-eric-salazar",
@@ -714,7 +718,7 @@ window.FESTIVAL_DATA = {
       "linkedin": "",
       "photo": "",
       "approved": false,
-      "posterSource": "version1"
+      "posterSource": "final"
     },
     {
       "id": "student-carlos-cupa",
@@ -889,9 +893,9 @@ window.FESTIVAL_DATA = {
       ],
       "room": 111,
       "table": 2,
-      "plain": "Andres chose three games to show his own development work, his role on a team, and his work leading a team. He has built the basic enemy behavior for a stealth game and still needs to document his part in the two team projects.",
-      "desc": "Selected three games for a portfolio and built enemy patrol, detection, chase, and search behavior in an independent stealth game.",
-      "claim": "Building Games, Working in Teams, and Leading Projects",
+      "plain": "Andres is building a portfolio that shows independent development, team contribution, and team leadership across three Unity projects. In his stealth game, enemies patrol, detect, chase, and search. He also led a multiplayer snowboarding team and is strengthening the evidence of his own role.",
+      "desc": "Built enemy patrol, detection, chase, and search behavior for a stealth game and led a multiplayer snowboarding project.",
+      "claim": "I can design and build gameplay systems independently, work in a team, and lead a game project.",
       "fam": [
         "How does the enemy find the player in your stealth game?",
         "What did you personally do on each team game?"
@@ -904,7 +908,8 @@ window.FESTIVAL_DATA = {
       "poster": "posters/andres-naranjo.html",
       "linkedin": "",
       "photo": "",
-      "approved": false
+      "approved": false,
+      "posterSource": "final"
     },
     {
       "id": "student-fernando-alvarado",
@@ -918,9 +923,9 @@ window.FESTIVAL_DATA = {
       "how": [],
       "room": 110,
       "table": 8,
-      "plain": "Fernando tested what happens when people ask an air-quality data service for information incorrectly. He reports finding one cause of misleading error messages and testing a fix across 39 kinds of requests.",
-      "desc": "Reported testing 485 bad-input requests across 39 OpenAQ API endpoints; a shared validation change reduced 30 crashes to zero in his tests.",
-      "claim": "When the API fails on bad inputs I can trace the failure to its root cause, and ship a tested fix",
+      "plain": "Fernando tested invalid requests across 39 OpenAQ v3 endpoints. In his local tests, a shared validation fix reduced 30 crashes to zero; the maintainer merged that shared-path fix. His other proposed test, CI, and ISO changes remain on local branches.",
+      "desc": "Tested 39 OpenAQ endpoints; a merged shared-path fix reduced 30 bad-input crashes to zero locally.",
+      "claim": "When an API fails on bad inputs, I can trace the cause and ship a tested fix.",
       "fam": [
         "What happened when you sent an incorrect request?",
         "How did your change help people understand the error?"
@@ -932,7 +937,8 @@ window.FESTIVAL_DATA = {
       "poster": "posters/fernando-alvarado.html",
       "linkedin": "",
       "photo": "",
-      "approved": false
+      "approved": false,
+      "posterSource": "final"
     },
     {
       "id": "student-robyn-felton",
@@ -978,9 +984,9 @@ window.FESTIVAL_DATA = {
       ],
       "room": 111,
       "table": 5,
-      "plain": "Ethan built a simulation of sensors for a slow-moving vehicle after the physical vehicle was unavailable. It shows what a distance sensor sees around the vehicle and what a depth camera sees ahead.",
-      "desc": "Built a Gazebo vehicle sensor simulation with lidar contacts and a depth-camera feed after the physical vehicle did not materialize.",
-      "claim": "I can develop creative alternative solutions in the face of changing circumstances that aim to continue progress toward the original goal.",
+      "plain": "When the physical vehicle did not arrive, Ethan simulated lidar and depth-camera sensors for a slow-moving vehicle. He also chose a four-wheel Ackermann steering layout to keep the project moving toward the original goal.",
+      "desc": "Built a Gazebo lidar and depth-camera simulation and selected four-wheel Ackermann steering after the physical vehicle was unavailable.",
+      "claim": "I can develop creative alternatives when circumstances change and keep making progress toward the original goal.",
       "fam": [
         "What do the points around the vehicle show?",
         "How did the project change when the vehicle was unavailable?"
@@ -994,13 +1000,14 @@ window.FESTIVAL_DATA = {
       "poster": "posters/ethan-stucky.html",
       "linkedin": "",
       "photo": "",
-      "approved": false
+      "approved": false,
+      "posterSource": "final"
     },
     {
       "id": "student-alejandro-quezada",
       "tags": ["music", "audio", "similarity", "machine-learning"],
       "name": "Alejandro Quezada",
-      "project": "Music Information Retrieval",
+      "project": "Music Information Retrieval playlist organizer",
       "cat": "ml",
       "work": [
         "ml"
@@ -1011,9 +1018,9 @@ window.FESTIVAL_DATA = {
       ],
       "room": 112,
       "table": 6,
-      "plain": "Alejandro made a tool that builds a playlist from songs that sound like a chosen song. A listener can change how similar the songs must be. He used a smaller existing audio model and saved its results so new searches run faster.",
-      "desc": "Built a playlist organizer using MERT audio embeddings and adjustable similarity thresholds; cached searches took about 0.9 seconds in an initial test.",
-      "claim": "Applying pretrained machine-learning models to organize music by sound similarity",
+      "plain": "Alejandro built a music organizer that uses a pretrained audio model to find songs that sound like a reference track. A listener can change the similarity threshold and generate different playlists from the same song.",
+      "desc": "Built a playlist organizer using pretrained audio embeddings and an adjustable similarity threshold.",
+      "claim": "I can apply pretrained machine-learning models to organize music by sound similarity.",
       "fam": [
         "How does changing the similarity setting change a playlist?",
         "What made saving model results useful for later searches?"
@@ -1026,13 +1033,14 @@ window.FESTIVAL_DATA = {
       "poster": "posters/alejandro-quezada.html",
       "linkedin": "",
       "photo": "",
-      "approved": false
+      "approved": false,
+      "posterSource": "final"
     },
     {
       "id": "student-justin-andreoli",
       "tags": ["disce-rna", "game", "biology", "education"],
       "name": "Justin Andreoli",
-      "project": "DisceRNA: a game about RNA shapes",
+      "project": "DisceRNA: learning to compare RNA structures",
       "cat": "games",
       "work": [
         "games"
@@ -1043,9 +1051,9 @@ window.FESTIVAL_DATA = {
       ],
       "room": 112,
       "table": 2,
-      "plain": "Justin worked on a game where players compare shapes from RNA, a molecule in living cells. He used a research tool to find which parts should line up and changed the game so it highlights and scores those parts.",
-      "desc": "Integrated RNAMotifScanX alignment ranges into DisceRNA levels so the game highlights scored RNA residue ranges; partial-similarity scoring remains under test.",
-      "claim": "I can use software engineering and biotechnology to design a game that teaches complex 3D RNA Motif Analysis",
+      "plain": "Justin worked on DisceRNA stages that teach players to compare RNA motif structures, including cases that are similar but not identical. He postponed scores and rewards until the team can define and validate a meaningful partial match.",
+      "desc": "Designed DisceRNA comparison stages for similar RNA motifs; scoring and rewards await a validated matching rule.",
+      "claim": "I can turn RNA analysis into a game that helps people learn to compare structures.",
       "fam": [
         "What parts of the RNA shapes does the game highlight?",
         "How does a player see whether two shapes are similar?"
@@ -1059,7 +1067,8 @@ window.FESTIVAL_DATA = {
       "poster": "posters/justin-andreoli.html",
       "linkedin": "",
       "photo": "",
-      "approved": false
+      "approved": false,
+      "posterSource": "final"
     },
     {
       "id": "student-timothy-felde",
@@ -1076,9 +1085,9 @@ window.FESTIVAL_DATA = {
       ],
       "room": 110,
       "table": 2,
-      "plain": "Timothy tested ways to measure whether two sounds seem alike. He compared the measurements with what people said in a listening test and found that sounds judged alike and different can receive overlapping scores.",
-      "desc": "Compared candidate audio similarity metrics with listening-test responses; distance distributions for same and different sounds still overlap.",
-      "claim": "I can design and carry out rigorous experiments to compare how different audio similarity metrics reflect human perceptual abilities.",
+      "plain": "Timothy compared numerical measures of audio similarity with human listening judgments. The current comparisons show overlapping scores for sounds listeners call alike and different; a twin-network model is a next step.",
+      "desc": "Compared candidate audio metrics with human listening responses; overlapping score distributions motivate further modeling.",
+      "claim": "I can design rigorous experiments to test how audio similarity metrics reflect human hearing.",
       "fam": [
         "How did listeners judge whether two sounds were alike?",
         "What does it mean when the two score groups overlap?"
@@ -1091,13 +1100,14 @@ window.FESTIVAL_DATA = {
       "poster": "posters/timothy-felde.html",
       "linkedin": "",
       "photo": "",
-      "approved": false
+      "approved": false,
+      "posterSource": "final"
     },
     {
       "id": "student-gael-romero",
       "tags": ["cloud", "permissions", "security", "google-cloud"],
       "name": "Gael Martinez Romero",
-      "project": "Cloud security certificate",
+      "project": "Google Cloud cybersecurity and least-privilege access",
       "cat": "cloud",
       "work": [
         "cloud",
@@ -1106,9 +1116,9 @@ window.FESTIVAL_DATA = {
       "how": [],
       "room": 110,
       "table": 7,
-      "plain": "Gael is working through a Google Cloud cybersecurity certificate and studying how cloud access controls protect systems and data. He has described the security questions he is exploring, but has not yet shown a tested setup or lab evidence in the poster.",
-      "desc": "Studying Google Cloud access controls; lab evidence is still pending.",
-      "claim": "I can identify potential security risks in cloud environments and apply cybersecurity principles to protect systems, sensitive data, and user access.",
+      "plain": "Gael is applying cloud security ideas to access control, vulnerability remediation, and data protection. His interactive poster demonstrates how simplified Cloud Storage roles grant different permissions under the least-privilege principle.",
+      "desc": "Demonstrated least-privilege Cloud Storage roles while studying cloud access, vulnerability, and data protection concepts.",
+      "claim": "I can evaluate cloud security risks and apply access controls, vulnerability remediation, and data protection principles.",
       "fam": [
         "What security risk are you investigating in the cloud labs?",
         "What have you tried so far to protect access?"
@@ -1120,7 +1130,8 @@ window.FESTIVAL_DATA = {
       "poster": "posters/gael-martinez-romero.html",
       "linkedin": "",
       "photo": "",
-      "approved": false
+      "approved": false,
+      "posterSource": "final"
     },
     {
       "id": "student-jacob-banducci",
@@ -1287,7 +1298,7 @@ window.FESTIVAL_DATA = {
       "id": "student-ethan-ayaay",
       "tags": ["disce-rna", "tutorial", "web", "education"],
       "name": "Ethan Ayaay",
-      "project": "DisceRNA tutorial system",
+      "project": "DisceRNA tutorial improvements and user testing",
       "cat": "games",
       "work": [
         "games",
@@ -1298,9 +1309,9 @@ window.FESTIVAL_DATA = {
       ],
       "room": 112,
       "table": 4,
-      "plain": "Ethan worked on a tutorial for DisceRNA, a game that asks players to compare RNA shapes. He designed reusable instructions and highlights so different levels can teach different actions without rebuilding the tutorial each time.",
-      "desc": "Designed a reusable tutorial component for DisceRNA with customizable text, popups, and interface highlights across levels.",
-      "claim": "I can implement and design a robust full-stack web application, integrating interactive frontend components with backend APIs and databases",
+      "plain": "Ethan refactored tutorial code and rewrote instructions for DisceRNA demo levels. He gathered beta tester feedback to check whether the steps clearly teach players to interact with and compare RNA structures.",
+      "desc": "Refactored tutorial code, revised demo-level instructions, and gathered beta feedback on their clarity.",
+      "claim": "I can improve an existing game by refactoring its tutorial code and refining instructions through user feedback.",
       "fam": [
         "What does the tutorial show a first-time player?",
         "How can one tutorial part work across different levels?"
@@ -1313,7 +1324,8 @@ window.FESTIVAL_DATA = {
       "poster": "posters/ethan-ayaay.html",
       "linkedin": "",
       "photo": "",
-      "approved": false
+      "approved": false,
+      "posterSource": "final"
     },
     {
       "id": "student-yadhira-bernal-morales",
@@ -1409,7 +1421,7 @@ window.FESTIVAL_DATA = {
       "id": "student-julius-sumagang",
       "tags": ["security", "files", "hashing", "monitoring"],
       "name": "Julius Sumagang",
-      "project": "FileShield for website owners",
+      "project": "FileShield for small-business website owners",
       "cat": "security",
       "work": [
         "security"
@@ -1419,9 +1431,9 @@ window.FESTIVAL_DATA = {
       ],
       "room": 112,
       "table": 5,
-      "plain": "Julius made a command-line tool that remembers a website's files and alerts the owner when a file is added, removed, or changed. He is testing how to tell normal updates from suspicious changes before building a dashboard.",
-      "desc": "Built a Python prototype that hashes website files, saves a baseline, and detects additions, deletions, and changes; alert severity remains under test.",
-      "claim": "I can design and implement a lightweight security monitoring tool that detects unauthorized changes to website files and presents clear alerts.",
+      "plain": "Julius built FileShield to check website files continuously and flag unapproved changes. It includes protected baselines, an approval and restore workflow, permission checks, reports, a local dashboard, automated tests, and alerts that owners can investigate.",
+      "desc": "Built continuous website-file monitoring with baselines, alerts, review, restore, permission checks, reports, and tests.",
+      "claim": "I can build and test a lightweight security system that detects unapproved website changes, preserves evidence, and supports human review.",
       "fam": [
         "How does FileShield notice that a website file changed?",
         "What makes a normal update different from a suspicious change?"
@@ -1433,7 +1445,8 @@ window.FESTIVAL_DATA = {
       "poster": "posters/julius-sumagang.html",
       "linkedin": "",
       "photo": "",
-      "approved": false
+      "approved": false,
+      "posterSource": "final"
     },
     {
       "id": "student-raphael-berjaoui",
@@ -1449,9 +1462,9 @@ window.FESTIVAL_DATA = {
       ],
       "room": 110,
       "table": 4,
-      "plain": "Raphael built a game where drawing a weapon chooses what the player uses. When similar drawings confused the game, he added distinguishing shapes, a teaching mode, and an unsure response. He also gave each weapon different strengths and drawbacks.",
-      "desc": "Built drawing recognition for melee and four guns, added teach mode and an unsure state, and tuned weapon damage in a training room.",
-      "claim": "I can build a game that recognizes what a player draws and turns it into a weapon.",
+      "plain": "Raphael built a first-person game that recognizes drawings for a melee weapon and four guns. Its playable systems now include aiming, headshots, a power-up, an eight-room tutorial, a first level, and movement such as sliding and wall running. Sound remains unfinished.",
+      "desc": "Built drawing recognition for five weapons plus an eight-room tutorial, first level, combat, and advanced movement; sound remains.",
+      "claim": "I can build a game that recognizes what a player draws and gives each weapon a clear role.",
       "fam": [
         "What happens when the game cannot recognize a drawing?",
         "How does drawing a sniper differ from drawing a shotgun?"
@@ -1464,13 +1477,14 @@ window.FESTIVAL_DATA = {
       "poster": "posters/raphael-berjaoui.html",
       "linkedin": "",
       "photo": "",
-      "approved": false
+      "approved": false,
+      "posterSource": "final"
     },
     {
       "id": "student-liam-smith",
       "tags": ["ios", "mobile", "bluetooth", "mac"],
       "name": "Liam Smith",
-      "project": "Control your Mac from your iPhone",
+      "project": "AirTrackpad: control a Mac from an iPhone",
       "cat": "mobile",
       "work": [
         "mobile"
@@ -1478,9 +1492,9 @@ window.FESTIVAL_DATA = {
       "how": [],
       "room": 110,
       "table": 5,
-      "plain": "Liam built a phone app that sends movement and clicks to a Mac over Bluetooth, a short-range wireless link. The connection dropped after idle time, so he added a signal every ten seconds. Keyboard shortcuts and a polished device menu are still planned.",
-      "desc": "Connected an iPhone controller to a Mac receiver over Bluetooth and added a ten-second ping after idle connections dropped.",
-      "claim": "I can control my Mac from my iPhone, including movement, left click, right click, keyboard shortcuts, Command, Option, Control.",
+      "plain": "Liam built AirTrackpad to control a Mac from an iPhone over Bluetooth. It supports cursor movement, clicks, scrolling, text input, shortcuts, modifier keys, and function keys. A ten-second heartbeat addresses idle disconnections; selecting among multiple Macs still needs improvement.",
+      "desc": "Built Bluetooth Mac control from an iPhone with pointer, text, scrolling, and shortcut input; device selection still needs work.",
+      "claim": "I can control a Mac from an iPhone over Bluetooth, including cursor, clicks, text, and keyboard shortcuts.",
       "fam": [
         "What can your phone control on the Mac today?",
         "How did you stop the Bluetooth connection from dropping?"
@@ -1492,13 +1506,14 @@ window.FESTIVAL_DATA = {
       "poster": "posters/liam-smith.html",
       "linkedin": "",
       "photo": "",
-      "approved": false
+      "approved": false,
+      "posterSource": "final"
     },
     {
       "id": "student-bhavishya-dash",
       "tags": ["game", "horror", "demo"],
       "name": "Bhavishya Dash",
-      "project": "Psychological horror game demo",
+      "project": "Project Suburbia: rule-based horror game AI",
       "cat": "games",
       "work": [
         "games"
@@ -1506,9 +1521,9 @@ window.FESTIVAL_DATA = {
       "how": [],
       "room": 111,
       "table": 4,
-      "plain": "Bhavishya planned a small horror game demo with four houses, a creature that follows the player, and ways to hide or escape. The poster says the claim and evidence are still unsettled.",
-      "desc": "Planned a four-house pre-alpha horror demo with an entity, hiding, escape, and basic gameplay; evidence remains unsettled.",
-      "claim": "Claim still being decided for Poster Version 1.",
+      "plain": "Bhavishya built a playable investigation demo whose enemy uses sight, hearing, and contact to find the player. It keeps bounded sensory memory, chooses intent with a StateTree, and moves with a Behavior Tree. An AI Director adjusts the encounter pace. Profiling improved actor updates, while rendering remains a bottleneck.",
+      "desc": "Built a playable horror demo with sensory memory, hierarchical enemy decisions, and an AI Director; rendering performance remains.",
+      "claim": "I can engineer rule-based enemy behavior that combines perception, memory, and hierarchical decision-making.",
       "fam": [
         "How will the creature find the player?",
         "What can a player do to hide or escape?"
@@ -1520,7 +1535,8 @@ window.FESTIVAL_DATA = {
       "poster": "posters/bhavishya-dash.html",
       "linkedin": "",
       "photo": "",
-      "approved": false
+      "approved": false,
+      "posterSource": "final"
     },
     {
       "id": "student-brandon-algarra",
@@ -1536,9 +1552,9 @@ window.FESTIVAL_DATA = {
       ],
       "room": 112,
       "table": 4,
-      "plain": "Brandon built a frontend hub for DisceRNA, a public science game about RNA structures. It brings level navigation, saved progress, achievements, settings, tutorials, and a lab page together. He still needs to test how consistently those features work with the existing gameplay.",
-      "desc": "Built the frontend hub for an RNA analysis game; integration with existing gameplay still needs testing.",
-      "claim": "I can design, build, test, and document a full-stack public science game that helps users analyze and compare RNA structures.",
+      "plain": "Brandon built a central frontend hub for DisceRNA with level navigation, saved progress, achievements, settings, tutorials, and a lab page. Integration with the existing gameplay still needs testing.",
+      "desc": "Built DisceRNA level, progress, achievement, settings, tutorial, and lab screens; integration testing remains.",
+      "claim": "I can design, build, test, and document a full-stack public science game for exploring RNA structures.",
       "fam": [
         "What can players do from the new hub?",
         "Which hub features have you tested with the existing game?"
@@ -1550,12 +1566,13 @@ window.FESTIVAL_DATA = {
       "poster": "posters/brandon-algarra.html",
       "linkedin": "",
       "photo": "",
-      "approved": false
+      "approved": false,
+      "posterSource": "final"
     },
     {
       "id": "student-jiaheng-xu",
       "name": "Jiaheng Xu",
-      "project": "Gaze-Based Interactive Game",
+      "project": "Phone head-tracking game",
       "cat": "games",
       "work": [
         "games",
@@ -1564,9 +1581,9 @@ window.FESTIVAL_DATA = {
       "how": [],
       "room": 110,
       "table": 2,
-      "plain": "Jiaheng connected tracking data from external devices to a computer and converted it into values a game can use. He added iPhone ARKit so players would not need a VR headset. He is testing whether the tracking makes gameplay reliable and intuitive.",
-      "desc": "Implemented a tracking connection and parameter conversion for a gaze-based game; gameplay reliability and usability remain under test.",
-      "claim": "I can integrate real-time tracking data from external devices into software and turn it into meaningful user interactions.",
+      "plain": "Jiaheng connected iPhone head tracking to a game camera so leaning changes the view of a scene on a flat screen. It works on his setup; consistent behavior across other devices still needs testing.",
+      "desc": "Used iPhone head tracking to change a game camera perspective; cross-device reliability remains untested.",
+      "claim": "I can use real-time head tracking on a phone to give a flat screen a sense of depth.",
       "fam": [
         "What changes in the game when your gaze moves?",
         "Why add a phone-based tracking option?"
@@ -1578,20 +1595,21 @@ window.FESTIVAL_DATA = {
       "poster": "posters/jiaheng-xu.html",
       "linkedin": "",
       "photo": "",
-      "approved": false
+      "approved": false,
+      "posterSource": "final"
     },
     {
       "id": "student-desiree-torres",
       "name": "Desiree Torres",
-      "project": "Tracking otter behavior from video",
+      "project": "Otter Vision: reusable sea otter video workflow",
       "cat": "ml",
       "work": ["ml", "data"],
       "how": ["partner"],
       "room": 110,
       "table": 4,
-      "plain": "Desiree is developing a way to track otters in aquarium video so staff can study where they spend time. She reports a recording and labeling pipeline; behavior summaries are still being built.",
-      "desc": "Reported building an otter-video pipeline and labeling workflow; a detector evaluation is described, while behavior measures and wider testing remain unfinished.",
-      "claim": "I can fine-tune a computer vision model to detect an animal and turn its positions over time into behavior measures.",
+      "plain": "Desiree built a workflow that records the Monterey Bay Aquarium otter cam, lets a model draft labels, and sends uncertain frames to volunteers. Her final poster reports 3,449 frames across three days and a validation mAP50 rise from 0.035 to 0.463. A held-out test and behavior measures remain.",
+      "desc": "Built an otter-cam recording and review workflow; reported improved validation detection, with held-out testing and behavior measures pending.",
+      "claim": "I can take a pain point, automate it, and deliver the result as a reusable workflow.",
       "fam": ["What can the detector tell staff about where otters spend time?", "Why check labels made by the model?"],
       "pro": "What new clips and tests will show whether the detector works for otters in water?",
       "lens": {"d": "Why keep human review in the labeling loop, and when would reviewing a sample be enough?"},
@@ -1599,7 +1617,7 @@ window.FESTIVAL_DATA = {
       "linkedin": "",
       "photo": "",
       "approved": false,
-      "placeholder": true
+      "posterSource": "final"
     },
     {
       "id": "student-chris-rensel-smith",
@@ -1620,20 +1638,20 @@ window.FESTIVAL_DATA = {
       "linkedin": "",
       "photo": "",
       "approved": false,
-      "posterSource": "version1"
+      "posterSource": "final"
     },
     {
       "id": "student-charles-stremel",
       "name": "Charles Stremel",
-      "project": "Zephyr MCUmgr SMP Wireshark decoder",
+      "project": "Wireshark SMP dissector for Zephyr devices",
       "cat": "security",
       "work": ["security"],
       "how": ["field"],
       "room": 112,
       "table": 1,
-      "plain": "Charles is preparing a Wireshark decoder for messages used to manage small devices. His Version 1 poster says the Zephyr workspace and QEMU are set up, while the management server and decoder still need to be built and tested.",
-      "desc": "Set up a Zephyr and QEMU lab for a planned Wireshark decoder; the management server, decoder, and packet-capture validation remain to be built and tested.",
-      "claim": "I can check Zephyr MCUmgr SMP packets against the protocol specification and decode them in Wireshark. In an isolated QEMU lab, I can trace an authorized management operation, show its effect on the device, and document how to restore the system.",
+      "plain": "Charles set up Zephyr and QEMU with user networking, sent an MCUmgr reset command, and decoded the captured packet into readable information in Wireshark. His poster describes continued work on checking protocol fields and documenting the device effect and recovery.",
+      "desc": "Sent a Zephyr MCUmgr reset in QEMU and decoded its packet in Wireshark; full field validation and recovery documentation remain.",
+      "claim": "I can decode Zephyr MCUmgr SMP packets in Wireshark and trace an authorized management operation in an isolated QEMU lab.",
       "fam": ["What can your decoder show about a device message?", "How will you know it read a packet correctly?"],
       "pro": "Which sample captures and expected fields will validate the decoder against Zephyr’s SMP specification?",
       "lens": {"d": "Why build a Wireshark decoder instead of a Python parser or general system-setup project?"},
@@ -1641,7 +1659,7 @@ window.FESTIVAL_DATA = {
       "linkedin": "",
       "photo": "",
       "approved": false,
-      "posterSource": "version1"
+      "posterSource": "final"
     },
     {
       "id": "student-kevin-crapo",

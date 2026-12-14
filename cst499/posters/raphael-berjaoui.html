@@ -88,7 +88,7 @@ body{background:var(--page);color:var(--ink);font-family:var(--serif);line-heigh
 .turns span{display:block;font-family:var(--sans);font-size:11.5px;font-weight:600;color:var(--muted)}
 
 /* evidence widgets */
-.tally{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;max-width:300px}
+.tally{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;max-width:300px}
 .tally i{aspect-ratio:1;border-radius:50%;background:#fff;border:1px solid var(--rule)}
 .tally i.on{background:var(--route);border-color:var(--route)}
 .runs{display:grid;grid-template-columns:70px 1fr;gap:8px 10px;align-items:center}
@@ -120,7 +120,8 @@ dialog.panel{position:fixed;inset:0;width:min(900px,95vw);height:85vh;max-width:
 dialog.panel[open]{display:block}dialog::backdrop{background:#0008}
 dialog .sheet{width:100%;max-width:none;height:100%;overflow:auto}
 .editor{max-width:1180px;margin:16px auto;padding:0 16px}.editor button,.editor a{margin-right:12px}
-.evidence-link{width:100%;font:inherit} [contenteditable]{overflow-wrap:anywhere}
+.evidence-link{width:100%;font:inherit}
+.evidence-video{display:block;width:100%;aspect-ratio:16/9;margin-top:10px;border:1px solid var(--rule);border-radius:6px;background:#000} [contenteditable]{overflow-wrap:anywhere}
 @media print{.editor{display:none}}
 .feedback-note{margin:10px 0 0;padding:10px 14px;border-left:4px solid #C98A00;background:#FBF1D9;color:#14283C;font-size:14.5px;line-height:1.45;max-width:72ch}
 .feedback-note a{color:#14283C;margin:0;padding:0;display:inline;min-width:0}
@@ -152,6 +153,7 @@ dialog .sheet{width:100%;max-width:none;height:100%;overflow:auto}
   dialog .sheet{padding:26px 20px}
 }
 
+
 </style><style>
   .imageye-selected {
     outline: 2px solid black !important;
@@ -160,30 +162,25 @@ dialog .sheet{width:100%;max-width:none;height:100%;overflow:auto}
 </style></head><body>
 <div class="laptop"><div class="bezel"><main class="screen" id="screen"><header class="title"><div class="inst"><div><p class="school">CST499 · Capstone</p><p class="degree">Interactive Poster</p></div></div><div class="person"><span class="slot name" aria-label="Student name">Raphael Berjaoui</span><span class="slot conc" aria-label="Concentration">Software Engineering</span></div></header>
 <section class="claim"><p class="big" aria-label="My claim">I can build a game that recognizes what a player draws and turns it into a weapon, and I can use game design to give each weapon a clear role.</p><p class="who" aria-label="My project">Capstone: Doodle Arsenal, a first-person game where you draw your own weapons</p></section><section class="cards" aria-label="My poster cards">
-<div class="card work"><span class="step">The work</span><p class="line" aria-label="The work title">The game has to tell which weapon a player drew from a messy doodle</p><p class="sub"><b>Why it matters:</b> <span aria-label="The work summary">drawing is the whole idea of the game, so if a player draws a sniper and gets a shotgun, the game feels unfair</span></p><button type="button" data-open="work" class="open">Open the work card</button></div>
-<div class="card decision"><span class="step">Decision</span><p class="line" aria-label="Decision title">Melee kills in one hit and a sniper headshot kills in one shot, instead of all weapons doing similar damage</p><p class="sub"><b>Because:</b> <span aria-label="Decision summary">if every weapon felt the same, it would not matter what the player drew. Each weapon needs a strength and a risk</span></p><button type="button" data-open="decision" class="open">Open the decision card</button></div>
-<div class="card obstacle"><span class="step">Obstacle or open question</span><p class="line" aria-label="Obstacle or open question title">Every gun is a long sideways shape, so the recognizer mixes them up</p><p class="sub"><b>What I did or will try:</b> <span aria-label="Obstacle or open question summary">gave each gun a feature to draw (scope, magazine, pump), added a teach mode to record more examples, and the notepad says “not sure” when it can’t decide</span></p><button type="button" data-open="obstacle" class="open">Open the obstacle or open question card</button></div>
-</section><p class="now" aria-label="Current status">Where it stands: the menu, settings, movement, drawing recognition for melee and four guns, aiming, headshots and the rainbow power-up work in the training room. Enemies, sound, a pause menu and accuracy testing with other players aren’t done yet.</p></main></div></div>
-<section class="notes" aria-label="My review and plan">
-<div><h3>What a visitor can see proven now</h3><p aria-label="Review: proven now">The notepad naming a drawing as melee, pistol, shotgun, machine gun or sniper, and saying “not sure” when it can’t decide. Each weapon’s damage, headshots, and the rainbow star working on the training dummy.</p></div>
-<div><h3>What I will change and why</h3><p aria-label="Review: change">Right now a tiny pistol and a huge pistol work exactly the same, so drawing carefully gives the player nothing. I will make the size of the drawing change the weapon: a bigger drawing hits harder but fires slower and moves you slower.</p></div>
-<div><h3>When and with what</h3><p aria-label="Plan">By 23 Nov: a one-page design sheet with the size rules for each weapon. By 30 Nov: build it in Godot, using the drawing’s size that the game already measures. 2 Dec rehearsal: have classmates draw each weapon and count how many it gets right. By 5 Dec: record a short video of each card and add the links.</p></div>
-</section>
+<div class="card work"><span class="step">The work</span><p class="line" aria-label="The work title">The game has to tell which weapon a player drew from a messy doodle.</p><p class="sub"><b>Why it matters:</b> <span aria-label="The work summary">Drawing is the whole idea of the game, so if a player draws a sniper and gets a shotgun, the game feels unfair.</span></p><button type="button" data-open="work" class="open">Open the work card</button></div>
+<div class="card decision"><span class="step">Decision</span><p class="line" aria-label="Decision title">Melee kills in one hit and a sniper headshot kills in one shot, instead of all weapons doing similar damage.</p><p class="sub"><b>Because:</b> <span aria-label="Decision summary">If every weapon felt the same, what the player drew would not matter, so each weapon needs a strength and a risk.</span></p><button type="button" data-open="decision" class="open">Open the decision card</button></div>
+<div class="card obstacle"><span class="step">Obstacle or open question</span><p class="line" aria-label="Obstacle or open question title">Every gun is a long sideways shape, so the recognizer mixes them up.</p><p class="sub"><b>What I did or will try:</b> <span aria-label="Obstacle or open question summary">I gave each gun a feature to draw (scope, magazine, pump), added a teach mode to record more examples, and made the notepad say “not sure” when it can’t decide.</span></p><button type="button" data-open="obstacle" class="open">Open the obstacle or open question card</button></div>
+</section><p class="now" aria-label="Current status">Where it stands: drawing recognition for melee and four guns, aiming, headshots, the rainbow power-up, a pause menu, an 8-room tutorial and a first level with enemies that shoot back all work. Movement now includes running, sliding, wall running, double jumping and ledge climbing. Sound isn’t done yet.</p></main></div></div>
 <dialog class="panel" id="work" aria-labelledby="work-heading"><div class="sheet"><button type="button" class="close">Close</button><h2 id="work-heading">The work</h2><div class="ev"><h3>Evidence</h3><svg viewBox="0 0 960 190" role="img" aria-label="How a drawing becomes a weapon: the player draws a sniper, the drawing is turned into 32 points, and the points are matched to the closest example drawing.">
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5A6878"/></marker></defs>
-<rect x="5" y="5" width="300" height="130" rx="8" fill="#fff" stroke="#D5DCE3"/>
-<rect x="330" y="5" width="300" height="130" rx="8" fill="#fff" stroke="#D5DCE3"/>
-<rect x="655" y="5" width="300" height="130" rx="8" fill="#fff" stroke="#D5DCE3" stroke-dasharray="6 4"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5A6878"></path></marker></defs>
+<rect x="5" y="5" width="300" height="130" rx="8" fill="#fff" stroke="#D5DCE3"></rect>
+<rect x="330" y="5" width="300" height="130" rx="8" fill="#fff" stroke="#D5DCE3"></rect>
+<rect x="655" y="5" width="300" height="130" rx="8" fill="#fff" stroke="#D5DCE3" stroke-dasharray="6 4"></rect>
 <g fill="none" stroke="#14283C" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke" transform="translate(21,-27.75) scale(0.45)">
-<polyline vector-effect="non-scaling-stroke" points="20,240 330,240 330,252 20,252 20,240"/><polyline vector-effect="non-scaling-stroke" points="330,232 470,232 620,245 620,300 575,300 470,265 330,265 330,232"/><polyline vector-effect="non-scaling-stroke" points="300,195 460,195 460,220 300,220 300,195"/><polyline vector-effect="non-scaling-stroke" points="340,220 340,232"/><polyline vector-effect="non-scaling-stroke" points="420,220 420,232"/></g>
+<polyline vector-effect="non-scaling-stroke" points="20,240 330,240 330,252 20,252 20,240"></polyline><polyline vector-effect="non-scaling-stroke" points="330,232 470,232 620,245 620,300 575,300 470,265 330,265 330,232"></polyline><polyline vector-effect="non-scaling-stroke" points="300,195 460,195 460,220 300,220 300,195"></polyline><polyline vector-effect="non-scaling-stroke" points="340,220 340,232"></polyline><polyline vector-effect="non-scaling-stroke" points="420,220 420,232"></polyline></g>
 <g fill="none" stroke="#B4BFCA" stroke-width="2" transform="translate(346,-27.75) scale(0.45)">
-<polyline vector-effect="non-scaling-stroke" points="20,240 330,240 330,252 20,252 20,240"/><polyline vector-effect="non-scaling-stroke" points="330,232 470,232 620,245 620,300 575,300 470,265 330,265 330,232"/><polyline vector-effect="non-scaling-stroke" points="300,195 460,195 460,220 300,220 300,195"/><polyline vector-effect="non-scaling-stroke" points="340,220 340,232"/><polyline vector-effect="non-scaling-stroke" points="420,220 420,232"/></g>
-<g id="work-dots" transform="translate(346,-27.75) scale(0.45)"></g>
+<polyline vector-effect="non-scaling-stroke" points="20,240 330,240 330,252 20,252 20,240"></polyline><polyline vector-effect="non-scaling-stroke" points="330,232 470,232 620,245 620,300 575,300 470,265 330,265 330,232"></polyline><polyline vector-effect="non-scaling-stroke" points="300,195 460,195 460,220 300,220 300,195"></polyline><polyline vector-effect="non-scaling-stroke" points="340,220 340,232"></polyline><polyline vector-effect="non-scaling-stroke" points="420,220 420,232"></polyline></g>
+<g id="work-dots" transform="translate(346,-27.75) scale(0.45)"><circle cx="20" cy="240" r="9" fill="#1E7C8A"></circle><circle cx="75.23361282511425" cy="240" r="9" fill="#1E7C8A"></circle><circle cx="130.4672256502285" cy="240" r="9" fill="#1E7C8A"></circle><circle cx="185.70083847534275" cy="240" r="9" fill="#1E7C8A"></circle><circle cx="240.934451300457" cy="240" r="9" fill="#1E7C8A"></circle><circle cx="296.1680641255713" cy="240" r="9" fill="#1E7C8A"></circle><circle cx="320.59832304931444" cy="252" r="9" fill="#1E7C8A"></circle><circle cx="265.36471022420017" cy="252" r="9" fill="#1E7C8A"></circle><circle cx="210.13109739908592" cy="252" r="9" fill="#1E7C8A"></circle><circle cx="154.89748457397167" cy="252" r="9" fill="#1E7C8A"></circle><circle cx="99.66387174885742" cy="252" r="9" fill="#1E7C8A"></circle><circle cx="44.43025892374315" cy="252" r="9" fill="#1E7C8A"></circle><circle cx="348.8033539013711" cy="232" r="9" fill="#1E7C8A"></circle><circle cx="404.0369667264854" cy="232" r="9" fill="#1E7C8A"></circle><circle cx="459.27057955159967" cy="232" r="9" fill="#1E7C8A"></circle><circle cx="514.3379900987736" cy="235.84262580856037" r="9" fill="#1E7C8A"></circle><circle cx="569.3653312946287" cy="240.61166204553447" r="9" fill="#1E7C8A"></circle><circle cx="620" cy="249.40913855429363" r="9" fill="#1E7C8A"></circle><circle cx="615.3572486205921" cy="300" r="9" fill="#1E7C8A"></circle><circle cx="560.8870417434533" cy="295.29568058115115" r="9" fill="#1E7C8A"></circle><circle cx="508.48783576527876" cy="277.8292785884263" r="9" fill="#1E7C8A"></circle><circle cx="455.3361282511426" cy="265" r="9" fill="#1E7C8A"></circle><circle cx="400.10251542602833" cy="265" r="9" fill="#1E7C8A"></circle><circle cx="344.86890260091405" cy="265" r="9" fill="#1E7C8A"></circle><circle cx="307.3647102242002" cy="195" r="9" fill="#1E7C8A"></circle><circle cx="362.5983230493145" cy="195" r="9" fill="#1E7C8A"></circle><circle cx="417.8319358744288" cy="195" r="9" fill="#1E7C8A"></circle><circle cx="460" cy="208.06554869954303" r="9" fill="#1E7C8A"></circle><circle cx="416.7008384753427" cy="220" r="9" fill="#1E7C8A"></circle><circle cx="361.46722565022844" cy="220" r="9" fill="#1E7C8A"></circle><circle cx="306.23361282511416" cy="220" r="9" fill="#1E7C8A"></circle></g>
 <g fill="none" stroke="#14283C" stroke-width="3" stroke-linejoin="round" transform="translate(675.5,-25.5) scale(0.45)">
-<polyline vector-effect="non-scaling-stroke" points="10,240 330,240 330,250 10,250 10,240"/><polyline vector-effect="non-scaling-stroke" points="330,232 470,232 620,245 620,300 575,300 470,265 330,265 330,232"/><polyline vector-effect="non-scaling-stroke" points="280,190 300,200 440,200 470,188 470,222 440,212 300,212 280,222 280,190"/><polyline vector-effect="non-scaling-stroke" points="380,212 380,232"/></g>
+<polyline vector-effect="non-scaling-stroke" points="10,240 330,240 330,250 10,250 10,240"></polyline><polyline vector-effect="non-scaling-stroke" points="330,232 470,232 620,245 620,300 575,300 470,265 330,265 330,232"></polyline><polyline vector-effect="non-scaling-stroke" points="280,190 300,200 440,200 470,188 470,222 440,212 300,212 280,222 280,190"></polyline><polyline vector-effect="non-scaling-stroke" points="380,212 380,232"></polyline></g>
 <text x="805" y="122" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-size="20" font-weight="700" fill="#BF2626">Looks like: Sniper</text>
-<line x1="307" y1="70" x2="326" y2="70" stroke="#5A6878" stroke-width="3" marker-end="url(#arrow)"/>
-<line x1="632" y1="70" x2="651" y2="70" stroke="#5A6878" stroke-width="3" marker-end="url(#arrow)"/>
+<line x1="307" y1="70" x2="326" y2="70" stroke="#5A6878" stroke-width="3" marker-end="url(#arrow)"></line>
+<line x1="632" y1="70" x2="651" y2="70" stroke="#5A6878" stroke-width="3" marker-end="url(#arrow)"></line>
 <g font-family="Archivo,Arial,sans-serif" font-size="17" fill="#14283C" text-anchor="middle">
 <text x="155" y="162">1. The player draws</text><text x="480" y="162">2. It becomes 32 points</text><text x="805" y="162">3. Closest example wins</text></g>
 <g font-family="Archivo,Arial,sans-serif" font-size="13.5" fill="#5A6878" text-anchor="middle">
@@ -196,7 +193,17 @@ dialog .sheet{width:100%;max-width:none;height:100%;overflow:auto}
 <tr><td><b>Weapons</b></td><td>Melee and 3 guns</td><td>Melee, pistol, shotgun, machine gun and sniper</td></tr>
 <tr><td><b>Learning new drawings</b></td><td>Change the code</td><td>Press F2, draw, click what it is</td></tr>
 </tbody></table>
-<p class="note" aria-label="The work evidence note">Live demo: I draw a weapon on the notepad and the “Looks like” line names it before I confirm.</p></div><h3>What I’m still not sure about</h3><p aria-label="The work interpretation">I don’t know yet how many examples of each weapon it needs before it recognizes drawings from people other than me reliably.</p></div></dialog>
+<p class="note" aria-label="The work evidence note">Live demo: I draw a weapon on the notepad and the “Looks like” line names it before I confirm.</p>
+<p class="note" style="margin:16px 0 6px"><b>What kind of model it uses</b></p>
+<p class="note" style="margin:0" aria-label="The work model">The game uses the $P point-cloud recognizer (Vatavu, Anthony and Wobbrock, 2012). It is a nearest-neighbor classifier, not a neural network. It keeps example drawings of each weapon and picks the example that is closest to the new drawing.</p>
+<table class="pk" style="margin-top:10px"><thead><tr><th>Step</th><th>What happens</th></tr></thead><tbody>
+<tr><td><b>1. Clean up</b></td><td>The strokes become 32 evenly spaced points, then get scaled and centered, so size and position on the page do not matter.</td></tr>
+<tr><td><b>2. Compare</b></td><td>Each point is paired with the closest unused point in an example, and the distances are added up. Stroke order and direction do not matter, and a mirrored drawing still matches.</td></tr>
+<tr><td><b>3. Decide</b></td><td>The weapon with the lowest total wins. If it barely beats the second best, the notepad says “not sure”.</td></tr>
+<tr><td><b>4. Learn</b></td><td>Pressing F2 saves a new drawing as an example. Only the newest 12 recorded examples of each weapon are compared, so it stays fast.</td></tr>
+</tbody></table>
+<p class="note" aria-label="The work model choice">Why I chose it: it works with only a few examples per weapon and decides instantly inside the game. A neural network would need hundreds of labeled drawings and a separate training step.</p>
+<a class="evidence-target" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1JUzQbxzVMqQ3o7Sjw2oNBoYuY877_rLU/view?usp=sharing">Open the evidence</a><iframe class="evidence-video" src="https://drive.google.com/file/d/1JUzQbxzVMqQ3o7Sjw2oNBoYuY877_rLU/preview" title="Video: the game naming each weapon I draw" allow="autoplay; fullscreen" allowfullscreen="" loading="lazy"></iframe></div><h3>What I’m still not sure about</h3><p aria-label="The work interpretation">I don’t know yet how many examples of each weapon it needs before it recognizes drawings from people other than me reliably.</p></div></dialog>
 <dialog class="panel" id="decision" aria-labelledby="decision-heading"><div class="sheet"><button type="button" class="close">Close</button><h2 id="decision-heading">Decision</h2><div class="ev"><h3>Evidence</h3><p class="note" style="margin:0 0 10px"><b>Hits to knock out the 100 HP dummy</b> (body shots, fewer is stronger)</p>
 <div class="hbars">
 <span>Melee</span><div class="track"><div class="fill" style="width:5%"></div></div><b>1</b>
@@ -213,23 +220,34 @@ dialog .sheet{width:100%;max-width:none;height:100%;overflow:auto}
 <tr><td><b>Pistol</b></td><td>Accurate</td><td>Low damage</td></tr>
 <tr><td><b>Machine gun</b></td><td>Fires very fast</td><td>5 damage per bullet</td></tr>
 </tbody></table>
-<p class="note" aria-label="Decision evidence">The highlighted rows are my decision. The rainbow star adds a reason to move around the map: double damage and 50 extra HP for 30 seconds.</p></div><h3>What it cost me</h3><p aria-label="Trade-off">I have only tested these numbers on a dummy that never fights back, so I don’t know yet if one-hit melee is too strong against a real opponent.</p></div></dialog>
+<p class="note" aria-label="Decision evidence">The highlighted rows are my decision. The rainbow star adds a reason to move around the map: double damage and 50 extra HP for 30 seconds.</p>
+<a class="evidence-target" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1X4_HXMEHxEL40Y3yTrQPRRNNXFaCKamW/view?usp=sharing">Open the evidence</a><iframe class="evidence-video" src="https://drive.google.com/file/d/1X4_HXMEHxEL40Y3yTrQPRRNNXFaCKamW/preview" title="Video: each weapon's strength and risk" allow="autoplay; fullscreen" allowfullscreen="" loading="lazy"></iframe></div><h3>What it cost me</h3><p aria-label="Trade-off">I have only tested these numbers on a dummy that never fights back, so I don’t know yet if one-hit melee is too strong against a real opponent.</p></div></dialog>
 <dialog class="panel" id="obstacle" aria-labelledby="obstacle-heading"><div class="sheet"><button type="button" class="close">Close</button><h2 id="obstacle-heading">Obstacle or open question</h2><div class="ev"><h3>Evidence</h3><svg viewBox="0 0 520 260" role="img" aria-label="A shotgun drawing and a sniper drawing scaled to the same width look almost the same. The sniper's scope, highlighted in yellow, is the main difference.">
-<rect x="2" y="2" width="516" height="256" rx="8" fill="#fff" stroke="#D5DCE3"/>
+<rect x="2" y="2" width="516" height="256" rx="8" fill="#fff" stroke="#D5DCE3"></rect>
 <g font-family="Archivo,Arial,sans-serif" font-size="15" fill="#14283C"><text x="20" y="28"><tspan font-weight="700">Shotgun</tspan> (520 × 85 before scaling)</text><text x="20" y="148"><tspan font-weight="700">Sniper</tspan> (600 × 105 before scaling)</text></g>
 <g fill="none" stroke="#14283C" stroke-width="3" stroke-linejoin="round" transform="translate(-1.5,-120.4) scale(0.769)">
-<polyline vector-effect="non-scaling-stroke" points="80,220 380,220 380,238 80,238 80,220"/><polyline vector-effect="non-scaling-stroke" points="130,240 240,240 240,265 130,265 130,240"/><polyline vector-effect="non-scaling-stroke" points="380,215 450,215 600,240 600,300 560,300 450,265 380,265 380,215"/><polyline vector-effect="non-scaling-stroke" points="440,265 430,290 410,265"/></g>
+<polyline vector-effect="non-scaling-stroke" points="80,220 380,220 380,238 80,238 80,220"></polyline><polyline vector-effect="non-scaling-stroke" points="130,240 240,240 240,265 130,265 130,240"></polyline><polyline vector-effect="non-scaling-stroke" points="380,215 450,215 600,240 600,300 560,300 450,265 380,265 380,215"></polyline><polyline vector-effect="non-scaling-stroke" points="440,265 430,290 410,265"></polyline></g>
 <g fill="none" stroke="#14283C" stroke-width="3" stroke-linejoin="round" transform="translate(46.7,32) scale(0.667)">
-<polyline vector-effect="non-scaling-stroke" points="20,240 330,240 330,252 20,252 20,240"/><polyline vector-effect="non-scaling-stroke" points="330,232 470,232 620,245 620,300 575,300 470,265 330,265 330,232"/><polyline vector-effect="non-scaling-stroke" points="340,220 340,232"/><polyline vector-effect="non-scaling-stroke" points="420,220 420,232"/>
-<polyline vector-effect="non-scaling-stroke" points="300,195 460,195 460,220 300,220 300,195" stroke="#C98A00" stroke-width="6"/></g>
+<polyline vector-effect="non-scaling-stroke" points="20,240 330,240 330,252 20,252 20,240"></polyline><polyline vector-effect="non-scaling-stroke" points="330,232 470,232 620,245 620,300 575,300 470,265 330,265 330,232"></polyline><polyline vector-effect="non-scaling-stroke" points="340,220 340,232"></polyline><polyline vector-effect="non-scaling-stroke" points="420,220 420,232"></polyline>
+<polyline vector-effect="non-scaling-stroke" points="300,195 460,195 460,220 300,220 300,195" stroke="#C98A00" stroke-width="6"></polyline></g>
 <text x="370" y="168" font-family="Archivo,Arial,sans-serif" font-size="14" font-weight="700" fill="#8A5E00">← the scope</text>
 </svg>
 <span class="cap" aria-label="Obstacle evidence caption">Both drawings scaled to the same width, the way the recognizer sees them. Without the scope, they are almost the same shape.</span>
 <p class="note" style="margin:14px 0 8px"><b>What I changed</b></p>
 <div class="lab"><span>Scope = sniper</span><span>Magazine = machine gun</span><span>Pump = shotgun</span><span>“(not sure)” label</span><span>F2 teach mode</span></div>
-<p class="note" style="margin:14px 0 8px"><b>Still open:</b> how often it guesses right for other people. I will test 12 drawings at the 2 December rehearsal.</p>
-<div class="tally" aria-label="0 of 12 rehearsal drawings tested so far"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<p class="note" aria-label="Obstacle or open question evidence">Not solved yet. Each filled dot will be a drawing it named correctly.</p></div><h3>What it cost me</h3><p aria-label="Trade-off">Time spent drawing and recording examples for each weapon, and players have to draw a little more carefully than I first wanted.</p></div></dialog>
+<p class="note" style="margin:14px 0 8px"><b>Proof 1, each weapon has a clear role:</b> the numbers in the game show each weapon wins at a different job. An enemy has 100 HP.</p>
+<table class="pk"><thead><tr><th>Weapon</th><th>Best at</th><th>Time to knock out</th><th>Risk</th></tr></thead><tbody>
+<tr><td><b>Melee</b></td><td>Instant knockout up close</td><td>1 hit</td><td>Only reaches 2.5 m</td></tr>
+<tr><td><b>Pistol</b></td><td>Most accurate, steady at any range</td><td>9 body shots, about 2.4 s</td><td>Slowest to knock out</td></tr>
+<tr><td><b>Shotgun</b></td><td>Huge damage close (8 pellets, up to 80)</td><td>2 blasts, about 0.9 s</td><td>Only reaches 30 m and spreads wide</td></tr>
+<tr><td><b>Machine gun</b></td><td>Hold to fire, keeps up pressure</td><td>20 shots, about 1.5 s</td><td>Small hits that spread out</td></tr>
+<tr><td><b>Sniper</b></td><td>Longest reach (300 m), 4x zoom</td><td>1 headshot</td><td>1.2 s between shots, wild without aiming</td></tr>
+</tbody></table>
+<p class="note" style="margin:16px 0 8px"><b>Proof 2, how well it reads messy drawings:</b> I draw each of the 5 weapons 4 ways (neat, fast, small and flipped) for 20 drawings in total.</p>
+<div class="tally" aria-label="19 of 20 drawings named correctly"><i class="on" style="cursor: pointer;"></i><i class="on" style="cursor: pointer;"></i><i class="on" style="cursor: pointer;"></i><i class="on" style="cursor: pointer;"></i><i class="on" style="cursor: pointer;"></i><i class="on" style="cursor: pointer;"></i><i class="on" style="cursor: pointer;"></i><i class="on" style="cursor: pointer;"></i><i class="on" style="cursor: pointer;"></i><i class="on" style="cursor: pointer;"></i><i class="on" style="cursor: pointer;"></i><i class="on" style="cursor: pointer;"></i><i class="on" style="cursor: pointer;"></i><i class="on" style="cursor: pointer;"></i><i class="on" style="cursor: pointer;"></i><i class="on" style="cursor: pointer;"></i><i class="on" style="cursor: pointer;"></i><i class="on" style="cursor: pointer;"></i><i class="on" style="cursor: pointer;"></i><i style="cursor: pointer;"></i></div>
+<span class="cap">Each filled dot is a drawing it named correctly.</span>
+<p class="note" aria-label="Obstacle or open question evidence">Result: 19 of 20 named correctly. The drawing it got wrong most was the shotgun. What I learned: The recognizer is right most of the time, even when I draw fast, small or flipped. The one it missed was a shotgun. A shotgun and a sniper are both long and thin, so the pump is the main thing that tells the shotgun apart.</p>
+<a class="evidence-target" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1orM8t65J-JDVUrXgyGjy1Qtn8bVpj6Ki/view?usp=sharing">Open the evidence</a><iframe class="evidence-video" src="https://drive.google.com/file/d/1orM8t65J-JDVUrXgyGjy1Qtn8bVpj6Ki/preview" title="Video: shotgun and sniper drawings, and the 20 drawing test" allow="autoplay; fullscreen" allowfullscreen="" loading="lazy"></iframe></div><h3>What it cost me</h3><p aria-label="Trade-off">Time spent drawing and recording examples for each weapon, and players have to draw a little more carefully than I first wanted.</p></div></dialog>
 <script>
 (() => {
   document.querySelectorAll('[data-open]').forEach(button => button.addEventListener('click', () => {
@@ -258,5 +276,14 @@ var length=0;strokes.forEach(function(s){for(var i=1;i<s.length;i++)length+=dist
 var step=length/31,points=[strokes[0][0]],carried=0;
 strokes.forEach(function(s){var prev=s[0];for(var i=1;i<s.length;i++){var next=s[i],d=dist(prev,next);while(d>0&&carried+d>=step){var t=(step-carried)/d;prev=[prev[0]+(next[0]-prev[0])*t,prev[1]+(next[1]-prev[1])*t];points.push(prev);d=dist(prev,next);carried=0;}carried+=d;prev=next;}});
 points.slice(0,32).forEach(function(p){var c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',p[0]);c.setAttribute('cy',p[1]);c.setAttribute('r','9');c.setAttribute('fill','#1E7C8A');g.appendChild(c);});
+})();
+// Clicking a tally dot marks that drawing as named correctly. Filled dots are kept in the downloaded poster.
+(function(){
+var tally=document.querySelector('.tally');if(!tally)return;
+tally.querySelectorAll('i').forEach(function(dot){dot.style.cursor='pointer';dot.addEventListener('click',function(){
+if(document.getElementById('present').textContent!=='Preview presentation')return;
+dot.classList.toggle('on');
+tally.setAttribute('aria-label',tally.querySelectorAll('i.on').length+' of '+tally.querySelectorAll('i').length+' drawings named correctly');
+document.dispatchEvent(new Event('input'));});});
 })();
 </script></body></html>

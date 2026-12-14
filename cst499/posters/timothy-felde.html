@@ -127,6 +127,36 @@ dialog .sheet{width:100%;max-width:none;height:100%;overflow:auto}
 .feedback-note a::after{content:none}
 .editor .feedback-note{margin:12px 0 14px}
 
+#work .evidence-plot {
+  margin: 12px 0 16px;
+}
+
+#work .evidence-plot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#decision .metric-plots {
+  display: grid;
+  gap: 18px;
+  margin: 16px 0;
+}
+
+#decision .metric-plots img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#obstacle .summary-table {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 16px 0;
+}
+
+
 /* Public poster viewer: let the student work use the available screen. */
 .screen{aspect-ratio:auto;min-height:650px;overflow:visible}
 .slot{overflow-wrap:anywhere;border-bottom:0}
@@ -152,17 +182,44 @@ dialog .sheet{width:100%;max-width:none;height:100%;overflow:auto}
   dialog .sheet{padding:26px 20px}
 }
 
+
 </style></head><body>
 <div class="laptop"><div class="bezel"><main class="screen" id="screen"><header class="title"><div class="inst"><div><p class="school">CST499 · Capstone</p><p class="degree">Interactive Poster</p></div></div><div class="person"><span class="slot name" aria-label="Student name">Timothy Felde</span><span class="slot conc" aria-label="Concentration">Data Science</span></div></header>
-<section class="claim"><p class="big" aria-label="My claim">I can design and carry out rigorous experiments to compare how different audio similarity metrics reflect human perceptual abilities.</p><p class="who" aria-label="My project">Capstone: Sound similarity metrics for the automatic sound design project</p></section><section class="cards" aria-label="My poster cards">
+<section class="claim"><p class="big" aria-label="My claim">I can design and carry out rigorous experiments to compare how different audio similarity metrics reflect how people hear.
+</p><p class="who" aria-label="My project">Capstone: Sound similarity metrics for the automatic sound design project</p></section><section class="cards" aria-label="My poster cards">
 <div class="card work"><span class="step">The work</span><p class="line" aria-label="The work title">The current metric is not a consistent or reliable way of measuring sound similarity</p><p class="sub"><b>Why it matters:</b> <span aria-label="The work summary">We use this metric to guide optimization and measure success at scale. </span></p><button type="button" data-open="work" class="open">Open the work card</button></div>
 <div class="card decision"><span class="step">Decision</span><p class="line" aria-label="Decision title">Compare several candidate metrics instead of selecting one from literature alone</p><p class="sub"><b>Because:</b> <span aria-label="Decision summary">A metric may look promising in a paper, but still disagree with what listeners hear</span></p><button type="button" data-open="decision" class="open">Open the decision card</button></div>
 <div class="card obstacle"><span class="step">Obstacle or open question</span><p class="line" aria-label="Obstacle or open question title">Same and different sounds often have overlapping distances</p><p class="sub"><b>What I did or will try:</b> <span aria-label="Obstacle or open question summary">Train a twin network to learn a better representation of audio that can separate alike sounds from different sounds</span></p><button type="button" data-open="obstacle" class="open">Open the obstacle or open question card</button></div>
 </section></main></div></div>
-<dialog class="panel" id="work" aria-labelledby="work-heading"><div class="sheet"><button type="button" class="close">Close</button><h2 id="work-heading">The work</h2><div class="ev"><h3>Evidence</h3><p aria-label="The work evidence">EVIDENCE: Box + jitter plot showing distribution of distance values for both same and different responses for the current metric. State rates of agreement with the responses from the listening test.</p></div><h3>What I’m still not sure about</h3><p aria-label="The work interpretation">There is an open-ended question about how a distance metric's meaning changes when it comes to sounds that are completely different. For example, it's easier to assign distance to sounds that are close, but somewhat distinct, whereas with two sounds that are completely different, humans can't/don't generally assign distance values, they just intuitively know that they are different.</p></div></dialog>
-<dialog class="panel" id="decision" aria-labelledby="decision-heading"><div class="sheet"><button type="button" class="close">Close</button><h2 id="decision-heading">Decision</h2><div class="ev"><h3>Evidence</h3><p aria-label="Decision evidence">EVIDENCE: Maybe provide a link to each of the papers reviewed in the process of coming up with candidate metrics to analyze. Show box + jitter plots for each of the candidate metrics, plus the current metric. Or, show a table of agreement rates for each of the candidate metrics, plus the current metric.</p></div><h3>What it cost me</h3><p aria-label="Trade-off">This choice cost time to gather different candidate metrics from a literature review, prepare and conduct a listening test on a substantial number of pairs of sounds, and analysis of each candidate metric.
+<dialog class="panel" id="work" aria-labelledby="work-heading"><div class="sheet"><button type="button" class="close">Close</button><h2 id="work-heading">The work</h2><div class="ev"><h3>Evidence</h3><p aria-label="The work evidence">Ideally, we want to see all same responses below the threshold, and all different responses above the threshold. "Current threshold" is a value we found in previous work; "fitted threshold" is a value we found by calculating balanced agreement, which maximizes the number of same responses below threshold and different responses above threshold.</p><figure class="evidence-plot">
+  <img src="imgs/log-Mel_RMS_plot.png" alt="Log-Mel RMS distances grouped by same and different listening-test responses. The groups overlap. The current threshold is 0.742960 and the fitted threshold is 0.929358.">
+</figure><p><a class="evidence-target" target="_blank" rel="noopener" href="https://docs.google.com/presentation/d/1hvcJWsCrPxOHz3R9_vzWruikrB-2ZqMTfb-KEJFASi4/edit?usp=sharing">Open evidence</a></p></div><h3>What I’m still not sure about</h3><p aria-label="The work interpretation">There is an open-ended question about how a distance metric's meaning changes when it comes to sounds that are completely different. For example, it's easier to assign distance to sounds that are close, but somewhat distinct, whereas with two sounds that are completely different, humans do not generally assign distance values, they just intuitively know that they are different.</p><h3>How I worked with AI</h3><p aria-label="AI process">I used AI to find different research papers, and I reviewed these papers myself to find candidate metrics to analyze. I also used AI to generate code for my Python notebook, which I then reviewed and modified as needed.
 </p></div></dialog>
-<dialog class="panel" id="obstacle" aria-labelledby="obstacle-heading"><div class="sheet"><button type="button" class="close">Close</button><h2 id="obstacle-heading">Obstacle or open question</h2><div class="ev"><h3>Evidence</h3><p aria-label="Obstacle or open question evidence">Highlight overlap within previous box + jitter plots for each candidate metric (highlight disagreeing cases), show that there is still overlap and significant rates of disagreement</p></div><h3>What it cost me</h3><p aria-label="Trade-off">More time and work are needed in order to come up with a stronger solution to this problem. Another direction needs to be taken.</p></div></dialog>
+<dialog class="panel" id="decision" aria-labelledby="decision-heading"><div class="sheet"><button type="button" class="close">Close</button><h2 id="decision-heading">Decision</h2><div class="ev"><h3>Evidence</h3><p aria-label="Decision evidence">I reviewed the following research papers and selected 4 candidate metrics to analyze, along with 2 other metrics not found in the literature.
+
+INVERSYNTH II: SOUND MATCHING VIA SELF-SUPERVISED SYNTHESIZER-PROXY AND INFERENCE-TIME FINETUNING (Barkan et al., 2023) - https://archives.ismir.net/ismir2023/paper/000076.pdf
+
+DDSP: DIFFERENTIABLE DIGITAL SIGNAL PROCESSING (Engel at al., 2020) - https://arxiv.org/pdf/2001.04643
+
+ASSESSING THE ALIGNMENT OF AUDIO REPRESENTATIONS WITH TIMBRE SIMILARITY RATINGS (Tian et al., 2025)  - https://arxiv.org/pdf/2507.07764
+
+EVALUATING SOUND SIMILARITY METRICS FOR DIFFERENTIABLE, ITERATIVE SOUND-MATCHING (Salimi et al., 2025) - https://arxiv.org/pdf/2506.22628
+
+PERCEPTUAL–NEURAL–PHYSICAL SOUND MATCHING (Han et al., 2023) - https://arxiv.org/pdf/2301.02886
+
+</p>
+<div class="metric-plots" aria-label="Candidate metric results">
+  <img src="imgs/MFCC_MAE_plot.png" alt="MFCC MAE distances grouped by same and different listening-test responses.">
+  <img src="imgs/Mel-Spectrogram_MAE_plot.png" alt="Mel-spectrogram MAE distances grouped by same and different listening-test responses.">
+  <img src="imgs/multi-scale_log-STFT_plot.png" alt="Multi-scale log-STFT distances grouped by same and different listening-test responses.">
+  <img src="imgs/PCA-32_plot.png" alt="PCA-32 Euclidean distances grouped by same and different listening-test responses.">
+  <img src="imgs/PCA-64_plot.png" alt="PCA-64 Euclidean distances grouped by same and different listening-test responses.">
+</div>
+<p><a class="evidence-target" target="_blank" rel="noopener" href="https://github.com/tfelde/capstone_asd_research/blob/main/notebooks/capstone_sound_similarity_metrics.ipynb">Open evidence</a></p></div><h3>What it cost me</h3><p aria-label="Trade-off">This choice cost time to gather different candidate metrics from a literature review, prepare and conduct a listening test on a substantial number of pairs of sounds, and analysis of each candidate metric.
+</p></div></dialog>
+<dialog class="panel" id="obstacle" aria-labelledby="obstacle-heading"><div class="sheet"><button type="button" class="close">Close</button><h2 id="obstacle-heading">Obstacle or open question</h2><div class="ev"><h3>Evidence</h3><p aria-label="Obstacle or open question evidence">There is still an overlap in distances between "same" and "different" responses, and significant rates of disagreement.</p>
+    <img class="summary-table" src="imgs/summary_table.png" alt="Comparison of six sound similarity metrics showing same agreement, different agreement, balanced agreement, accuracy, and ROC AUC.">
+  <p><a class="evidence-target" target="_blank" rel="noopener" href="https://github.com/tfelde/capstone_asd_research/blob/main/imgs/summary_table.png">Open evidence</a></p></div><h3>What it cost me</h3><p aria-label="Trade-off">More time and work are needed in order to come up with a stronger solution to this problem. Another direction needs to be taken.</p></div></dialog>
 <script>
 (() => {
   document.querySelectorAll('[data-open]').forEach(button => button.addEventListener('click', () => {

@@ -1,6 +1,4 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Liam Smith · Interactive Poster</title><style>body{margin:0;background:#f1eee4}</style></head><body>
-<div id="interactive-poster" aria-label="Interactive poster">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Liam Smith · Interactive Poster</title><style>*{box-sizing:border-box}html,body{margin:0}body{background:#e9edf1;padding:16px}@media(max-width:760px){body{padding:0;background:#fbfaf5}}</style></head><body><div id="interactive-poster" aria-label="Interactive poster mockup">
   <style>
     #interactive-poster {
       --ink: #17212b;
@@ -45,12 +43,12 @@
     #interactive-poster .card { background: #fffdf8; border: 1px solid var(--line); border-radius: 17px; padding: 18px; min-height: 270px; display: flex; flex-direction: column; gap: 14px; }
     #interactive-poster .card.work { border-top: 5px solid var(--blue); }
     #interactive-poster .card.decision { border-top: 5px solid var(--orange); }
-    #interactive-poster .card.obstacle { border-top: 5px solid var(--green); }
+    #interactive-poster .card.challenges { border-top: 5px solid var(--green); }
     #interactive-poster .card-top { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
     #interactive-poster .badge { border-radius: 999px; padding: 5px 8px; font-size: 11px; font-weight: 700; background: var(--paper-2); color: var(--muted-ink); }
     #interactive-poster .card.work .badge { background: var(--blue-soft); color: #365a96; }
     #interactive-poster .card.decision .badge { background: var(--orange-soft); color: #98501f; }
-    #interactive-poster .card.obstacle .badge { background: var(--green-soft); color: #35664f; }
+    #interactive-poster .card.challenges .badge { background: var(--green-soft); color: #35664f; }
     #interactive-poster .card-body { color: var(--muted-ink); font-size: 14px; }
     #interactive-poster .card-evidence { margin-top: auto; padding-top: 14px; border-top: 1px dashed var(--line); }
     #interactive-poster .evidence-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted-ink); font-weight: 700; }
@@ -76,72 +74,130 @@
       #interactive-poster .timeline { grid-template-columns: 1fr; }
       #interactive-poster .section-head { align-items: flex-start; flex-direction: column; gap: 5px; }
     }
-
-    @media (max-width:760px){
-      #interactive-poster{border:0;border-radius:0;box-shadow:none}
-      #interactive-poster .poster-page{padding:24px 18px}
-      #interactive-poster .card{min-height:0}
-      #interactive-poster h1{font-size:clamp(32px,9vw,46px)}
-    }
   </style>
 
-  <section id="poster-view" class="poster-page" aria-label="Poster">
-    <div class="eyebrow">Interactive Poster · first version</div>
-    <h1>Control your Mac from your iPhone.</h1>
-    <p class="subhead">A Bluetooth connection between an iPhone app and a receiver app on the Mac, with keyboard input and cursor input.</p>
+  <div class="poster-nav" role="tablist" aria-label="Poster views">
+    <button type="button" role="tab" aria-selected="true" aria-controls="poster-view" data-view="poster-view">Poster</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="plaintext-view" data-view="plaintext-view">Plaintext</button>
+  </div>
+
+  <section id="poster-view" class="poster-page" role="tabpanel" aria-label="Running poster view">
+    <div class="eyebrow">AirTrackpad · Interactive Poster</div>
+    <h1>Control a Mac from an iPhone.</h1>
+    <p class="subhead">AirTrackpad uses a Bluetooth connection between an iPhone app and a Mac receiver app to send cursor and keyboard input.</p>
 
     <div class="claim">
       <div class="claim-label">My claim now</div>
-      <p class="claim-text">I can control my Mac from my iPhone, including movement, left click, right click, keyboard shortcuts, Command, Option, Control, and the function keys.</p>
+      <p class="claim-text">I can control a Mac from an iPhone over Bluetooth, including cursor movement, left click, right click, text input, keyboard shortcuts, Command, Control, Option, Fn, and the function keys.</p>
     </div>
 
     <div class="section-head">
       <h2>Three cards</h2>
-      <span class="section-note">Select a card to reveal the evidence detail.</span>
+      <span class="section-note">Each card shows the decision, evidence, and live demonstration.</span>
     </div>
     <div class="cards">
       <article class="card work">
-        <div class="card-top"><h2>Work</h2><span class="badge">live demo</span></div>
-        <p class="card-body">They could connect to my Mac via my phone and be able to fully control it.</p>
-        <div class="card-evidence"><div class="evidence-label">Best form</div><div class="evidence-value">A live demo</div></div>
+        <div class="card-top"><h2>Work</h2><span class="badge">LIVE DEMO</span></div>
+        <p class="card-body">Connect the iPhone to the Mac receiver, then use the iPhone to move the cursor, left-click, right-click, type, scroll, and send keyboard input.</p>
+        <div class="card-evidence"><div class="evidence-label">Evidence</div><div class="evidence-value">The Mac responds to the iPhone in real time.</div></div>
+        <button type="button" data-detail="work-detail" aria-expanded="false">Show live demo</button>
+        <p id="work-detail" class="detail">Start with the Mac receiver advertising. Connect the iPhone, open the trackpad, and demonstrate cursor movement, both mouse buttons, text input, the function-key surface, modifier keys, and the number pad while the Mac screen shows each result.</p>
       </article>
 
       <article class="card decision">
-        <div class="card-top"><h2>Decision</h2><span class="badge">architecture</span></div>
-        <p class="card-body">The Mac is the peripheral and the iPhone is central in regard to Bluetooth.</p>
-        <div class="architecture" aria-label="Architecture diagram placeholder"><span class="node iphone">iPhone<br>central</span><span class="arrow">→</span><span class="node mac">Mac<br>peripheral</span></div>
-        <div class="card-evidence"><div class="evidence-label">Best form</div><div class="evidence-value">An architecture diagram</div></div>
+        <div class="card-top"><h2>Decision</h2><span class="badge">ARCHITECTURE</span></div>
+        <p class="card-body">Make the iPhone the central device and the Mac the Bluetooth peripheral, and use Bluetooth instead of Wi-Fi.</p>
+        <div class="architecture" aria-label="Bluetooth architecture diagram"><span class="node iphone">iPhone<br>central</span><span class="arrow">⇄<br><small>Bluetooth LE</small></span><span class="node mac">Mac<br>peripheral</span></div>
+        <div class="card-evidence"><div class="evidence-label">Why</div><div class="evidence-value">The two devices can connect directly.</div></div>
+        <button type="button" data-detail="decision-detail" aria-expanded="false">Show decision reasoning</button>
+        <p id="decision-detail" class="detail">Bluetooth avoids needing an external network to facilitate the connection, so DNS blockers and VPNs are less likely to break the app. The iPhone sends encoded pointer, click, text, key, scroll, and ping events to the Mac receiver over the shared Bluetooth service.</p>
       </article>
 
-      <article class="card obstacle">
-        <div class="card-top"><h2>Obstacle</h2><span class="badge">Bluetooth</span></div>
-        <p class="card-body">The connection kept dropping after less than a minute of idle time.</p>
-        <div class="card-evidence"><div class="evidence-label">Solution</div><div class="evidence-value">A ping every 10 seconds</div></div>
+      <article class="card challenges">
+        <div class="card-top"><h2>Challenges</h2><span class="badge">RELIABILITY</span></div>
+        <p class="card-body">The Bluetooth connection dropped after less than a minute of idle time, and the first scan connected to whichever Mac advertised the service.</p>
+        <div class="card-evidence"><div class="evidence-label">Response</div><div class="evidence-value">Automatic pings every 10 seconds.</div></div>
+        <button type="button" data-detail="obstacle-detail" aria-expanded="false">Show connection test</button>
+        <p id="obstacle-detail" class="detail">Leave the devices idle and watch the connection timer. The iPhone sends a ping every 10 seconds, and the Mac receiver records each received ping as a heartbeat. The next interface improvement is choosing the intended Mac instead of connecting to the first matching advertisement. <span class="timer" id="connection-timer">00:00</span></p>
       </article>
     </div>
 
-    <div class="section-head"><h2>Before Monday, December 7</h2><span class="section-note">Plan</span></div>
+    <div class="section-head"><h2>Live demo setup</h2><span class="section-note">Use case</span></div>
     <div class="timeline">
       <div>
-        <h2>Finish the minimum app capability</h2>
-        <p>Add function and modifier keys, test shortcuts, then polish the Mac-selection menu.</p>
-        <div class="dates"><span class="date">Monday · key test</span><span class="date">Right after · menu</span><span class="date">December 1 · poster update</span><span class="date">December 7 · review</span></div>
+        <h2>Control a Mac without its keyboard or trackpad.</h2>
+        <p>Show the Mac in clamshell mode when possible. The iPhone app supplies the cursor, clicks, text input, and keys needed to control it.</p>
+        <div class="dates"><span class="date">iPhone app</span><span class="date">Mac receiver</span><span class="date">Bluetooth only</span><span class="date">No external network</span></div>
       </div>
-      <button type="button" id="toggle-fallback">Show fallback</button>
+      <button type="button" id="toggle-fallback">Show setup</button>
     </div>
-    <div class="fallback" id="fallback" hidden>If the live display takes too long: keep the Mac open and instruct people to use the app instead of the Mac’s keyboard/trackpad.</div>
+    <div class="fallback" id="fallback" hidden>Keep the Mac open so visitors can see the result. Ask them to use the iPhone app instead of the Mac’s keyboard or trackpad, then demonstrate the same controls on the Mac screen.</div>
   </section>
-<script>
+
+  <section id="plaintext-view" class="poster-page" role="tabpanel" aria-label="Plaintext version" hidden>
+    <div class="eyebrow">Plaintext</div>
+    <p class="plain-intro">The content currently represented by the poster.</p>
+    <pre>MY CLAIM NOW
+
+I can control a Mac from an iPhone over Bluetooth, including cursor movement, left click, right click, text input, keyboard shortcuts, Command, Control, Option, Fn, and the function keys.
+
+WORK
+
+Connect the iPhone to the Mac receiver, then use the iPhone to move the cursor, left-click, right-click, type, scroll, and send keyboard input.
+Evidence: The Mac responds to the iPhone in real time.
+Best form: A live demo.
+
+DECISION
+
+Make the iPhone the central device and the Mac the Bluetooth peripheral, and use Bluetooth instead of Wi-Fi.
+Why: Bluetooth avoids needing an external network to facilitate the connection, so DNS blockers and VPNs are less likely to break the app.
+Best form: An architecture diagram.
+
+CHALLENGES
+
+The Bluetooth connection dropped after less than a minute of idle time, and the first scan connected to whichever Mac advertised the service.
+Response: Automatic pings every 10 seconds.
+Best form: A live demo.
+
+LIVE DEMO SETUP
+
+Show the Mac in clamshell mode when possible. The iPhone app supplies the cursor, clicks, text input, and keys needed to control it.
+Keep the Mac open so visitors can see the result. Ask them to use the iPhone app instead of the Mac’s keyboard or trackpad, then demonstrate the same controls on the Mac screen.</pre>
+  </section>
+
+  <script>
     (() => {
       const root = document.getElementById('interactive-poster');
-      const button = root.querySelector('#toggle-fallback');
+      const tabs = root.querySelectorAll('[data-view]');
+      const panels = root.querySelectorAll('[role="tabpanel"]');
+      tabs.forEach((tab) => tab.addEventListener('click', () => {
+        tabs.forEach((item) => item.setAttribute('aria-selected', String(item === tab)));
+        panels.forEach((panel) => { panel.hidden = panel.id !== tab.dataset.view; });
+      }));
+
+      root.querySelectorAll('[data-detail]').forEach((button) => button.addEventListener('click', () => {
+        const detail = root.querySelector('#' + button.dataset.detail);
+        const open = detail.classList.toggle('is-open');
+        button.setAttribute('aria-expanded', String(open));
+        button.textContent = open ? 'Hide evidence detail' : 'Show evidence detail';
+      }));
+
+      const fallbackButton = root.querySelector('#toggle-fallback');
       const fallback = root.querySelector('#fallback');
-      button.addEventListener('click', () => {
+      fallbackButton.addEventListener('click', () => {
         fallback.hidden = !fallback.hidden;
-        button.textContent = fallback.hidden ? 'Show fallback' : 'Hide fallback';
+        fallbackButton.textContent = fallback.hidden ? 'Show fallback' : 'Hide fallback';
+      });
+
+      let seconds = 0;
+      let timerId = null;
+      const timer = root.querySelector('#connection-timer');
+      const renderTimer = () => { timer.textContent = String(Math.floor(seconds / 60)).padStart(2, '0') + ':' + String(seconds % 60).padStart(2, '0'); };
+      root.querySelector('[data-detail="obstacle-detail"]').addEventListener('click', () => {
+        if (timerId) return;
+        timerId = window.setInterval(() => { seconds += 1; renderTimer(); }, 1000);
       });
     })();
   </script>
 </div>
-
 </body></html>
