@@ -433,7 +433,7 @@ window.FESTIVAL_DATA = {
         "ml"
       ],
       "how": [],
-      "room": 112,
+      "room": 113,
       "table": 1,
       "plain": "Ryan built a program that uses artificial intelligence to grade work and is testing whether its marks are similar to a teacher's. He set aside a tool for evaluating grades until the grader could produce results.",
       "desc": "Built an AI grader that produces results; testing is still needed before it can be used for grading.",
@@ -461,7 +461,7 @@ window.FESTIVAL_DATA = {
         "data"
       ],
       "how": [],
-      "room": 112,
+      "room": 113,
       "table": 5,
       "plain": "Rigoberto's poster compares reported household water and electricity use with state benchmarks and includes an interactive bill comparison. It uses interviews to explore awareness; the poster does not claim the app has caused savings.",
       "desc": "Compared supplied household utility figures with state benchmarks and presented an interactive bill demo. Interview findings suggest a direction for Project Save; app-attributable savings remain unmeasured.",
@@ -488,7 +488,7 @@ window.FESTIVAL_DATA = {
         "data"
       ],
       "how": [],
-      "room": 112,
+      "room": 113,
       "table": 8,
       "plain": "Achsah built a fact layer for GradQuest, which matches prospective students with graduate programs and helps outline application essays. Its 1,039 program facts retain quotes from official sources, and a checker tests those quotes against saved pages.",
       "desc": "Built 1,039 source-linked program facts and a quote checker for GradQuest matching and application drafts.",
@@ -517,7 +517,7 @@ window.FESTIVAL_DATA = {
         "security"
       ],
       "how": [],
-      "room": 111,
+      "room": 119,
       "table": 4,
       "plain": "Joshua built a practice network with a firewall and three virtual machines. Connectivity works. He aims to test its defenses and recovery steps, but the poster does not yet establish completed attack tests.",
       "desc": "Built a firewall-based lab with three connected virtual machines; attack and recovery results still need confirmation.",
@@ -668,7 +668,7 @@ window.FESTIVAL_DATA = {
         "evidence",
         "ai"
       ],
-      "room": 112,
+      "room": 113,
       "table": 8,
       "plain": "Rene built an iPhone app where local shops and social media creators can sign up, create profiles, search, and request collaborations. He is adding Meta API integration for verified creator metrics; testing with real users remains.",
       "desc": "Built SwiftUI and Firebase signup, profiles, search, and collaboration requests; verified metrics and user testing remain.",
@@ -700,7 +700,7 @@ window.FESTIVAL_DATA = {
       "how": [
         "field"
       ],
-      "room": 112,
+      "room": 113,
       "table": 7,
       "plain": "Eric reports setting a computer's firewall to block incoming connections and checking its log after a test from his Mac. He still needs to show the settings and log on the poster.",
       "desc": "Reported configuring a Kali Linux firewall and observing a blocked test connection; screenshots and broader organizational risk analysis remain to be shown.",
@@ -731,7 +731,7 @@ window.FESTIVAL_DATA = {
         "web"
       ],
       "how": [],
-      "room": 111,
+      "room": 119,
       "table": 2,
       "plain": "Carlos built PacketPath to help new computer support workers turn a user's complaint into checks, evidence, and fixes. His final poster says he tested its scenarios, saved tickets, filters, evidence links, and phone layout.",
       "desc": "Built PacketPath as an interactive troubleshooting guide and reported testing its scenarios, saved tickets, filters, evidence links, and responsive layout.",
@@ -762,7 +762,7 @@ window.FESTIVAL_DATA = {
       "how": [
         "ai"
       ],
-      "room": 111,
+      "room": 119,
       "table": 3,
       "plain": "Lucy made a tool that reads and translates words from uploaded documents and pictures. Her poster reports successful Spanish and French translation after she switched services, and says she divided long text into smaller sections.",
       "desc": "Built multilingual PDF and image text extraction and translation; switched translation services after rate-limit errors and divided long text into smaller sections.",
@@ -796,7 +796,7 @@ window.FESTIVAL_DATA = {
       "how": [
         "partner"
       ],
-      "room": 112,
+      "room": 113,
       "table": 7,
       "plain": "Jasmeen built a website for College Corps fellows to record where they served. Staff can use the entries for reports. She let fellows add a one-time service site instead of counting all work under their regular site; testing with pod leaders is still planned.",
       "desc": "Built service entry and reporting views for College Corps and added one-time site selection; pod leader testing remains planned.",
@@ -891,7 +891,7 @@ window.FESTIVAL_DATA = {
         "team",
         "ai"
       ],
-      "room": 111,
+      "room": 119,
       "table": 2,
       "plain": "Andres is building a portfolio that shows independent development, team contribution, and team leadership across three Unity projects. In his stealth game, enemies patrol, detect, chase, and search. He also led a multiplayer snowboarding team and is strengthening the evidence of his own role.",
       "desc": "Built enemy patrol, detection, chase, and search behavior for a stealth game and led a multiplayer snowboarding project.",
@@ -982,7 +982,7 @@ window.FESTIVAL_DATA = {
         "pivot",
         "partner"
       ],
-      "room": 111,
+      "room": 119,
       "table": 5,
       "plain": "When the physical vehicle did not arrive, Ethan simulated lidar and depth-camera sensors for a slow-moving vehicle. He also chose a four-wheel Ackermann steering layout to keep the project moving toward the original goal.",
       "desc": "Built a Gazebo lidar and depth-camera simulation and selected four-wheel Ackermann steering after the physical vehicle was unavailable.",
@@ -1016,7 +1016,7 @@ window.FESTIVAL_DATA = {
         "pivot",
         "evidence"
       ],
-      "room": 112,
+      "room": 113,
       "table": 6,
       "plain": "Alejandro built a music organizer that uses a pretrained audio model to find songs that sound like a reference track. A listener can change the similarity threshold and generate different playlists from the same song.",
       "desc": "Built a playlist organizer using pretrained audio embeddings and an adjustable similarity threshold.",
@@ -1049,7 +1049,7 @@ window.FESTIVAL_DATA = {
         "field",
         "team"
       ],
-      "room": 112,
+      "room": 113,
       "table": 2,
       "plain": "Justin worked on DisceRNA stages that teach players to compare RNA motif structures, including cases that are similar but not identical. He postponed scores and rewards until the team can define and validate a meaningful partial match.",
       "desc": "Designed DisceRNA comparison stages for similar RNA motifs; scoring and rewards await a validated matching rule.",
@@ -1147,7 +1147,7 @@ window.FESTIVAL_DATA = {
         "evidence",
         "team"
       ],
-      "room": 111,
+      "room": 119,
       "table": 1,
       "plain": "Jacob and his research partner compared two ways to score AI answers to estimation questions. The scores gave different rankings of the same models. Jacob is working on combining them into one score and testing whether it improves on either alone.",
       "desc": "Compared accuracy and confidence scores for AI estimates; model rankings changed 78% versus 44% across question sets, motivating a combined score.",
@@ -1177,7 +1177,7 @@ window.FESTIVAL_DATA = {
         "cloud"
       ],
       "how": [],
-      "room": 111,
+      "room": 119,
       "table": 3,
       "plain": "Tanner's poster explains how cloud services work together to run an application. It includes an illustrative architecture and compares Lambda with EC2 for a sample workload. His AWS Solutions Architect certification is still in progress.",
       "desc": "Presented an illustrative AWS architecture and a Lambda-versus-EC2 decision for a sample workload; certification remains in progress.",
@@ -1208,7 +1208,7 @@ window.FESTIVAL_DATA = {
       "how": [
         "team"
       ],
-      "room": 112,
+      "room": 113,
       "table": 3,
       "plain": "Neil connected DisceRNA achievements to completed levels and added controls for admins to manage them. He also worked on settings for the game's background and RNA colors. Certificate controls work, but the name and date shown are still examples.",
       "desc": "Connected achievements to saved level progress, added admin controls and appearance settings, and built certificate controls whose displayed name and date remain examples.",
@@ -1239,7 +1239,7 @@ window.FESTIVAL_DATA = {
         "ai",
         "team"
       ],
-      "room": 112,
+      "room": 113,
       "table": 3,
       "plain": "Daniel built the screens where players choose a world and level in DisceRNA, a game about RNA shapes. He made the demo world load through the same path as future saved data and added a check between the changing backend and the screen.",
       "desc": "Built DisceRNA world and level select screens, routing demo and backend data through one loader and a validating parser.",
@@ -1274,7 +1274,7 @@ window.FESTIVAL_DATA = {
         "evidence",
         "team"
       ],
-      "room": 111,
+      "room": 119,
       "table": 1,
       "plain": "Shannyn and her research partner compared two scores for AI estimates. One measures how close an answer is; the other checks whether its stated range contains the answer. Their results showed that the scores tell different stories about the same models.",
       "desc": "Compared accuracy and confidence scores across three AI models and about 1,500 questions; model rankings shifted at different rates under the two scores.",
@@ -1307,7 +1307,7 @@ window.FESTIVAL_DATA = {
       "how": [
         "team"
       ],
-      "room": 112,
+      "room": 113,
       "table": 4,
       "plain": "Ethan refactored tutorial code and rewrote instructions for DisceRNA demo levels. He gathered beta tester feedback to check whether the steps clearly teach players to interact with and compare RNA structures.",
       "desc": "Refactored tutorial code, revised demo-level instructions, and gathered beta feedback on their clarity.",
@@ -1368,7 +1368,7 @@ window.FESTIVAL_DATA = {
         "ai",
         "pivot"
       ],
-      "room": 111,
+      "room": 119,
       "table": 5,
       "plain": "Nikolii made an early Android app to help students find campus resources. It runs in an Android emulator. He chose a tool he knew and used AI to help build it, while steering the code into smaller parts.",
       "desc": "Built a Campus Compass proof of concept that runs in an Android emulator; launch readiness and user testing remain open.",
@@ -1399,7 +1399,7 @@ window.FESTIVAL_DATA = {
       "how": [
         "ai"
       ],
-      "room": 112,
+      "room": 113,
       "table": 2,
       "plain": "Ruben finished an AWS certification course and is studying for the exam. He plans to build a small cloud application with basic security after that. The application has not been built or deployed yet.",
       "desc": "Completed an AWS Developer course and continued exam preparation; a small secured cloud application remains unbuilt.",
@@ -1429,7 +1429,7 @@ window.FESTIVAL_DATA = {
       "how": [
         "evidence"
       ],
-      "room": 112,
+      "room": 113,
       "table": 5,
       "plain": "Julius built FileShield to check website files continuously and flag unapproved changes. It includes protected baselines, an approval and restore workflow, permission checks, reports, a local dashboard, automated tests, and alerts that owners can investigate.",
       "desc": "Built continuous website-file monitoring with baselines, alerts, review, restore, permission checks, reports, and tests.",
@@ -1519,7 +1519,7 @@ window.FESTIVAL_DATA = {
         "games"
       ],
       "how": [],
-      "room": 111,
+      "room": 119,
       "table": 4,
       "plain": "Bhavishya built a playable investigation demo whose enemy uses sight, hearing, and contact to find the player. It keeps bounded sensory memory, chooses intent with a StateTree, and moves with a Behavior Tree. An AI Director adjusts the encounter pace. Profiling improved actor updates, while rendering remains a bottleneck.",
       "desc": "Built a playable horror demo with sensory memory, hierarchical enemy decisions, and an AI Director; rendering performance remains.",
@@ -1550,7 +1550,7 @@ window.FESTIVAL_DATA = {
       "how": [
         "team"
       ],
-      "room": 112,
+      "room": 113,
       "table": 4,
       "plain": "Brandon built a central frontend hub for DisceRNA with level navigation, saved progress, achievements, settings, tutorials, and a lab page. Integration with the existing gameplay still needs testing.",
       "desc": "Built DisceRNA level, progress, achievement, settings, tutorial, and lab screens; integration testing remains.",
@@ -1647,7 +1647,7 @@ window.FESTIVAL_DATA = {
       "cat": "security",
       "work": ["security"],
       "how": ["field"],
-      "room": 112,
+      "room": 113,
       "table": 1,
       "plain": "Charles set up Zephyr and QEMU with user networking, sent an MCUmgr reset command, and decoded the captured packet into readable information in Wireshark. His poster describes continued work on checking protocol fields and documenting the device effect and recovery.",
       "desc": "Sent a Zephyr MCUmgr reset in QEMU and decoded its packet in Wireshark; full field validation and recovery documentation remain.",
@@ -1668,7 +1668,7 @@ window.FESTIVAL_DATA = {
       "cat": "cloud",
       "work": ["cloud", "web"],
       "how": [],
-      "room": 112,
+      "room": 113,
       "table": 6,
       "plain": "Kevin plans a D&D character creator that saves characters for later use. He is studying AWS cloud tools for its back end, but says the application and its connections are still to be built.",
       "desc": "Completed early AWS labs; plans a serverless backend and mobile-friendly D&D character creator, with application integration still pending.",
