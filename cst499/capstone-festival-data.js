@@ -534,6 +534,7 @@ window.FESTIVAL_DATA = {
       "linkedin": "https://www.linkedin.com/in/lumjoshua/",
       "photo": "",
       "approved": false,
+      "studentResponded": true,
       "posterSource": "final"
     },
     {
