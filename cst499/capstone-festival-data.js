@@ -39,7 +39,7 @@ window.FESTIVAL_DATA = {
       },
       {
         "id": "student-daniel-everman",
-        "why": "Built DisceRNA's world and level screens so that other students' levels load through one loader, and can say what a schema change would break."
+        "why": "Built a tutorial editor so DisceRNA researchers can change a Level 1 tip without asking a programmer to change code."
       },
       {
         "id": "student-justin-andreoli",
@@ -225,7 +225,7 @@ window.FESTIVAL_DATA = {
       },
       {
         "id": "student-daniel-everman",
-        "why": "Routes demo data through the backend loading path instead of hardcoding it."
+        "why": "Kept tutorials in the database instead of a code backup, and can explain what happens when the backend is down."
       },
       {
         "id": "student-raphael-berjaoui",
@@ -330,7 +330,7 @@ window.FESTIVAL_DATA = {
       },
       {
         "id": "student-daniel-everman",
-        "why": "Brings in communication design: earlier design work shaped the world and level screens."
+        "why": "Brings in communication design: the tutorial editor lets researchers preview how a changed tip appears to players."
       },
       {
         "id": "student-augustin-morales",
@@ -506,6 +506,7 @@ window.FESTIVAL_DATA = {
       "linkedin": "https://www.linkedin.com/in/achsah-jojo/",
       "photo": "headshots/achsah-jojo.jpg",
       "approved": false,
+      "studentResponded": true,
       "posterSource": "final"
     },
     {
@@ -623,6 +624,7 @@ window.FESTIVAL_DATA = {
       "linkedin": "https://www.linkedin.com/in/kyanlee/",
       "photo": "headshots/kyan-lee.jpg",
       "approved": false,
+      "studentResponded": true,
       "posterSource": "final"
     },
     {
@@ -655,6 +657,7 @@ window.FESTIVAL_DATA = {
       "linkedin": "https://www.linkedin.com/in/maethlucky/",
       "photo": "headshots/lucas-tan.jpg",
       "approved": false,
+      "studentResponded": true,
       "posterSource": "final"
     },
     {
@@ -1229,9 +1232,9 @@ window.FESTIVAL_DATA = {
     },
     {
       "id": "student-daniel-everman",
-      "tags": ["disce-rna", "game", "web", "levels"],
+      "tags": ["disce-rna", "game", "web", "tutorials"],
       "name": "Daniel Everman",
-      "project": "DisceRNA world and level selection",
+      "project": "DisceRNA tutorial editor",
       "cat": "games",
       "work": [
         "games",
@@ -1243,23 +1246,24 @@ window.FESTIVAL_DATA = {
       ],
       "room": 113,
       "table": 3,
-      "plain": "Daniel built the screens where players choose a world and level in DisceRNA, a game about RNA shapes. He made the demo world load through the same path as future saved data and added a check between the changing backend and the screen.",
-      "desc": "Built DisceRNA world and level select screens, routing demo and backend data through one loader and a validating parser.",
+      "plain": "Daniel built a tutorial editor for DisceRNA, a game about RNA shapes. A researcher can change a Level 1 tip, preview it, and see the update as a player without changing code or redeploying. Some spotlight positions still need a programmer to change.",
+      "desc": "Built a DisceRNA tutorial editor that lets researchers update and preview Level 1 tips without code changes or redeployment; some spotlight positions remain hard-coded.",
       "claim": "I can design how a feature is structured to fit its requirements, then direct AI coding tools to build it faster without losing control of the design.",
       "fam": [
-        "What does a player see when choosing a level?",
-        "What does using the same loading path reveal about the demo world?"
+        "How can a researcher change a tutorial tip?",
+        "What does the player see after the tip changes?"
       ],
-      "pro": "What test shows a backend schema change is isolated to the parser rather than breaking the interface?",
+      "pro": "Which tutorial details still need a programmer to change, and how would you make them editable?",
       "lens": {
-        "d": "Why route demo data through the backend loading path instead of hardcoding it?",
-        "x": "How did the earlier Communication Design work shape the world and level screens?",
-        "a": "How did you direct AI coding tools while keeping control of the feature structure?"
+        "d": "Why keep tutorials only in the database instead of retaining a code backup?",
+        "x": "How did your Communication Design work shape the tutorial editor and its preview?",
+        "a": "Why choose a form editor over drag and drop before asking AI to build it?"
       },
       "poster": "posters/daniel-everman.html",
-      "linkedin": "",
+      "linkedin": "https://www.linkedin.com/in/daniel-everman-566186450",
       "photo": "headshots/daniel-everman.jpg",
       "approved": false,
+      "studentResponded": true,
       "posterSource": "final"
     },
     {
