@@ -519,19 +519,19 @@ window.FESTIVAL_DATA = {
       "how": [],
       "room": 119,
       "table": 4,
-      "plain": "Joshua built a practice network with a firewall and three virtual machines. Connectivity works. He aims to test its defenses and recovery steps, but the poster does not yet establish completed attack tests.",
-      "desc": "Built a firewall-based lab with three connected virtual machines; attack and recovery results still need confirmation.",
-      "claim": "I can build a business network, test its defenses, and recover it after an attack.",
+      "plain": "Joshua built a practice network for a small business, proved its defenses by attacking it, and gave the owner a plain-language plan for the risks that remain.",
+      "desc": "Built and attacked a small-business practice network, tested its defenses, and prepared a plain-language risk plan.",
+      "claim": "I can build a business network, attack it myself, catch the attack, and recover from it.",
       "fam": [
-        "How can the three computers reach each other through the firewall?",
-        "What led you to keep the practice network separate from home?"
+        "What was the one attack your monitoring missed, and why?",
+        "How did you stop the attacker once you caught them?"
       ],
-      "pro": "Which connectivity tests passed, and what rule tests remain before you can demonstrate segmentation?",
+      "pro": "What was the hardest decision you made, and what did you give up by making it?",
       "lens": {
-        "d": "Why isolate the lab from your home network instead of connecting it to the internet?"
+        "d": "What was the hardest decision you made, and what did you give up by making it?"
       },
       "poster": "posters/joshua-lum.html",
-      "linkedin": "",
+      "linkedin": "https://www.linkedin.com/in/lumjoshua/",
       "photo": "",
       "approved": false,
       "posterSource": "final"
@@ -1391,7 +1391,7 @@ window.FESTIVAL_DATA = {
       "id": "student-ruben-rivers",
       "tags": ["aws", "certification", "cloud", "web"],
       "name": "Ruben Rivers",
-      "project": "AWS Developer certificate and small application",
+      "project": "AWS Developer preparation and a serverless lost-and-found app",
       "cat": "cloud",
       "work": [
         "cloud"
@@ -1401,21 +1401,22 @@ window.FESTIVAL_DATA = {
       ],
       "room": 113,
       "table": 2,
-      "plain": "Ruben finished an AWS certification course and is studying for the exam. He plans to build a small cloud application with basic security after that. The application has not been built or deployed yet.",
-      "desc": "Completed an AWS Developer course and continued exam preparation; a small secured cloud application remains unbuilt.",
-      "claim": "I can build and deploy a small AWS app with basic security.",
+      "plain": "Ruben built and deployed a small lost-and-found web app using AWS services. Visitors can filter Lost and Found posts, see recent posts first, and join discussion threads. He is still studying for the Developer Associate exam; account login, private contact details, admin controls, and direct media uploads remain unfinished.",
+      "desc": "Deployed a serverless AWS lost-and-found app with filters, sorting, and discussion threads; account and privacy features remain unfinished.",
+      "claim": "I built and deployed a small serverless AWS lost-and-found app using basic security controls.",
       "fam": [
-        "What parts of AWS have you finished studying?",
-        "What will the first small application need to do?"
+        "How do people find a lost item in your app?",
+        "Which features can visitors use now?"
       ],
-      "pro": "Which AWS services and security checks would you choose for the first application, and why?",
+      "pro": "How do S3, API Gateway, Lambda, DynamoDB, and IAM work together in the deployed app?",
       "lens": {
         "d": "Why keep the planned app small instead of exploring more AWS services?"
       },
       "poster": "posters/ruben-rivers.html",
       "linkedin": "",
       "photo": "",
-      "approved": false
+      "approved": false,
+      "posterSource": "final"
     },
     {
       "id": "student-julius-sumagang",
