@@ -482,16 +482,17 @@ window.FESTIVAL_DATA = {
       "id": "student-achsah-jojo",
       "tags": ["ai", "text", "fact-checking", "education"],
       "name": "Achsah Jojo",
-      "project": "GradQuest: source-checked graduate program matching",
-      "cat": "data",
+      "project": "GradQuest: matching résumés to checked program facts for statement-of-purpose outlines",
+      "cat": "web",
       "work": [
-        "data"
+        "web",
+        "ml"
       ],
       "how": [],
       "room": 113,
       "table": 8,
-      "plain": "Achsah built a fact layer for GradQuest, which matches prospective students with graduate programs and helps outline application essays. Its 1,039 program facts retain quotes from official sources, and a checker tests those quotes against saved pages.",
-      "desc": "Built 1,039 source-linked program facts and a quote checker for GradQuest matching and application drafts.",
+      "plain": "Achsah built 1,039 source-linked program facts, each backed by a quote from a university page. GradQuest uses checked facts to match résumés with graduate programs and draft statement-of-purpose outlines.",
+      "desc": "Built 1,039 source-linked and verified program facts, each backed by a quote from a university page, to match résumés and draft statement-of-purpose outlines.",
       "claim": "I can turn messy public pages into structured facts that can be checked back against their original sources.",
       "fam": [
         "How can someone check a fact against the university page?",
@@ -502,7 +503,7 @@ window.FESTIVAL_DATA = {
         "d": "Why did you choose current catalogs and manual verification over the first available page?"
       },
       "poster": "posters/achsah-jojo.html",
-      "linkedin": "",
+      "linkedin": "https://www.linkedin.com/in/achsah-jojo/",
       "photo": "headshots/achsah-jojo.jpg",
       "approved": false,
       "posterSource": "final"
@@ -607,8 +608,8 @@ window.FESTIVAL_DATA = {
       "how": [],
       "room": 110,
       "table": 6,
-      "plain": "Kyan gathered music festival data and built an early model that tries to predict which artists will appear at an electronic dance music festival. He limited the music type so he could focus on improving the model.",
-      "desc": "Collected festival data, explored it, and built a baseline lineup prediction model for electronic dance music; the front end remains unfinished.",
+      "plain": "Kyan built an early machine learning model designed to predict which artists will return to a music festival. It compares previous performers across several measures using historical lineup data. The front end remains unfinished.",
+      "desc": "Built a baseline model that compares historical festival performers across several measures to predict returning artists; the front end remains unfinished.",
       "claim": "I can create and evaluate a machine learning model, including data collection, model refinement, and presentation of results.",
       "fam": [
         "What information helps the model predict a lineup?",
@@ -619,7 +620,7 @@ window.FESTIVAL_DATA = {
         "d": "Why limit the model to electronic dance music instead of using a broader music dataset?"
       },
       "poster": "posters/kyan-lee.html",
-      "linkedin": "",
+      "linkedin": "https://www.linkedin.com/in/kyanlee/",
       "photo": "headshots/kyan-lee.jpg",
       "approved": false,
       "posterSource": "final"
@@ -646,12 +647,12 @@ window.FESTIVAL_DATA = {
         "What goes wrong when Zeek puts packets back together?",
         "What made a Linux test computer useful for this fix?"
       ],
-      "pro": "What test will prove the fix also works for IPv6 before you submit the pull request?",
+      "pro": "What was more challenging, setting up and learning the Zeek project or actually solving the issue?",
       "lens": {
         "d": "Why use a Linux VM instead of the Windows build, and what did that choice change?"
       },
       "poster": "posters/lucas-tan.html",
-      "linkedin": "",
+      "linkedin": "https://www.linkedin.com/in/maethlucky/",
       "photo": "headshots/lucas-tan.jpg",
       "approved": false,
       "posterSource": "final"
