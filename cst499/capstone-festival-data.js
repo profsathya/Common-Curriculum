@@ -448,7 +448,7 @@ window.FESTIVAL_DATA = {
       },
       "poster": "posters/ryan-hopper.html",
       "linkedin": "",
-      "photo": "",
+      "photo": "headshots/ryan-hopper.jpg",
       "approved": false
     },
     {
@@ -474,7 +474,7 @@ window.FESTIVAL_DATA = {
       "lens": {},
       "poster": "posters/rigoberto-rayon.html",
       "linkedin": "",
-      "photo": "",
+      "photo": "headshots/rigoberto-rayon.jpg",
       "approved": false,
       "posterSource": "final"
     },
@@ -503,7 +503,7 @@ window.FESTIVAL_DATA = {
       },
       "poster": "posters/achsah-jojo.html",
       "linkedin": "",
-      "photo": "",
+      "photo": "headshots/achsah-jojo.jpg",
       "approved": false,
       "posterSource": "final"
     },
@@ -562,7 +562,7 @@ window.FESTIVAL_DATA = {
       },
       "poster": "posters/jack-maldonado.html",
       "linkedin": "",
-      "photo": "",
+      "photo": "headshots/jack-maldonado.jpg",
       "approved": false,
       "posterSource": "final"
     },
@@ -591,7 +591,7 @@ window.FESTIVAL_DATA = {
       },
       "poster": "posters/abdalla-ali.html",
       "linkedin": "",
-      "photo": "",
+      "photo": "headshots/abdalla-ali.jpg",
       "approved": false,
       "posterSource": "final"
     },
@@ -620,7 +620,7 @@ window.FESTIVAL_DATA = {
       },
       "poster": "posters/kyan-lee.html",
       "linkedin": "",
-      "photo": "",
+      "photo": "headshots/kyan-lee.jpg",
       "approved": false,
       "posterSource": "final"
     },
@@ -652,7 +652,7 @@ window.FESTIVAL_DATA = {
       },
       "poster": "posters/lucas-tan.html",
       "linkedin": "",
-      "photo": "",
+      "photo": "headshots/lucas-tan.jpg",
       "approved": false,
       "posterSource": "final"
     },
@@ -685,7 +685,7 @@ window.FESTIVAL_DATA = {
       },
       "poster": "posters/rene-reyes.html",
       "linkedin": "",
-      "photo": "",
+      "photo": "headshots/rene-reyes.jpg",
       "approved": false,
       "posterSource": "final"
     },
@@ -747,7 +747,7 @@ window.FESTIVAL_DATA = {
       },
       "poster": "posters/carlos-cupa.html",
       "linkedin": "",
-      "photo": "",
+      "photo": "headshots/carlos-cupa.jpg",
       "approved": false,
       "posterSource": "final"
     },
@@ -844,7 +844,7 @@ window.FESTIVAL_DATA = {
       },
       "poster": "posters/augustin-morales.html",
       "linkedin": "",
-      "photo": "",
+      "photo": "headshots/augustin-morales.jpg",
       "approved": false,
       "posterSource": "final"
     },
@@ -908,7 +908,7 @@ window.FESTIVAL_DATA = {
       },
       "poster": "posters/andres-naranjo.html",
       "linkedin": "",
-      "photo": "",
+      "photo": "headshots/andres-naranjo.jpg",
       "approved": false,
       "posterSource": "final"
     },
@@ -967,7 +967,7 @@ window.FESTIVAL_DATA = {
       },
       "poster": "posters/robyn-felton.html",
       "linkedin": "",
-      "photo": "",
+      "photo": "headshots/robyn-felton.jpg",
       "approved": false
     },
     {
@@ -1067,7 +1067,7 @@ window.FESTIVAL_DATA = {
       },
       "poster": "posters/justin-andreoli.html",
       "linkedin": "",
-      "photo": "",
+      "photo": "headshots/justin-andreoli.jpg",
       "approved": false,
       "posterSource": "final"
     },
@@ -1100,7 +1100,7 @@ window.FESTIVAL_DATA = {
       },
       "poster": "posters/timothy-felde.html",
       "linkedin": "",
-      "photo": "",
+      "photo": "headshots/timothy-felde.jpg",
       "approved": false,
       "posterSource": "final"
     },
@@ -1130,7 +1130,7 @@ window.FESTIVAL_DATA = {
       },
       "poster": "posters/gael-martinez-romero.html",
       "linkedin": "",
-      "photo": "",
+      "photo": "headshots/gael-romero.jpg",
       "approved": false,
       "posterSource": "final"
     },
@@ -1164,7 +1164,7 @@ window.FESTIVAL_DATA = {
       },
       "poster": "posters/jacob-banducci.html",
       "linkedin": "",
-      "photo": "",
+      "photo": "headshots/jacob-banducci.jpg",
       "approved": false,
       "posterSource": "final"
     },
@@ -1222,7 +1222,7 @@ window.FESTIVAL_DATA = {
       "lens": {},
       "poster": "posters/neil-cabanilla.html",
       "linkedin": "",
-      "photo": "",
+      "photo": "headshots/neil-cabanilla.jpg",
       "approved": false,
       "posterSource": "final"
     },
@@ -1257,7 +1257,7 @@ window.FESTIVAL_DATA = {
       },
       "poster": "posters/daniel-everman.html",
       "linkedin": "",
-      "photo": "",
+      "photo": "headshots/daniel-everman.jpg",
       "approved": false,
       "posterSource": "final"
     },
@@ -1291,7 +1291,7 @@ window.FESTIVAL_DATA = {
       },
       "poster": "posters/shannyn-cabi.html",
       "linkedin": "",
-      "photo": "",
+      "photo": "headshots/shannyn-cabi.jpg",
       "approved": false,
       "posterSource": "final"
     },
@@ -1385,7 +1385,7 @@ window.FESTIVAL_DATA = {
       },
       "poster": "posters/nikolii-proud.html",
       "linkedin": "",
-      "photo": "",
+      "photo": "headshots/nikolii-proud.jpg",
       "approved": false
     },
     {
@@ -1536,7 +1536,7 @@ window.FESTIVAL_DATA = {
       },
       "poster": "posters/bhavishya-dash.html",
       "linkedin": "",
-      "photo": "",
+      "photo": "headshots/bhavishya-dash.jpg",
       "approved": false,
       "posterSource": "final"
     },
@@ -1567,7 +1567,7 @@ window.FESTIVAL_DATA = {
       },
       "poster": "posters/brandon-algarra.html",
       "linkedin": "",
-      "photo": "",
+      "photo": "headshots/brandon-algarra.jpg",
       "approved": false,
       "posterSource": "final"
     },
