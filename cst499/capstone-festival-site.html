@@ -384,7 +384,12 @@ const byRoom=L=>{ if(!L.some(e=>byId(e.id).room!=null)) return L; const rooms=[]
 const tourOf=k=>{ const L=(TOURS[k]||[]).filter(e=>e&&byId(e.id)); return k==="admin"?byRoom(L):L; };
 /* A faculty question is a "how" tag. Its tour is the curated list for the question the tag maps to, kept to students who carry the tag; an empty cut falls back to the whole list. */
 const lensOf=k=>LENS_FOR[k]||(LENS[k]?k:"d");
-function facultyList(k){ if(!k||k==="any") return []; if(tourOf(k).length) return byRoom(tourOf(k)); const L=tourOf(lensOf(k)), cut=L.filter(e=>has(byId(e.id),"how",k)); return byRoom(cut.length?cut:L); }
+/* Each visitor gets their own order of a list: a random starting room, then a random starting table inside each room. The rooms stay together so the walk is still room by room.
+   The two numbers come from the seed kept on the visitor's device, so the order stays the same for that visitor on every screen. */
+function spin(L,roomOf){ const rooms=[]; for(const e of L){ const r=roomOf(e); let g=rooms.find(x=>x.r===r); if(!g) rooms.push(g={r,l:[]}); g.l.push(e); }
+  const a=st.seed, b=Math.floor(st.seed/101), turn=(l,n)=>l.map((_,i)=>l[(i+n)%l.length]);
+  return turn(rooms,a).flatMap(g=>turn(g.l,b)); }
+function facultyList(k){ if(!k||k==="any") return []; const room=e=>byId(e.id).room; if(tourOf(k).length) return spin(byRoom(tourOf(k)),room); const L=tourOf(lensOf(k)), cut=L.filter(e=>has(byId(e.id),"how",k)); return spin(byRoom(cut.length?cut:L),room); }
 const tourFor=k=>k==="admin"?tourOf("admin"):facultyList(k);
 const CATS=DATA.areas||{};
 /* Two kinds of tag on each student: what the work is (work) and how the work was done (how).
@@ -462,12 +467,16 @@ const order=ids=>ids.slice().sort((a,b)=>{const x=byId(a),y=byId(b);return (x.ro
 
 /* A visitor's answers stay on their own device. */
 const KEY="capstone-festival-passport-v2";
-const fresh=()=>({role:null,sub:null,route:[],seen:[],stamps:{},notes:{},list:[],cur:null,seed:Math.floor(Math.random()*7)});
+/* The seed that spreads visitors out. It mixes the browser's own random source with the time the page opened, so two devices draw different numbers. (A web page cannot read a device id.) */
+function newSeed(){ let r=Math.floor(Math.random()*1e9); try{ const a=new Uint32Array(1); crypto.getRandomValues(a); r=a[0]; }catch(e){} return (r%1000000007+Date.now()%1000003)%2147483647; }
+const fresh=()=>({role:null,sub:null,route:[],seen:[],stamps:{},notes:{},list:[],cur:null,seed:newSeed()});
 let st=fresh();
 try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&typeof j==="object")st=Object.assign(st,j);}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
 /* A phone can hold answers from an earlier list of students (the made-up ones, or a student since removed). Drop what no longer matches anyone, so the stamp count agrees with the circles. */
 if(!st.notes||typeof st.notes!=="object") st.notes={};
+/* a phone that opened the site before 16 Dec holds a seed from 0 to 6: give it a full one */
+if(!(st.seed>=7)){ st.seed=newSeed(); save(); }
 if(S.length){
   if(!st.stamps||typeof st.stamps!=="object") st.stamps={};
   Object.keys(st.notes).filter(id=>!byId(id)).forEach(id=>delete st.notes[id]);
@@ -528,7 +537,7 @@ function buildRoute(){
   const fromFirst=first=>{ st.route=[first.id]; const nx=nextTwo(first.id); st.route=[first.id].concat(nx.map(s=>s.id)); save(); };
   if(r==="family"){ fromFirst(byId(sub)); return; }
   const lensed=T.filter(s=>has(s,"how",sub)), inCat=T.filter(s=>has(s,"work",sub));
-  if(r==="student"||r==="employer"){ fromFirst(sub!=="any"&&inCat.length?inCat[0]:coverage(T,1)[0]); return; }
+  if(r==="student"||r==="employer"){ fromFirst(sub!=="any"&&inCat.length?spin(inCat,x=>x.room)[0]:coverage(T,1)[0]); return; }
   if(r==="faculty"&&sub==="any"){ fromFirst(coverage(T,1)[0]); return; }
   if(r==="faculty"&&sub!=="any"&&facultyList(sub).length){ st.route=facultyList(sub).map(e=>e.id); save(); return; }
   if(r==="admin"&&tourOf("admin").length){ st.route=tourOf("admin").map(e=>e.id); save(); return; }
