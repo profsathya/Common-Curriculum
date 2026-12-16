@@ -381,7 +381,7 @@ const TOURS=DATA.tours||{}; /* faculty tours: one ordered list per lens, each en
 /* the administrator's curated stops are walked room by room: the room with the most stops first (ties to the curated first stop's room), the curated order kept inside each room */
 const byRoom=L=>{ if(!L.some(e=>byId(e.id).room!=null)) return L; const rooms=[]; for(const e of L){ const r=byId(e.id).room; const g=rooms.find(x=>x.room===r); if(g) g.stops.push(e); else rooms.push({room:r,stops:[e]}); }
   return rooms.sort((a,b)=>b.stops.length-a.stops.length).flatMap(g=>g.stops); };
-const tourOf=k=>{ const L=(TOURS[k]||[]).filter(e=>e&&byId(e.id)); return k==="admin"?byRoom(L):L; };
+const tourOf=k=>{ const L=(TOURS[k]||[]).filter(e=>e&&byId(e.id)); return k==="admin"?spin(byRoom(L),e=>byId(e.id).room):L; };
 /* A faculty question is a "how" tag. Its tour is the curated list for the question the tag maps to, kept to students who carry the tag; an empty cut falls back to the whole list. */
 const lensOf=k=>LENS_FOR[k]||(LENS[k]?k:"d");
 /* Each visitor gets their own order of a list: a random starting room, then a random starting table inside each room. The rooms stay together so the walk is still room by room.
