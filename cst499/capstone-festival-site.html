@@ -479,6 +479,7 @@ if(!st.notes||typeof st.notes!=="object") st.notes={};
 if(st.role&&!ROLES[st.role]){ st.role=null; st.sub=null; st.route=[]; save(); }
 /* a phone that opened the site before 16 Dec holds a seed from 0 to 6: give it a full one */
 if(!(st.seed>=7)){ st.seed=newSeed(); save(); }
+let rebuildAtStart=false;
 if(S.length){
   if(!st.stamps||typeof st.stamps!=="object") st.stamps={};
   Object.keys(st.notes).filter(id=>!byId(id)).forEach(id=>delete st.notes[id]);
@@ -491,7 +492,7 @@ if(S.length){
     st.route=st.route.filter(id=>byId(id)); st.seen=st.seen.filter(id=>byId(id));
     if(st.cur&&!byId(st.cur)) st.cur=null;
     if(st.role==="family"&&!byId(st.sub)){ st.role=null; st.sub=null; st.route=[]; }
-    if(st.role) buildRoute();
+    rebuildAtStart=!!st.role; /* the tour is rebuilt at the very end of this script, once everything it needs exists */
     save();
   }
 }
@@ -979,8 +980,11 @@ document.addEventListener("keydown",e=>{
   if(e.key==="Escape") return closeRoles();
   if(e.key==="ArrowRight") turn(1); else if(e.key==="ArrowLeft") turn(-1);
 });
-window.addEventListener("hashchange",()=>{ closeRoles(); render(); });
-render();
+window.addEventListener("hashchange",()=>{ closeRoles(); try{ render(); }catch(e){ console.error("Screen failed; showing the list of students",e); try{ all(); }catch(e2){ console.error(e2); } } });
+/* a saved tour that pointed at a student who is no longer on the site is rebuilt here; if that fails the tour is simply emptied, so the page still opens */
+if(rebuildAtStart){ try{ buildRoute(); }catch(e){ console.error("Could not rebuild the saved tour",e); st.route=[]; } save(); }
+/* whatever goes wrong drawing the first screen, the visitor gets the list of students and not a blank page */
+try{ render(); }catch(e){ console.error("First screen failed; showing the list of students",e); try{ all(); }catch(e2){ console.error(e2); } }
 </script>
 </body>
 </html>
