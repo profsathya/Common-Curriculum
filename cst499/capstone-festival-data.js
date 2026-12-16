@@ -785,7 +785,7 @@ window.FESTIVAL_DATA = {
       },
       "poster": "posters/lucy-blanco.html",
       "linkedin": "",
-      "photo": "",
+      "photo": "headshots/lucy-blanco.jpg",
       "approved": false,
       "posterSource": "final"
     },
@@ -883,7 +883,7 @@ window.FESTIVAL_DATA = {
       },
       "poster": "posters/aliyah-mcdowell.html",
       "linkedin": "",
-      "photo": "",
+      "photo": "headshots/aliyah-mcdowell.jpg",
       "approved": false,
       "posterSource": "final"
     },
@@ -1009,7 +1009,7 @@ window.FESTIVAL_DATA = {
       },
       "poster": "posters/ethan-stucky.html",
       "linkedin": "",
-      "photo": "",
+      "photo": "headshots/ethan-stucky.jpg",
       "approved": false,
       "posterSource": "final"
     },
@@ -1335,7 +1335,7 @@ window.FESTIVAL_DATA = {
       },
       "poster": "posters/ethan-ayaay.html",
       "linkedin": "",
-      "photo": "",
+      "photo": "headshots/ethan-ayaay.jpg",
       "approved": false,
       "posterSource": "final"
     },
@@ -1490,7 +1490,7 @@ window.FESTIVAL_DATA = {
       },
       "poster": "posters/raphael-berjaoui.html",
       "linkedin": "",
-      "photo": "",
+      "photo": "headshots/raphael-berjaoui.jpg",
       "approved": false,
       "posterSource": "final"
     },
@@ -1608,7 +1608,7 @@ window.FESTIVAL_DATA = {
       },
       "poster": "posters/jiaheng-xu.html",
       "linkedin": "",
-      "photo": "",
+      "photo": "headshots/jiaheng-xu.jpg",
       "approved": false,
       "posterSource": "final"
     },
