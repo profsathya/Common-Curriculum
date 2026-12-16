@@ -747,7 +747,7 @@ function openRoom(room,cur){
   document.body.appendChild(el); el.querySelector(".close").focus();
 }
 function whereCell(n){ return n.room!=null?`<span class="where"><b>Room ${n.room}</b>${n.table!=null?"Table "+n.table:""}</span>`:`<span></span>`; }
-function photo(s,f){ return s.photo?`<img class="photo" src="${esc(s.photo)}" alt="${f}">`:`<span class="photo" role="img" aria-label="Space for ${f}'s photo">${esc(ini(s))}</span>`; }
+function photo(s,f){ return s.photo?`<img class="photo" src="${esc(s.photo)}" alt="${esc(s.photoAlt||f)}">`:`<span class="photo" role="img" aria-label="Space for ${f}'s photo">${esc(ini(s))}</span>`; }
 function nextRows(nx){
   return nx.map(n=>`<li><button class="row" type="button" data-go="${n.id}">
       <span class="av" aria-hidden="true">${esc(ini(n))}</span>

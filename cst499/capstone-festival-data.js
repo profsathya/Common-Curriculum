@@ -534,7 +534,7 @@ window.FESTIVAL_DATA = {
       },
       "poster": "posters/joshua-lum.html",
       "linkedin": "https://www.linkedin.com/in/lumjoshua/",
-      "photo": "",
+      "photo": "headshots/joshua-lum.jpg",
       "approved": false,
       "studentResponded": true,
       "posterSource": "final"
@@ -803,9 +803,9 @@ window.FESTIVAL_DATA = {
       ],
       "room": 113,
       "table": 7,
-      "plain": "Jasmeen built a website for College Corps fellows to record where they served. Staff can use the entries for reports. She let fellows add a one-time service site instead of counting all work under their regular site; testing with pod leaders is still planned.",
-      "desc": "Built service entry and reporting views for College Corps and added one-time site selection; pod leader testing remains planned.",
-      "claim": "I can build a web application to help create and track service information for reporting.",
+      "plain": "Jasmeen built a College Corps app where fellows record service hours, people supported, and concerns. Staff can review dashboards, filter entries, follow up on concerns, and download a CSV report. Some pod leaders and fellows tested the service entry; broader testing and report details remain.",
+      "desc": "Built fellow service entry, staff dashboards, concern alerts, and CSV export for College Corps; broader testing and report details remain.",
+      "claim": "I can build a web app that tracks fellows’ service hours, people supported, and concerns for College Corps reports.",
       "fam": [
         "How does a fellow record a one-time service visit?",
         "What will staff see about where fellows served?"
@@ -817,7 +817,8 @@ window.FESTIVAL_DATA = {
       "poster": "posters/jasmeen-hothi.html",
       "linkedin": "",
       "photo": "",
-      "approved": false
+      "approved": false,
+      "posterSource": "final"
     },
     {
       "id": "student-augustin-morales",
@@ -848,9 +849,11 @@ window.FESTIVAL_DATA = {
       },
       "poster": "posters/augustin-morales.html",
       "linkedin": "",
-      "photo": "headshots/augustin-morales.jpg",
+      "photo": "headshots/augustin-otter.svg",
       "approved": false,
-      "posterSource": "final"
+      "posterSource": "final",
+      "photoAlt": "Illustrated otter selected by Augustin Morales",
+      "studentResponded": true
     },
     {
       "id": "student-aliyah-mcdowell",
@@ -957,12 +960,12 @@ window.FESTIVAL_DATA = {
       "how": [],
       "room": 110,
       "table": 7,
-      "plain": "Robyn built a spinning wheel game in Rust and Bevy, a game engine. The wheel and basic upgrades work. She chose a new engine over ones she knew and is still planning features that reset progress or spin automatically.",
-      "desc": "Built a wheel-spinning game with basic upgrades in Rust and Bevy; prestige and automated spinning remain planned.",
-      "claim": "I can make a complete game with systems that runs on a browser with good fps by Monday 7 December.",
+      "plain": "Robyn built a spinning-wheel game in Rust and Bevy. The game now has point and prestige upgrades, a reset system, an FPS counter, automated spinning, and a win condition. She chose a new engine to learn its tradeoffs; art and sound still need polish.",
+      "desc": "Built a Bevy and Rust wheel game with upgrades, prestige, automation, and a win condition; art and sound need polish.",
+      "claim": "I can make a complete game with systems that runs with good performance.",
       "fam": [
         "How do the upgrades change the wheel?",
-        "What will happen when a player resets progress?"
+        "What happens when a player resets progress?"
       ],
       "pro": "What browser test will show whether the game reaches your planned 60 frames per second?",
       "lens": {
@@ -972,7 +975,8 @@ window.FESTIVAL_DATA = {
       "poster": "posters/robyn-felton.html",
       "linkedin": "",
       "photo": "headshots/robyn-felton.jpg",
-      "approved": false
+      "approved": false,
+      "posterSource": "final"
     },
     {
       "id": "student-ethan-stucky",
@@ -1196,10 +1200,11 @@ window.FESTIVAL_DATA = {
         "d": "How will you compare performance, cost, security, and scalability instead of choosing familiar services?"
       },
       "poster": "posters/tanner-butler.html",
-      "linkedin": "",
-      "photo": "",
+      "linkedin": "https://www.linkedin.com/in/tannerjbutler02/",
+      "photo": "headshots/tanner-butler.jpg",
       "approved": false,
-      "posterSource": "final"
+      "posterSource": "final",
+      "studentResponded": true
     },
     {
       "id": "student-neil-cabanilla",
@@ -1376,8 +1381,8 @@ window.FESTIVAL_DATA = {
       ],
       "room": 119,
       "table": 5,
-      "plain": "Nikolii made an early Android app to help students find campus resources. It runs in an Android emulator. He chose a tool he knew and used AI to help build it, while steering the code into smaller parts.",
-      "desc": "Built a Campus Compass proof of concept that runs in an Android emulator; launch readiness and user testing remain open.",
+      "plain": "Nikolii built Campus Compass, an Android proof of concept that helps students find campus resources. It runs in an emulator. His poster shows the app and its source code; user testing and a schedules view remain unfinished.",
+      "desc": "Built a Campus Compass Android proof of concept that runs in an emulator; user testing and the schedules view remain open.",
       "claim": "I can create a proof of concept for an app, taking it from the design and concept phase to a running application.",
       "fam": [
         "How does the app help someone find a campus resource?",
@@ -1391,7 +1396,8 @@ window.FESTIVAL_DATA = {
       "poster": "posters/nikolii-proud.html",
       "linkedin": "",
       "photo": "headshots/nikolii-proud.jpg",
-      "approved": false
+      "approved": false,
+      "posterSource": "final"
     },
     {
       "id": "student-ruben-rivers",
