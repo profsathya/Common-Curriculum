@@ -552,7 +552,10 @@ function buildRoute(){
   else list=onePerRoom(T,4);
   st.route=order(list.map(s=>s.id)); save();
 }
-function nextTwo(cur){
+/* Visit next must never stop a student's page from opening. If working out the picks fails for any reason, the page still opens and offers two students nobody has sent this visitor to yet, the same room first. */
+function nextTwo(cur){ try{ return nextTwoRaw(cur); }catch(e){ console.error("Visit next failed; showing plain picks",e); for(const k in WHY) delete WHY[k];
+  const me=byId(cur)||{}; return S.filter(s=>s.id!==cur&&!st.stamps[s.id]&&!st.seen.includes(s.id)).sort((a,b)=>(b.room===me.room)-(a.room===me.room)).slice(0,2); } }
+function nextTwoRaw(cur){
   const me=byId(cur), seen=new Set(st.seen.concat([cur]));
   const fits=s=>st.sub==="any"?false:st.role==="faculty"?has(s,"how",st.sub):(st.role==="employer"||st.role==="student")?has(s,"work",st.sub):false;
   const planned=st.route.filter(id=>!seen.has(id)&&!st.stamps[id]).map(byId).filter(Boolean);
@@ -804,7 +807,13 @@ function pages(s){
     ${nx.length?`<p class="k" style="margin-top:4px">${st.role==="employer"&&st.list.length?"Visit next · like your shortlist":"Visit next"+tourLeft()}</p>${tourDone()}<ul class="rows">${nextRows(nx)}</ul>`:`<p class="muted">You have seen every student.</p>`}${tourSwitch(nx)}`});
   return P;
 }
-function show(id){
+/* A student's page always opens, whoever the visitor said they are and whatever tour they are on. If the page fails with the visitor's role and tour, it is drawn again without them; if that fails too, a plain card with the student's details is shown. */
+function show(id){ try{ return showRaw(id); }catch(e){ console.error("Student page failed; showing it without the tour",e);
+  const keep={role:st.role,sub:st.sub,route:st.route,list:st.list}; Object.assign(st,{role:null,sub:null,route:[],list:[]});
+  try{ showRaw(id); }catch(e2){ console.error(e2); const s=byId(id); document.body.classList.remove("pg");
+    view.innerHTML=`<div class="wrap"><h1 class="h-q">${esc(s.name)}</h1>${place(s)?`<p class="k">${esc(place(s))}</p>`:""}<p class="proj">${esc(s.project)}</p><p class="t">${esc(s.desc||s.plain||"")}</p>${s.claim?`<p class="t">${esc(s.claim)}</p>`:""}${s.poster?`<p><a class="btn" href="${esc(s.poster)}" target="_blank" rel="noopener">Interactive Poster</a></p>`:""}</div>${tabs("all",true)}`; }
+  finally{ Object.assign(st,keep); save(); } } }
+function showRaw(id){
   const s=byId(id); if(shown!==id){ pg=0; shown=id; }
   st.cur=id; if(!st.seen.includes(id)) st.seen.push(id); save();
   const P=pages(s); pg=Math.max(0,Math.min(pg,P.length-1));
