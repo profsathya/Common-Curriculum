@@ -817,7 +817,7 @@ window.FESTIVAL_DATA = {
       },
       "poster": "posters/jasmeen-hothi.html",
       "linkedin": "https://www.linkedin.com/in/jasmeen-khothi",
-      "photo": "",
+      "photo": "headshots/jasmeen-hothi.jpg",
       "approved": false,
       "studentResponded": true,
       "posterSource": "final"
@@ -1365,7 +1365,7 @@ window.FESTIVAL_DATA = {
       },
       "poster": "posters/yadhira-bernal-morales.html",
       "linkedin": "",
-      "photo": "",
+      "photo": "headshots/yadhira-bernal-morales.jpg",
       "approved": false
     },
     {
