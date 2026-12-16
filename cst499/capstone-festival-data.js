@@ -473,10 +473,11 @@ window.FESTIVAL_DATA = {
       "pro": "What evidence would support the savings shown in your graphs?",
       "lens": {},
       "poster": "posters/rigoberto-rayon.html",
-      "linkedin": "",
+      "linkedin": "https://www.linkedin.com/in/rigoberto-rayon-b7481132a",
       "photo": "headshots/rigoberto-rayon.jpg",
       "approved": false,
-      "posterSource": "final"
+      "posterSource": "final",
+      "studentResponded": true
     },
     {
       "id": "student-achsah-jojo",
