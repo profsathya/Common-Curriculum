@@ -475,6 +475,8 @@ try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&typeof j==="object")st=O
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
 /* A phone can hold answers from an earlier list of students (the made-up ones, or a student since removed). Drop what no longer matches anyone, so the stamp count agrees with the circles. */
 if(!st.notes||typeof st.notes!=="object") st.notes={};
+/* a saved role this page does not know (from an older version of the site) is dropped, so the visitor is asked again */
+if(st.role&&!ROLES[st.role]){ st.role=null; st.sub=null; st.route=[]; save(); }
 /* a phone that opened the site before 16 Dec holds a seed from 0 to 6: give it a full one */
 if(!(st.seed>=7)){ st.seed=newSeed(); save(); }
 if(S.length){
@@ -578,7 +580,7 @@ function nextTwo(cur){
     const seenHow=new Set(been.flatMap(s=>s.how)); for(const s of nx){ const n=s.how.filter(h=>!seenHow.has(h)).map(h=>HOW[h]||h); WHY[s.id]=[here!=null?(s.room===here?"In this room":"In another room"):"",n.length?"New: "+n[0]:""].filter(Boolean).join(" · "); for(const h of s.how) seenHow.add(h); }
     const kept=st.route.filter(id=>id===cur||seen.has(id)||st.stamps[id]); st.route=kept.concat(nx.map(s=>s.id).filter(id=>!kept.includes(id))); save(); return nx; }
   /* a student is standing in the room of the student on screen: two picks from that room and one from another room. With an area, the area comes first, then the closest to what they have liked so far; with Show me a mix, the picks spread across areas and tags they have not seen yet */
-  if(st.role==="student"){ const w=picture(), any=st.sub==="any", inArea=s=>!any&&has(s,"work",st.sub), here=me.room!=null?me.room:null;
+  if(st.role==="student"){ const w=picture(), any=!st.sub||st.sub==="any", /* a student who has not answered the question yet is treated as a mix */ inArea=s=>!any&&has(s,"work",st.sub), here=me.room!=null?me.room:null;
     /* planned stops come first, so Visit next follows the tour the Tour tab shows */
     const onTour=s=>planned.includes(s), rank=l=>l.slice().sort((x,y)=>(onTour(y)-onTour(x))||(inArea(y)-inArea(x))||(liking(y,w)-liking(x,w))||((x.table||0)-(y.table||0)));
     const been=S.filter(s=>seen.has(s.id)||st.stamps[s.id]), byTable=l=>l.slice().sort((x,y)=>(x.table||0)-(y.table||0));
