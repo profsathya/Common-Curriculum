@@ -816,9 +816,10 @@ window.FESTIVAL_DATA = {
         "d": "Why let fellows select or add a one-time site instead of recording all work under their primary site?"
       },
       "poster": "posters/jasmeen-hothi.html",
-      "linkedin": "",
+      "linkedin": "https://www.linkedin.com/in/jasmeen-khothi",
       "photo": "",
       "approved": false,
+      "studentResponded": true,
       "posterSource": "final"
     },
     {
