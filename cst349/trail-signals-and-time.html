@@ -595,7 +595,7 @@
 
   const REVIEWER = /[?&](unlock|review)=1/.test(location.search);
   S.unlockedAll = REVIEWER;
-  const UI = { busy: false, err: '', draft: '', fbFail: false };
+  const UI = { busy: false, err: '', draft: '', fbFail: false, ideaNote: null };
   /* ---------- Box 2: the student sits in the hiring manager's place (words okayed 26 Nov 2026) ---------- */
   // 1 Dec: the parts of a step page, one band each (Box 2, 3 and 4, step 2)
   const PARTS = {"l2": ["Ask your three questions", "Choose your finalist"], "l3": ["Make a quick guess", "Read the finding"], "l4": ["Make a quick guess", "Read the finding"]};
@@ -1701,7 +1701,7 @@
 
   // the five ideas of this trail, with the question bank the check-in draws on (26 Nov 2026)
   const IDEAS = [{"t": "Employers look for people who can check and explain their work.", "d": "Many applicants can show work that runs, so what stands out is checking it, explaining a choice in it and changing it.", "e": "A demo runs. Identify one check that would make you trust it more, and explain why.", "h": "Two fixes pass the same tests. What would you compare before choosing between them, and what change in the requirements might reverse your choice?", "l": "a concrete check, and a choice the student can defend; working output alone does not settle it"}, {"t": "A person has to see your work.", "d": "There is more than one path to that, and a plan needs a second one.", "e": "You have a small, useful piece of work and no internship. Identify one person or community that could realistically look at it, and say how you would get it to them.", "h": "The contact you were counting on cannot reply for a month. Give a second path that keeps the useful part of your plan and does not depend on knowing another insider.", "l": "a reachable audience and a piece of work to show; no claim that it guarantees a hiring outcome"}, {"t": "Judgment comes from practice and feedback.", "d": "It grows from work on something real or messy, from checking what AI produced, and from someone questioning your choices.", "e": "An AI draft works on the example you gave it. What would you try yourself before trusting it, and what would you ask a reviewer?", "h": "A reviewer disagrees with a choice you made. What evidence could change your mind, and how would you check both suggestions in the time you have?", "l": "testing, asking for specific feedback, and keeping responsibility for the decision"}, {"t": "A connected plan.", "d": "Each step of your plan leads to the next, from this week to Day 1.", "e": "Point to one thing you will do this week, and explain which later step it supports.", "h": "Your time drops by half and your contact cancels. Change one activity in your plan and keep a believable link to Day 1.", "l": "a reason that connects one step to the next, an action someone could see, a realistic amount of time, and uncertainty said out loud"}, {"t": "A study has limits.", "d": "For each finding, there is something it cannot tell you about your own case.", "e": "A study finds that people who had an internship did better afterwards. Does it show that an internship guarantees your outcome? Explain.", "h": "Two studies give different explanations for why fewer junior people are being hired. What plan stays sensible under both, and what would you want to find out locally?", "l": "a pattern across many people is not a forecast for one person; one thing going with another is not the same as causing it; a plan that still holds when the cause is uncertain"}];
-  const IDW = {"intro": "The check-in looks at the five ideas of this trail. After the summary, the page shows which of them your conversation checked off.", "head": "The five ideas of this trail", "yes": "checked off in this check-in", "no": "not checked off yet", "under": "An idea is checked off when you explained it for your own plan in the check-in. An idea that is not checked off yet can still be answered: press Answer one question about this.", "all": "Your check-in checked off all five ideas.", "ask": "Answer one question about this", "hard": "Do you want a harder one?", "old": "Check the five ideas in my check-in", "who": "Check-in interviewer · one question about idea ", "wait": "Finding a question for this idea...", "again": "Writing your check-in summary again...", "three": "You have answered three questions. Press \"I am ready - summarize my check-in\" when you want the summary. If you send another reply first, the next question follows.", "fiveAsked": "You have answered a question on each of the five ideas. Press \"I am ready - summarize my check-in\".", "unk": "not checked yet", "none": "No idea is marked yet, because this summary does not have its five lines. Press Check the five ideas in my check-in.", "prev": "(from before this reply)", "sumPart": "Your reply is saved. The new summary came back without all five of its lines, so the marks above are from before this reply. Press Try summary again.", "sumFail": "Your reply is saved. The summary helper could not be reached right now, so the marks above are from before this reply. Press Try summary again, or use \"Copy my work to submit\": your reply is in it."};
+  const IDW = {"intro": "The check-in looks at the five ideas of this trail. After the summary, the page shows which of them your conversation checked off.", "head": "The five ideas of this trail", "yes": "checked off in this check-in", "no": "not checked off yet", "under": "An idea is checked off when you explained it for your own plan in the check-in. An idea that is not checked off yet can still be answered: press Answer one question about this.", "all": "Your check-in checked off all five ideas.", "ask": "Answer one question about this", "hard": "Do you want a harder one?", "old": "Check the five ideas in my check-in", "who": "Check-in interviewer · one question about idea ", "wait": "Finding a question for this idea...", "again": "Writing your check-in summary again...", "three": "You have answered three questions. Press \"I am ready - summarize my check-in\" when you want the summary. If you send another reply first, the next question follows.", "fiveAsked": "You have answered a question on each of the five ideas. Press \"I am ready - summarize my check-in\".", "unk": "not checked yet", "none": "No idea is marked yet, because this summary does not have its five lines. Press Check the five ideas in my check-in.", "prev": "(from before this reply)", "sumPart": "Your reply is saved. The new summary came back without all five of its lines, so the marks above are from before this reply. Press Try summary again.", "sumFail": "Your reply is saved. The summary helper could not be reached right now, so the marks above are from before this reply. Press Try summary again, or use \"Copy my work to submit\": your reply is in it.", "ideaYes": "Your reply is saved, and idea {n} is now checked off.", "ideaNo": "Your reply is saved, but idea {n} is not checked off yet. The words beside idea {n} below say what your reply was missing. Press Answer one question about this to try again, and in your reply give the thing those words ask for."};
   // which idea the check-in asks about next. The opening is about idea 4. After it come the ideas not asked yet,
   // the one whose box answer is shortest first: that is the page's reading of where the chain is thinnest.
   function nextIdea(T){
@@ -1823,14 +1823,14 @@
     const userCount = T.msgs.filter(m => m.r === 'u').length;
     const full = userCount >= CHAT_MAX;
     // write the summary, or write it again after a reply to one more question
-    const summarize = () => {
-      RA.fb(); UI.err = ''; UI.busy = 'fb'; renderChat(box);
+    const summarize = idea => {
+      RA.fb(); UI.err = ''; UI.ideaNote = null; UI.busy = 'fb'; renderChat(box);
       const transcript = 'Interviewer (question about idea 4): ' + opener + '\n' + T.msgs.map(m => (m.r === 'u' ? 'Student: ' : 'Interviewer' + (typeof m.i === 'number' ? ' (question about idea ' + (m.i + 1) + ')' : '') + ': ') + m.t).join('\n');
       // a summary that comes back without its five lines is asked for once more
       const sumMsgs = [{ role: 'user', content: 'Backward-chain snapshot:\n' + buildPrivateContext() + '\n\nInterview transcript:\n' + transcript }];
       const askSum = left => askFb(FEEDBACK_SYS, sumMsgs, 2).then(fb => { const sp = splitSummary(fb); return (sp.ideas && !sp.byHours) || left <= 0 ? fb : askSum(left - 1); });
       askSum(1).then(
-        fb => { const had = !!T.ideas; setSummary(T, fb); UI.fbFail = false; if (had && !splitSummary(fb).ideas){ UI.fbFail = true; UI.err = IDW.sumPart; } },   // an incomplete new summary leaves the marks as they were, and says so
+        fb => { const had = !!T.ideas; setSummary(T, fb); UI.fbFail = false; if (had && !splitSummary(fb).ideas){ UI.fbFail = true; UI.err = IDW.sumPart; } else if (typeof idea === 'number' && T.ideas && T.ideas[idea]) UI.ideaNote = { k: idea, ok: !!T.ideas[idea].ok }; },   // 16 Dec 2026: after a reply about one idea, say whether that idea is now checked off   // an incomplete new summary leaves the marks as they were, and says so
         () => {
           UI.fbFail = true;
           UI.err = T.fb ? IDW.sumFail : 'The summary helper could not be reached right now. Your full interview transcript is saved and included in "Copy my work to submit", or you can use "Copy prompt for my AI Dojo".';
@@ -1854,6 +1854,7 @@
     if (T.fb){
       const fmt = esc(T.fb).replace(/^([A-Z][A-Za-z -]{2,44}):/gm, '<b>$1:</b>').replace(/\n/g, '<br>');
       h += '<div class="fb"><span class="lbl" style="color:var(--ok)">Check-in summary</span><p style="margin:6px 0 0">' + fmt + '</p></div>';
+      if (UI.ideaNote && !UI.busy) h += '<div class="msg ' + (UI.ideaNote.ok ? 'ok' : 'warn') + '" id="idea-note" role="status">' + esc((UI.ideaNote.ok ? IDW.ideaYes : IDW.ideaNo).replace(/\{n\}/g, String(UI.ideaNote.k + 1))) + '</div>';
       h += ideasHTML(T);
       if (UI.busy === 'idea') h += '<div class="say them wait" id="idea-wait">' + esc(IDW.wait) + '</div>';
       if (UI.busy === 'fb') h += '<div class="say them wait" id="sum-wait">' + esc(IDW.again) + '</div>';
@@ -1894,7 +1895,7 @@
       const txt = (UI.draft || '').trim();
       if (!txt || UI.busy) return;
       if (T.fb){   // the reply to one more question about an idea: keep it, then write the summary again
-        T.msgs.push({ r: 'u', t: txt }); recEv('idea'); T.ask = null; UI.draft = ''; save(); summarize(); return;
+        const idea = T.ask ? T.ask.idea : null; T.msgs.push({ r: 'u', t: txt }); recEv('idea'); T.ask = null; UI.draft = ''; save(); summarize(idea); return;
       }
       if (!T.msgs.length) T.sig = planSig();
       T.msgs.push({ r: 'u', t: txt }); recEv('tbs', RW.names.chat);
@@ -1929,7 +1930,7 @@
     $$('[data-idea]', box).forEach(b => b.onclick = () => {
       const n = +b.dataset.idea, hard = b.dataset.hard === '1', I = IDEAS[n];
       if (UI.busy || T.ask || !I) return;
-      UI.err = ''; UI.busy = 'idea'; renderChat(box);
+      UI.err = ''; UI.ideaNote = null; UI.busy = 'idea'; renderChat(box);
       const wire = [
         { role: 'user', content: '[Private backward-chain context, not typed by student:\n' + buildPrivateContext() + '\nEnd private context.]' },
         { role: 'assistant', content: opener },
@@ -1960,7 +1961,7 @@
     const rstBtn = $('#chat-reset', box);
     if (rstBtn) rstBtn.onclick = () => {
       S.chat = { msgs: [], fb: '', opener: dynamicOpener() };
-      UI.err = ''; UI.fbFail = false; UI.draft = '';
+      UI.err = ''; UI.fbFail = false; UI.draft = ''; UI.ideaNote = null;
       save(); updateMap(); renderChat(box);
     };
   }
