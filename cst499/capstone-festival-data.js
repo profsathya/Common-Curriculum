@@ -724,7 +724,7 @@ window.FESTIVAL_DATA = {
       },
       "poster": "posters/eric-rubio-salazar.html",
       "linkedin": "",
-      "photo": "",
+      "photo": "headshots/eric-salazar.jpg",
       "approved": false,
       "posterSource": "final"
     },
@@ -949,7 +949,7 @@ window.FESTIVAL_DATA = {
       },
       "poster": "posters/fernando-alvarado.html",
       "linkedin": "",
-      "photo": "",
+      "photo": "headshots/fernando-alvarado.jpg",
       "approved": false,
       "posterSource": "final"
     },
@@ -1466,7 +1466,7 @@ window.FESTIVAL_DATA = {
       },
       "poster": "posters/julius-sumagang.html",
       "linkedin": "",
-      "photo": "",
+      "photo": "headshots/julius-sumagang.jpg",
       "approved": false,
       "posterSource": "final"
     },
@@ -1527,7 +1527,7 @@ window.FESTIVAL_DATA = {
       },
       "poster": "posters/liam-smith.html",
       "linkedin": "",
-      "photo": "",
+      "photo": "headshots/liam-smith.jpg",
       "approved": false,
       "posterSource": "final",
       "studentResponded": true
@@ -1639,7 +1639,7 @@ window.FESTIVAL_DATA = {
       "lens": {"d": "Why keep human review in the labeling loop, and when would reviewing a sample be enough?"},
       "poster": "posters/desiree-torres.html",
       "linkedin": "",
-      "photo": "",
+      "photo": "headshots/desiree-torres.jpg",
       "approved": false,
       "posterSource": "final"
     },
