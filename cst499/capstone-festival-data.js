@@ -552,8 +552,8 @@ window.FESTIVAL_DATA = {
       "how": [],
       "room": 113,
       "table": 1,
-      "plain": "Jack built the movement and basic combat for a fast shooting game. He put gameplay before visual design because of the time available, then changed parts of the game that slowed it down.",
-      "desc": "Built a movement system and basic single-weapon combat, then changed per-frame operations that slowed gameplay.",
+      "plain": "Jack built the movement and basic single-weapon combat for Gun-N-Run. His revised poster links a video demo, invites visitors to play the game at his table, and explains how he changed per-frame operations to improve performance.",
+      "desc": "Built movement and combat for Gun-N-Run; the revised poster includes a video demo and an account of performance changes.",
       "claim": "I can create a playable system that allows users to interact with a world in a fast-paced and interactable manner.",
       "fam": [
         "How does the movement change the way someone plays?",
@@ -564,10 +564,11 @@ window.FESTIVAL_DATA = {
         "d": "Why did you prioritize gameplay over visual design, and what style work did that leave out?"
       },
       "poster": "posters/jack-maldonado.html",
-      "linkedin": "",
+      "linkedin": "https://www.linkedin.com/in/stone-maldonado-ab670724b/",
       "photo": "headshots/jack-maldonado.jpg",
       "approved": false,
-      "posterSource": "final"
+      "posterSource": "final",
+      "studentResponded": true
     },
     {
       "id": "student-abdalla-ali",
@@ -593,10 +594,11 @@ window.FESTIVAL_DATA = {
         "d": "Why choose network logging over ticket handling, and what practice did you give up?"
       },
       "poster": "posters/abdalla-ali.html",
-      "linkedin": "",
+      "linkedin": "https://www.linkedin.com/in/abdalla-mohamed-ali-982391262/",
       "photo": "headshots/abdalla-ali.jpg",
       "approved": false,
-      "posterSource": "final"
+      "posterSource": "final",
+      "studentResponded": true
     },
     {
       "id": "student-kyan-lee",
@@ -883,10 +885,11 @@ window.FESTIVAL_DATA = {
         "d": "Why choose a broad Security+ certificate over a focused one, and what specialization did you give up?"
       },
       "poster": "posters/aliyah-mcdowell.html",
-      "linkedin": "",
+      "linkedin": "https://www.linkedin.com/in/aliyah-mcdowell-775793315/",
       "photo": "headshots/aliyah-mcdowell.jpg",
       "approved": false,
-      "posterSource": "final"
+      "posterSource": "final",
+      "studentResponded": true
     },
     {
       "id": "student-andres-naranjo",
@@ -997,7 +1000,7 @@ window.FESTIVAL_DATA = {
       "table": 13,
       "plain": "When the physical vehicle did not arrive, Ethan simulated lidar and depth-camera sensors for a slow-moving vehicle. He also chose a four-wheel Ackermann steering layout to keep the project moving toward the original goal.",
       "desc": "Built a Gazebo lidar and depth-camera simulation and selected four-wheel Ackermann steering after the physical vehicle was unavailable.",
-      "claim": "I can develop creative alternatives when circumstances change and keep making progress toward the original goal.",
+      "claim": "When the project vehicle never arrived, I built a sensor simulation to keep the work moving toward an autonomous-vehicle solution.",
       "fam": [
         "What do the points around the vehicle show?",
         "How did the project change when the vehicle was unavailable?"
@@ -1012,13 +1015,14 @@ window.FESTIVAL_DATA = {
       "linkedin": "",
       "photo": "headshots/ethan-stucky.jpg",
       "approved": false,
-      "posterSource": "final"
+      "posterSource": "final",
+      "studentResponded": true
     },
     {
       "id": "student-alejandro-quezada",
       "tags": ["music", "audio", "similarity", "machine-learning"],
       "name": "Alejandro Quezada",
-      "project": "Music Information Retrieval playlist organizer",
+      "project": "Music similarity playlist organizer",
       "cat": "ml",
       "work": [
         "ml"
@@ -1029,9 +1033,9 @@ window.FESTIVAL_DATA = {
       ],
       "room": 119,
       "table": 8,
-      "plain": "Alejandro built a music organizer that uses a pretrained audio model to find songs that sound like a reference track. A listener can change the similarity threshold and generate different playlists from the same song.",
+      "plain": "Alejandro built a playlist organizer that uses a pre-trained audio model to find songs similar to a reference track. Users can adjust a similarity threshold to control how closely the generated playlist matches the reference song.",
       "desc": "Built a playlist organizer using pretrained audio embeddings and an adjustable similarity threshold.",
-      "claim": "I can apply pretrained machine-learning models to organize music by sound similarity.",
+      "claim": "I can apply a pre-trained machine learning model to organize music by sound similarity.",
       "fam": [
         "How does changing the similarity setting change a playlist?",
         "What made saving model results useful for later searches?"
@@ -1042,10 +1046,11 @@ window.FESTIVAL_DATA = {
         "x": "How did listeners' different ideas of similarity change your interface?"
       },
       "poster": "posters/alejandro-quezada.html",
-      "linkedin": "",
-      "photo": "",
+      "linkedin": "https://www.linkedin.com/in/alejandro-quezada-7059a3278/",
+      "photo": "headshots/alejandro-quezada.jpg",
       "approved": false,
-      "posterSource": "final"
+      "posterSource": "final",
+      "studentResponded": true
     },
     {
       "id": "student-justin-andreoli",
@@ -1139,10 +1144,11 @@ window.FESTIVAL_DATA = {
         "d": "Why focus on the certificate instead of a separate project, and how will you show what you can do with the skills?"
       },
       "poster": "posters/gael-martinez-romero.html",
-      "linkedin": "",
+      "linkedin": "https://www.linkedin.com/in/gael-romero-8b6b84417/",
       "photo": "headshots/gael-romero.jpg",
       "approved": false,
-      "posterSource": "final"
+      "posterSource": "final",
+      "studentResponded": true
     },
     {
       "id": "student-jacob-banducci",
@@ -1160,8 +1166,8 @@ window.FESTIVAL_DATA = {
       ],
       "room": "Atrium",
       "table": 6,
-      "plain": "Jacob and his research partner compared two ways to score AI answers to estimation questions. The scores gave different rankings of the same models. Jacob is working on combining them into one score and testing whether it improves on either alone.",
-      "desc": "Compared accuracy and confidence scores for AI estimates; model rankings changed 78% versus 44% across question sets, motivating a combined score.",
+      "plain": "Jacob and his research partner tested AI models on estimation questions. Their latest poster compares accuracy with the honesty of each model’s confidence range, showing that the scores reveal different weaknesses. A combined score and significance test remain next steps.",
+      "desc": "Compared accuracy and confidence for AI estimates; a combined score and significance test remain next steps.",
       "claim": "We can combine two measurements of quality that disagree into one score, test statistically whether it is really better than either one alone, and automate that check so it reruns on new models and datasets.",
       "fam": [
         "What makes the two scores rank the same AI answers differently?",
@@ -1235,7 +1241,8 @@ window.FESTIVAL_DATA = {
       "linkedin": "",
       "photo": "headshots/neil-cabanilla.jpg",
       "approved": false,
-      "posterSource": "final"
+      "posterSource": "final",
+      "studentResponded": true
     },
     {
       "id": "student-daniel-everman",
@@ -1289,14 +1296,11 @@ window.FESTIVAL_DATA = {
       ],
       "room": "Atrium",
       "table": 7,
-      "plain": "Shannyn and her research partner compared two scores for AI estimates. One measures how close an answer is; the other checks whether its stated range contains the answer. Their results showed that the scores tell different stories about the same models.",
-      "desc": "Compared accuracy and confidence scores across three AI models and about 1,500 questions; model rankings shifted at different rates under the two scores.",
-      "claim": "We can combine two measurements of quality that disagree into one score, test statistically whether it is really better than either one alone, and automate that check so it reruns on new models and datasets.",
-      "fam": [
-        "What do the two scores say about the same AI answers?",
-        "What makes the model rankings change between question sets?"
-      ],
-      "pro": "How will the proposed combined score and significance test handle the disagreement between accuracy and confidence?",
+      "plain": "Shannyn and her research partner compared accuracy and confidence scores for AI estimates. Their latest poster shows that the scores expose different weaknesses: accuracy alone can miss when a model gives a misleading confidence range.",
+      "desc": "Compared accuracy and confidence scores for AI estimates; confidence revealed weaknesses that accuracy alone missed.",
+      "claim": "Judging an AI estimate by accuracy alone isn't enough. We also need to know whether the model is honest about how sure it is. Our confidence score catches problems that accuracy misses, so the two should be read together.",
+      "fam": ["Are newer AI models better at estimating than older ones?", "Is a more detailed prompt worth paying for?"],
+      "pro": "Why does confidence matter if a model has high accuracy?",
       "lens": {
         "d": "Why use the Winkler interval score instead of right-or-wrong calibration for estimation answers?",
         "x": "How did uncertainty in estimation questions change the scoring design?"
@@ -1305,7 +1309,8 @@ window.FESTIVAL_DATA = {
       "linkedin": "",
       "photo": "headshots/shannyn-cabi.jpg",
       "approved": false,
-      "posterSource": "final"
+      "posterSource": "final",
+      "studentResponded": true
     },
     {
       "id": "student-ethan-ayaay",
@@ -1335,10 +1340,11 @@ window.FESTIVAL_DATA = {
         "x": "How did the needs of new players shape the tutorial flow?"
       },
       "poster": "posters/ethan-ayaay.html",
-      "linkedin": "",
+      "linkedin": "https://www.linkedin.com/in/ethanayaay/",
       "photo": "headshots/ethan-ayaay.jpg",
       "approved": false,
-      "posterSource": "final"
+      "posterSource": "final",
+      "studentResponded": true
     },
     {
       "id": "student-yadhira-bernal-morales",
@@ -1396,10 +1402,11 @@ window.FESTIVAL_DATA = {
         "a": "How did you direct AI to keep the app in smaller files and check its navigation ideas?"
       },
       "poster": "posters/nikolii-proud.html",
-      "linkedin": "",
+      "linkedin": "https://www.linkedin.com/in/nikolii-proud-3a9a97456/",
       "photo": "headshots/nikolii-proud.jpg",
       "approved": false,
-      "posterSource": "final"
+      "posterSource": "final",
+      "studentResponded": true
     },
     {
       "id": "student-ruben-rivers",
@@ -1522,7 +1529,8 @@ window.FESTIVAL_DATA = {
       "linkedin": "",
       "photo": "",
       "approved": false,
-      "posterSource": "final"
+      "posterSource": "final",
+      "studentResponded": true
     },
     {
       "id": "student-bhavishya-dash",
@@ -1548,10 +1556,11 @@ window.FESTIVAL_DATA = {
         "d": "Why should the entity remember behavior for one match only, and what would persistently learning do to later players?"
       },
       "poster": "posters/bhavishya-dash.html",
-      "linkedin": "",
+      "linkedin": "https://www.linkedin.com/in/bhavishya-dash-87b551201/",
       "photo": "headshots/bhavishya-dash.jpg",
       "approved": false,
-      "posterSource": "final"
+      "posterSource": "final",
+      "studentResponded": true
     },
     {
       "id": "student-brandon-algarra",
@@ -1650,10 +1659,11 @@ window.FESTIVAL_DATA = {
       "pro": "What playable test shows that the systems work together as one game?",
       "lens": {"d": "Why use Unity rather than another engine, and how did that choice affect integration?"},
       "poster": "posters/chris-rensel-smith.html",
-      "linkedin": "",
+      "linkedin": "https://www.linkedin.com/in/chris-rensel-smith-6a6957328/",
       "photo": "",
       "approved": false,
-      "posterSource": "final"
+      "posterSource": "final",
+      "studentResponded": true
     },
     {
       "id": "student-charles-stremel",
