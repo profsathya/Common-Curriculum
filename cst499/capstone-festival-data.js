@@ -1327,14 +1327,14 @@ window.FESTIVAL_DATA = {
       ],
       "room": "Atrium",
       "table": 4,
-      "plain": "Ethan refactored tutorial code and rewrote instructions for DisceRNA demo levels. He gathered beta tester feedback to check whether the steps clearly teach players to interact with and compare RNA structures.",
-      "desc": "Refactored tutorial code, revised demo-level instructions, and gathered beta feedback on their clarity.",
+      "plain": "Ethan refactored DisceRNA tutorial code into a shared TutorialSequence component used by the Lab and Play pages. His corrected poster links to the code change and an architecture diagram. He also revised demo-level instructions using beta tester feedback.",
+      "desc": "Built a shared tutorial component for DisceRNA, revised demo-level instructions, and used beta feedback to improve clarity.",
       "claim": "I can improve an existing game by refactoring its tutorial code and refining instructions through user feedback.",
       "fam": [
         "What does the tutorial show a first-time player?",
         "How can one tutorial part work across different levels?"
       ],
-      "pro": "What evidence shows the reusable component fits the existing gameplay code without duplicating instructions?",
+      "pro": "How do the Lab and Play overlays use the shared TutorialSequence without duplicating game-specific behavior?",
       "lens": {
         "d": "Why build a reusable component instead of hardcoding instructions into each level?",
         "x": "How did the needs of new players shape the tutorial flow?"
