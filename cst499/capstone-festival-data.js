@@ -274,7 +274,7 @@ window.FESTIVAL_DATA = {
       },
       {
         "id": "student-yadhira-bernal-morales",
-        "why": "Paired an AWS application with exam preparation instead of the certificate alone."
+        "why": "Narrowed an AWS application plan to a completed Cloud Practitioner certification path."
       },
       {
         "id": "student-shannyn-cabi",
@@ -1365,22 +1365,23 @@ window.FESTIVAL_DATA = {
       "how": [],
       "room": 113,
       "table": 10,
-      "plain": "Yadhira completed Coursera, AWS Skill Builder, and independent research to prepare for the AWS Certified Cloud Practitioner certification.",
-      "desc": "Completed Coursera, AWS Skill Builder, and independent research for AWS Cloud Practitioner certification preparation.",
+      "plain": "Yadhira completed Coursera and AWS Skill Builder courses and practice exams, and reports passing the AWS Certified Cloud Practitioner exam. She narrowed her original application plan to a certification project.",
+      "desc": "Completed AWS coursework and practice exams; reports passing the Cloud Practitioner exam after narrowing an application plan to a certification project.",
       "claim": "I can demonstrate a foundation of my cloud capabilities through an AWS Cloud Practitioner Certification.",
       "fam": [
-        "What application do you plan to build with AWS?",
-        "How will you include security as you build it?"
+        "What did you learn while preparing for the Cloud Practitioner exam?",
+        "What AWS application would you build next?"
       ],
-      "pro": "What deployed application and security checks will show skills beyond certification knowledge?",
+      "pro": "How would you turn the certification knowledge into a deployed AWS application?",
       "lens": {
-        "d": "Why pair an AWS application with exam preparation instead of focusing only on the certificate?"
+        "d": "What led you to narrow the application plan to the Cloud Practitioner exam?"
       },
       "poster": "posters/yadhira-bernal-morales.html",
       "linkedin": "https://www.linkedin.com/in/yadhiramorales/",
       "photo": "headshots/yadhira-bernal-morales.jpg",
       "studentResponded": true,
-      "approved": false
+      "approved": false,
+      "posterSource": "email"
     },
     {
       "id": "student-nikolii-proud",

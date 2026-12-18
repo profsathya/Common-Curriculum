@@ -32,7 +32,7 @@ Ready for Sathya's check. One list per question. Visit next shows the next two u
 26. Justin Andreoli (games) - Switched to alignment ranges from the earlier scoring ranges.
 27. Achsah Jojo (data) - Chose current catalogs and manual checking over the first page a search returns.
 28. Tanner Butler (security) - Plans to compare performance, cost, security and scalability instead of choosing familiar services.
-29. Yadhira Bernal-Morales (web) - Paired an AWS application with exam preparation instead of the certificate alone.
+29. Yadhira Bernal-Morales (cloud) - Narrowed an AWS application plan to a completed Cloud Practitioner certification path.
 30. Shannyn Cabi (data) - The same scoring question as Jacob, worth a second account.
 31. Liam Smith (web) - Made the iPhone central and the Mac peripheral in the Bluetooth design.
 32. Ryan Hopper (data) - Finished the grader before the grade evaluator, and can say what that delayed.
