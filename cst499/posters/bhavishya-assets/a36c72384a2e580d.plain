@@ -1,0 +1,449 @@
+#include "EntityEvidence.h"
+
+#include "Engine/World.h"
+#include "GameFramework/Actor.h"
+#include "GameFramework/Controller.h"
+#include "GameFramework/Pawn.h"
+
+namespace
+{
+    bool IsFiniteLocation(const FVector& Value)
+    {
+        return FMath::IsFinite(Value.X) && FMath::IsFinite(Value.Y) && FMath::IsFinite(Value.Z);
+    }
+
+    FVector ListenerPosition(const AActor* Owner, const FVector& Fallback)
+    {
+        if (const AController* Controller = Cast<AController>(Owner))
+            if (const APawn* Pawn = Controller->GetPawn()) return Pawn->GetActorLocation();
+        return Owner ? Owner->GetActorLocation() : Fallback;
+    }
+}
+
+UEntityEvidenceComponent::UEntityEvidenceComponent()
+{
+    PrimaryComponentTick.bCanEverTick = false;
+}
+
+const UEntityPerceptionTuning& UEntityEvidenceComponent::Settings() const
+{
+    return Tuning ? *Tuning : *GetDefault<UEntityPerceptionTuning>();
+}
+
+double UEntityEvidenceComponent::Now() const
+{
+    return GetWorld() ? GetWorld()->GetTimeSeconds() : 0.0;
+}
+
+int32 UEntityEvidenceComponent::AllocateId()
+{
+    // Never return INDEX_NONE, even in an extremely long-running session.
+    if (NextClueId <= 0 || NextClueId == MAX_int32) NextClueId = 1;
+    return NextClueId++;
+}
+
+EEntityStimulusKind UEntityEvidenceComponent::ClassifySound(FName Tag)
+{
+    const FString Text = Tag.ToString().ToLower();
+    if (Text.Contains(TEXT("footstep")) || Text.Contains(TEXT("foot_step"))) return EEntityStimulusKind::Footstep;
+    if (Text.Contains(TEXT("door")) || Text.Contains(TEXT("cabinet"))) return EEntityStimulusKind::Door;
+    if (Text.Contains(TEXT("alarm")) || Text.Contains(TEXT("gunshot")) || Text.Contains(TEXT("scream")) || Text.Contains(TEXT("testnoise"))) return EEntityStimulusKind::Alarm;
+    if (Text.Contains(TEXT("voice")) || Text.Contains(TEXT("speech"))) return EEntityStimulusKind::Voice;
+    if (Text.Contains(TEXT("impact")) || Text.Contains(TEXT("break")) || Text.Contains(TEXT("throw"))) return EEntityStimulusKind::Impact;
+    return EEntityStimulusKind::Environment;
+}
+
+float UEntityEvidenceComponent::PriorityForSound(FName Tag, EEntityStimulusKind Kind) const
+{
+    if (const float* Override = Settings().PriorityOverrides.Find(Tag))
+        return FMath::Clamp(*Override, 0.0f, 1.0f);
+    const FString Text = Tag.ToString();
+    if (Text.StartsWith(TEXT("High"), ESearchCase::IgnoreCase) || Text.Contains(TEXT(".High."), ESearchCase::IgnoreCase)) return 1.0f;
+    if (Text.StartsWith(TEXT("Medium"), ESearchCase::IgnoreCase) || Text.Contains(TEXT(".Medium."), ESearchCase::IgnoreCase)) return 0.65f;
+    if (Text.StartsWith(TEXT("Low"), ESearchCase::IgnoreCase) || Text.Contains(TEXT(".Low."), ESearchCase::IgnoreCase)) return 0.2f;
+    switch (Kind)
+    {
+    case EEntityStimulusKind::Alarm: return 1.0f;
+    case EEntityStimulusKind::Impact: return 0.8f;
+    case EEntityStimulusKind::Voice: return 0.75f;
+    case EEntityStimulusKind::Footstep: return 0.65f;
+    case EEntityStimulusKind::Door: return 0.55f;
+    default: return 0.2f;
+    }
+}
+
+void UEntityEvidenceComponent::SetReason(const FString& Reason)
+{
+    if (DecisionReason == Reason) return;
+    DecisionReason = Reason;
+    OnDecisionReasonChanged.Broadcast(DecisionReason);
+}
+
+void UEntityEvidenceComponent::Prune(double Time)
+{
+    const auto& Config = Settings();
+    HearingClues.RemoveAll([&](const FTrackedClue& Item)
+    {
+        return Time - Item.Clue.ReceivedAtSeconds > FMath::Max(0.1f, Config.HearingMemorySeconds);
+    });
+    NoiseOccurrences.RemoveAll([&](const FNoiseOccurrence& Item)
+    {
+        return Time - Item.Time > FMath::Max(0.1f, Config.RepeatWindowSeconds);
+    });
+    if (!HearingClues.ContainsByPredicate([&](const FTrackedClue& Item) { return Item.Clue.Id == SelectedHearingId; }))
+        SelectedHearingId = INDEX_NONE;
+}
+
+void UEntityEvidenceComponent::SubmitHearingStimulus(AActor* Source, FVector HeardLocation, float Loudness, FName SoundTag)
+{
+    // The caller is the perception listener: it supplies only sounds that actually reached the Entity.
+    if (!IsFiniteLocation(HeardLocation) || !FMath::IsFinite(Loudness) || Loudness <= 0.0f) return;
+    const double Time = Now();
+    const auto& Config = Settings();
+    Prune(Time);
+    const EEntityStimulusKind Kind = ClassifySound(SoundTag);
+    const float MergeRadius = FMath::Max(1.0f, Config.MergeRadius);
+    const float MergeRadiusSquared = FMath::Square(MergeRadius);
+
+    // Cap the streak history as well as the clue cache. A looping emitter cannot grow memory indefinitely.
+    const int32 OccurrenceLimit = FMath::Clamp(Config.MaximumClues, 4, 128) * 4;
+    if (NoiseOccurrences.Num() >= OccurrenceLimit)
+        NoiseOccurrences.RemoveAt(0, NoiseOccurrences.Num() - OccurrenceLimit + 1, EAllowShrinking::No);
+    FNoiseOccurrence& Occurrence = NoiseOccurrences.AddDefaulted_GetRef();
+    Occurrence.Source = Source;
+    Occurrence.Location = HeardLocation;
+    Occurrence.Kind = Kind;
+    Occurrence.Time = Time;
+    int32 RepeatCount = 0;
+    for (const FNoiseOccurrence& Item : NoiseOccurrences)
+    {
+        if (Item.Kind != Kind) continue;
+        const bool bSameSource = Source && Item.Source.Get() == Source;
+        const bool bSameAnonymousArea = !Source && !Item.Source.IsValid() && FVector::DistSquared(Item.Location, HeardLocation) <= MergeRadiusSquared;
+        if (bSameSource || bSameAnonymousArea) ++RepeatCount;
+    }
+
+    FTrackedClue* Tracked = HearingClues.FindByPredicate([&](const FTrackedClue& Item)
+    {
+        return Item.Source.Get() == Source && Item.Clue.Kind == Kind && Item.Clue.SoundTag == SoundTag
+            && Time - Item.Clue.ReceivedAtSeconds <= FMath::Max(0.1f, Config.MergeWindowSeconds)
+            && FVector::DistSquared(Item.Clue.Location, HeardLocation) <= MergeRadiusSquared;
+    });
+    if (!Tracked)
+    {
+        const int32 Limit = FMath::Clamp(Config.MaximumClues, 4, 128);
+        if (HearingClues.Num() >= Limit)
+        {
+            // Evict the weakest clue using the listener's position, without querying any source transforms.
+            const FVector Observer = ListenerPosition(GetOwner(), HeardLocation);
+            int32 WeakestIndex = 0;
+            float WeakestScore = TNumericLimits<float>::Max();
+            for (int32 Index = 0; Index < HearingClues.Num(); ++Index)
+            {
+                const float Score = ScoreClue(HearingClues[Index], Observer, Time);
+                if (Score < WeakestScore) { WeakestIndex = Index; WeakestScore = Score; }
+            }
+            HearingClues.RemoveAt(WeakestIndex, 1, EAllowShrinking::No);
+        }
+        Tracked = &HearingClues.AddDefaulted_GetRef();
+        Tracked->Clue.Id = AllocateId();
+    }
+    else if (Tracked->Clue.bInvestigated)
+    {
+        // A fresh moving/urgent clue may reopen a search, but stationary ambience does not instantly loop it.
+        const bool bMoved = FVector::DistSquared(Tracked->Clue.Location, HeardLocation) > FMath::Square(120.0f);
+        const bool bFreshAction = Kind != EEntityStimulusKind::Environment && Time - Tracked->InvestigatedAt > Config.RepeatWindowSeconds;
+        if (bMoved || bFreshAction) Tracked->Clue.bInvestigated = false;
+    }
+    Tracked->Source = Source;
+    Tracked->Clue.Revision = Tracked->Clue.Revision >= MAX_int32 ? 1 : Tracked->Clue.Revision + 1;
+    Tracked->Clue.Location = HeardLocation;
+    Tracked->Clue.Kind = Kind;
+    Tracked->Clue.SoundTag = SoundTag;
+    Tracked->Clue.ReceivedAtSeconds = Time;
+    Tracked->Clue.Priority = PriorityForSound(SoundTag, Kind);
+    Tracked->Clue.Loudness = FMath::Clamp(Loudness, 0.0f, 2.0f);
+    Tracked->Clue.RepeatedCount = RepeatCount;
+    Tracked->Clue.Reason = RepeatCount >= FMath::Max(2, Config.RepeatThreshold)
+        ? FString::Printf(TEXT("Repeated %s: %d sounds in %.1fs"), *SoundTag.ToString(), RepeatCount, Config.RepeatWindowSeconds)
+        : FString::Printf(TEXT("Heard %s at a perceived location"), SoundTag.IsNone() ? TEXT("environment") : *SoundTag.ToString());
+    const FVector Observer = ListenerPosition(GetOwner(), HeardLocation);
+    OnEvidenceChanged.Broadcast(Snapshot(*Tracked, Observer, Time));
+}
+
+float UEntityEvidenceComponent::ScoreClue(const FTrackedClue& Item, FVector ObserverLocation, double Time) const
+{
+    const auto& Config = Settings();
+    const float Age = FMath::Max(0.0, Time - Item.Clue.ReceivedAtSeconds);
+    const float Lifetime = FMath::Max(0.1f, Config.HearingMemorySeconds);
+    if (Age > Lifetime) return 0.0f;
+    const float Recency = FMath::Lerp(FMath::Clamp(Config.RecencyFloor, 0.0f, 1.0f), 1.0f, 1.0f - Age / Lifetime);
+    const float Distance = 1.0f - FMath::Clamp(static_cast<float>(FVector::Distance(ObserverLocation, Item.Clue.Location)) / FMath::Max(1.0f, Config.DistanceScoringRange), 0.0f, 1.0f);
+    const float WeightSum = FMath::Max(0.001f, Config.RecencyWeight + Config.DistanceWeight + Config.PriorityWeight);
+    float Score = (Recency * Config.RecencyWeight + Distance * Config.DistanceWeight + Item.Clue.Priority * Config.PriorityWeight) / WeightSum;
+    // Quiet clues remain weaker than full-volume clues; loudness never exceeds the normalized upper bound.
+    Score *= FMath::Lerp(0.4f, 1.0f, FMath::Clamp(Item.Clue.Loudness, 0.0f, 1.0f));
+    if (Item.Clue.RepeatedCount >= FMath::Max(2, Config.RepeatThreshold)) Score += Config.RepeatScoreBonus;
+    if (Item.Clue.bInvestigated) Score *= FMath::Clamp(Config.InvestigatedMultiplier, 0.0f, 1.0f);
+    return FMath::Clamp(Score, 0.0f, 1.0f);
+}
+
+FEntityEvidenceClue UEntityEvidenceComponent::Snapshot(const FTrackedClue& Tracked, FVector ObserverLocation, double Time) const
+{
+    FEntityEvidenceClue Result = Tracked.Clue;
+    Result.SourceActor = Tracked.Source.Get();
+    Result.AgeSeconds = FMath::Max(0.0, Time - Result.ReceivedAtSeconds);
+    Result.Score = ScoreClue(Tracked, ObserverLocation, Time);
+    return Result;
+}
+
+bool UEntityEvidenceComponent::GetBestHearingClue(FVector ObserverLocation, FEntityEvidenceClue& OutClue)
+{
+    OutClue = FEntityEvidenceClue();
+    if (!IsFiniteLocation(ObserverLocation)) return false;
+    const double Time = Now();
+    Prune(Time);
+    if (HearingClues.IsEmpty()) return false;
+    const FTrackedClue* Best = nullptr;
+    const FTrackedClue* Incumbent = nullptr;
+    float BestScore = -1.0f;
+    for (const FTrackedClue& Item : HearingClues)
+    {
+        const float Score = ScoreClue(Item, ObserverLocation, Time);
+        if (Score > BestScore) { BestScore = Score; Best = &Item; }
+        if (Item.Clue.Id == SelectedHearingId) Incumbent = &Item;
+    }
+    if (Incumbent && Best != Incumbent && BestScore <= ScoreClue(*Incumbent, ObserverLocation, Time) + Settings().SelectionHysteresis)
+        Best = Incumbent;
+    if (!Best) return false;
+    const bool bChanged = SelectedHearingId != Best->Clue.Id;
+    SelectedHearingId = Best->Clue.Id;
+    OutClue = Snapshot(*Best, ObserverLocation, Time);
+    if (bChanged)
+        SetReason(FString::Printf(TEXT("Selected clue %d (%s, score %.2f): %s"), OutClue.Id, *OutClue.SoundTag.ToString(), OutClue.Score, *OutClue.Reason));
+    return true;
+}
+
+bool UEntityEvidenceComponent::GetHearingClue(int32 ClueId, FEntityEvidenceClue& OutClue) const
+{
+    OutClue = FEntityEvidenceClue();
+    const FTrackedClue* Found = HearingClues.FindByPredicate([&](const FTrackedClue& Item)
+    {
+        return Item.Clue.Id == ClueId;
+    });
+    const double Time = Now();
+    if (!Found || Time - Found->Clue.ReceivedAtSeconds > FMath::Max(0.1f, Settings().HearingMemorySeconds)) return false;
+    OutClue = Snapshot(*Found, ListenerPosition(GetOwner(), Found->Clue.Location), Time);
+    return true;
+}
+
+void UEntityEvidenceComponent::SubmitSightStimulus(AActor* Source, FVector SeenLocation, bool bSensed, float Confidence)
+{
+    const double Time = Now();
+    if (!bSensed)
+    {
+        if (!bHasVisibleTarget || (Source && VisualSource.Get() != Source)) return;
+        bHasVisibleTarget = false;
+        SightLostAt = Time;
+        SetReason(TEXT("Sight lost: searching the last visible position with bounded observed-motion prediction"));
+        return;
+    }
+    if (!IsFiniteLocation(SeenLocation) || !FMath::IsFinite(Confidence) || Confidence <= 0.0f) return;
+    const bool bSameTarget = bHasVisualObservation && VisualSource.Get() == Source;
+    const double ObservationDelta = Time - PreviousVisibleTime;
+    if (bSameTarget && PreviousVisibleTime >= 0.0 && ObservationDelta >= 0.01 && ObservationDelta <= Settings().MaximumObservationGap)
+    {
+        ObservedVelocity = ((SeenLocation - PreviousVisibleLocation) / ObservationDelta).GetClampedToMaxSize(Settings().MaximumObservedSpeed);
+    }
+    else if (!bSameTarget || ObservationDelta > Settings().MaximumObservationGap)
+    {
+        ObservedVelocity = FVector::ZeroVector;
+    }
+    if (!bSameTarget) VisualClue.Id = AllocateId();
+    VisualClue.Revision = VisualClue.Revision >= MAX_int32 ? 1 : VisualClue.Revision + 1;
+    PreviousVisibleLocation = SeenLocation;
+    PreviousVisibleTime = Time;
+    VisualSource = Source;
+    VisualClue.Location = SeenLocation;
+    VisualClue.Kind = EEntityStimulusKind::Visual;
+    VisualClue.Priority = 1.0f;
+    VisualClue.ReceivedAtSeconds = Time;
+    VisualClue.Reason = TEXT("Direct visual observation");
+    VisualConfidence = FMath::Clamp(Confidence, 0.0f, 1.0f);
+    bHasVisibleTarget = true;
+    bHasVisualObservation = true;
+    SightLostAt = -1.0;
+    FEntityEvidenceClue Notification = VisualClue;
+    Notification.SourceActor = Source;
+    Notification.Score = VisualConfidence;
+    OnEvidenceChanged.Broadcast(Notification);
+    SetReason(TEXT("Visible target: direct sensory evidence preempts hearing and Director advice"));
+}
+
+bool UEntityEvidenceComponent::GetVisualMemory(FEntityEvidenceClue& OutClue, float& OutAgeSeconds, float& OutConfidence) const
+{
+    OutClue = FEntityEvidenceClue();
+    OutAgeSeconds = 0.0f;
+    OutConfidence = 0.0f;
+    if (!bHasVisualObservation) return false;
+    const double Time = Now();
+    OutAgeSeconds = FMath::Max(0.0, Time - VisualClue.ReceivedAtSeconds);
+    const float MemoryAge = bHasVisibleTarget ? 0.0f : FMath::Max(0.0, Time - SightLostAt);
+    if (!bHasVisibleTarget && MemoryAge > Settings().VisualMemorySeconds) return false;
+    OutClue = VisualClue;
+    OutClue.SourceActor = VisualSource.Get();
+    OutClue.AgeSeconds = OutAgeSeconds;
+    OutConfidence = bHasVisibleTarget ? VisualConfidence : VisualConfidence * FMath::Clamp(1.0f - MemoryAge / FMath::Max(0.1f, Settings().VisualMemorySeconds), 0.0f, 1.0f);
+    OutClue.Score = OutConfidence;
+    if (!bHasVisibleTarget) OutClue.Reason = TEXT("Last visible observation; source transform is not queried");
+    return true;
+}
+
+bool UEntityEvidenceComponent::PredictLostTargetLocation(FVector& OutLocation) const
+{
+    OutLocation = FVector::ZeroVector;
+    if (!bHasVisualObservation || bHasVisibleTarget || SightLostAt < 0.0) return false;
+    if (Now() - SightLostAt > Settings().VisualMemorySeconds) return false;
+    // Fixed at loss of sight: waiting longer never extrapolates indefinitely or follows hidden transforms.
+    const FVector Displacement = (ObservedVelocity * Settings().PredictionSeconds).GetClampedToMaxSize(Settings().MaximumPredictionDistance);
+    OutLocation = VisualClue.Location + Displacement;
+    return true;
+}
+
+void UEntityEvidenceComponent::MarkClueInvestigated(int32 ClueId)
+{
+    const double Time = Now();
+    Prune(Time);
+    if (FTrackedClue* Item = HearingClues.FindByPredicate([&](const FTrackedClue& Clue) { return Clue.Clue.Id == ClueId; }))
+    {
+        Item->Clue.bInvestigated = true;
+        Item->InvestigatedAt = Time;
+        if (SelectedHearingId == ClueId) SelectedHearingId = INDEX_NONE;
+        SetReason(FString::Printf(TEXT("Clue %d investigated; its score is reduced"), ClueId));
+    }
+}
+
+void UEntityEvidenceComponent::ClearEvidence()
+{
+    HearingClues.Reset();
+    NoiseOccurrences.Reset();
+    SelectedHearingId = INDEX_NONE;
+    VisualClue = FEntityEvidenceClue();
+    VisualSource.Reset();
+    ObservedVelocity = FVector::ZeroVector;
+    PreviousVisibleLocation = FVector::ZeroVector;
+    PreviousVisibleTime = -1.0;
+    SightLostAt = -1.0;
+    VisualConfidence = 0.0f;
+    bHasVisibleTarget = false;
+    bHasVisualObservation = false;
+    bHeightenedSenses = false;
+    SetReason(TEXT("Sensory memory cleared"));
+}
+
+void UEntityEvidenceComponent::SetHeightenedSenses(bool bEnabled)
+{
+    if (bHeightenedSenses == bEnabled) return;
+    bHeightenedSenses = bEnabled;
+    SetReason(bEnabled ? TEXT("Heightened senses: recent evidence increased attention") : TEXT("Normal senses: heightened attention ended"));
+}
+
+void UEntityEvidenceComponent::DiscardHearingBefore(double ObservationTime)
+{
+    if (!FMath::IsFinite(ObservationTime)) return;
+    const int32 Removed = HearingClues.RemoveAll([&](const FTrackedClue& Item)
+    {
+        return Item.Clue.ReceivedAtSeconds < ObservationTime;
+    });
+    NoiseOccurrences.RemoveAll([&](const FNoiseOccurrence& Item)
+    {
+        return Item.Time < ObservationTime;
+    });
+    if (!HearingClues.ContainsByPredicate([&](const FTrackedClue& Item) { return Item.Clue.Id == SelectedHearingId; }))
+        SelectedHearingId = INDEX_NONE;
+    if (Removed > 0)
+        SetReason(TEXT("Confirmed visual evidence superseded older hearing clues"));
+}
+
+#if WITH_DEV_AUTOMATION_TESTS
+#include "Misc/AutomationTest.h"
+#include <limits>
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FEntityEvidenceSelectionTest, "ProjectSuburbia.AI.Evidence.SelectionAndBounds",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+
+bool FEntityEvidenceSelectionTest::RunTest(const FString& Parameters)
+{
+    UEntityEvidenceComponent* Evidence = NewObject<UEntityEvidenceComponent>();
+    UEntityPerceptionTuning* Config = NewObject<UEntityPerceptionTuning>();
+    Evidence->Tuning = Config;
+    Config->RepeatThreshold = 12;
+    Config->PriorityOverrides.Add(TEXT("A"), 0.6f);
+    Config->PriorityOverrides.Add(TEXT("B"), 0.65f);
+    Config->PriorityOverrides.Add(TEXT("C"), 0.9f);
+    FEntityEvidenceClue Best;
+    Evidence->SubmitHearingStimulus(nullptr, FVector::ZeroVector, 1.0f, TEXT("A"));
+    TestTrue(TEXT("First audible clue is selectable"), Evidence->GetBestHearingClue(FVector::ZeroVector, Best));
+    TestEqual(TEXT("First selected tag"), Best.SoundTag, FName(TEXT("A")));
+    Evidence->SubmitHearingStimulus(nullptr, FVector::ZeroVector, 1.0f, TEXT("B"));
+    Evidence->GetBestHearingClue(FVector::ZeroVector, Best);
+    TestEqual(TEXT("A score improvement below hysteresis keeps incumbent"), Best.SoundTag, FName(TEXT("A")));
+    Evidence->SubmitHearingStimulus(nullptr, FVector::ZeroVector, 1.0f, TEXT("C"));
+    Evidence->GetBestHearingClue(FVector::ZeroVector, Best);
+    TestEqual(TEXT("A meaningfully higher-priority clue preempts incumbent"), Best.SoundTag, FName(TEXT("C")));
+    const int32 SelectedRevision = Best.Revision;
+    Evidence->SubmitHearingStimulus(nullptr, FVector::ZeroVector, 1.0f, TEXT("Low.Environment"));
+    Evidence->GetBestHearingClue(FVector::ZeroVector, Best);
+    TestEqual(TEXT("A rejected competitor cannot refresh the selected clue's revision"), Best.Revision, SelectedRevision);
+    Evidence->SubmitHearingStimulus(nullptr, FVector::ZeroVector, 1.0f, TEXT("C"));
+    Evidence->GetBestHearingClue(FVector::ZeroVector, Best);
+    TestEqual(TEXT("A new observation advances the selected clue's revision"), Best.Revision, SelectedRevision + 1);
+    Evidence->MarkClueInvestigated(Best.Id);
+    Evidence->GetBestHearingClue(FVector::ZeroVector, Best);
+    TestEqual(TEXT("Investigated clue is damped"), Best.SoundTag, FName(TEXT("B")));
+    const int32 BeforeInvalid = Evidence->GetStoredClueCount();
+    Evidence->SubmitHearingStimulus(nullptr, FVector(std::numeric_limits<double>::quiet_NaN(), 0, 0), 1.0f, TEXT("Invalid"));
+    Evidence->SubmitHearingStimulus(nullptr, FVector::ZeroVector, 0.0f, TEXT("Silent"));
+    Evidence->SubmitHearingStimulus(nullptr, FVector::ZeroVector, std::numeric_limits<float>::infinity(), TEXT("Invalid"));
+    TestEqual(TEXT("Invalid/silent inputs do not produce evidence"), Evidence->GetStoredClueCount(), BeforeInvalid);
+    Evidence->ClearEvidence();
+    Config->MaximumClues = 8;
+    for (int32 Index = 0; Index < 100; ++Index)
+        Evidence->SubmitHearingStimulus(nullptr, FVector(Index * 300.0, 0, 0), 1.0f, FName(*FString::Printf(TEXT("Noise%d"), Index)));
+    TestEqual(TEXT("Cache remains bounded under sustained noise"), Evidence->GetStoredClueCount(), 8);
+    Evidence->SubmitSightStimulus(nullptr, FVector(10.0, 20.0, 30.0), true);
+    // A worldless component timestamps observations at zero. A later confirmed observation
+    // is represented explicitly here, so the test does not need PIE or a ticking world.
+    Evidence->DiscardHearingBefore(0.1);
+    TestEqual(TEXT("A later confirmed visual fix dismisses stale hearing"), Evidence->GetStoredClueCount(), 0);
+    float VisualAge = 0.0f, VisualConfidence = 0.0f;
+    TestTrue(TEXT("Discarding stale hearing preserves visual memory"), Evidence->GetVisualMemory(Best, VisualAge, VisualConfidence));
+    Evidence->ClearEvidence();
+    TestFalse(TEXT("Clearing removes all hearing clues"), Evidence->GetBestHearingClue(FVector::ZeroVector, Best));
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FEntityEvidenceFairSightTest, "ProjectSuburbia.AI.Evidence.NoHiddenTargetTracking",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+
+bool FEntityEvidenceFairSightTest::RunTest(const FString& Parameters)
+{
+    UEntityEvidenceComponent* Evidence = NewObject<UEntityEvidenceComponent>();
+    const FVector Observed(100.0, 200.0, 50.0);
+    Evidence->SubmitSightStimulus(nullptr, Observed, true, 0.8f);
+    // The callback's location can be the hidden player's new position: it MUST be ignored on sight loss.
+    Evidence->SubmitSightStimulus(nullptr, FVector(900000.0, 900000.0, 900000.0), false);
+    FEntityEvidenceClue Memory;
+    float Age = 0.0f, Confidence = 0.0f;
+    TestTrue(TEXT("Last visible evidence is retained"), Evidence->GetVisualMemory(Memory, Age, Confidence));
+    TestTrue(TEXT("Loss callback cannot overwrite last seen location"), Memory.Location.Equals(Observed));
+    TestFalse(TEXT("Target is no longer visibly tracked"), Evidence->bHasVisibleTarget);
+    FVector Predicted;
+    TestTrue(TEXT("A bounded lost-target point is available"), Evidence->PredictLostTargetLocation(Predicted));
+    TestTrue(TEXT("One observation has no invented velocity"), Predicted.Equals(Observed));
+    Evidence->ClearEvidence();
+    TestFalse(TEXT("Cleared visual memory cannot predict"), Evidence->PredictLostTargetLocation(Predicted));
+    TestFalse(TEXT("Cleared visual memory cannot report a target"), Evidence->GetVisualMemory(Memory, Age, Confidence));
+    return true;
+}
+#endif

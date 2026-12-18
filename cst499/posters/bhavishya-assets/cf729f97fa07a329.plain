@@ -1,0 +1,302 @@
+#include "DemoVoidLayout.h"
+#include "DemoOpeningDirector.h"
+#include "DemoHaleyChapter.h"
+#include "Components/AudioComponent.h"
+#include "Components/PointLightComponent.h"
+#include "Engine/PointLight.h"
+#include "EngineUtils.h"
+#include "GameFramework/Character.h"
+#include "GameFramework/CharacterMovementComponent.h"
+#include "Sound/SoundBase.h"
+#include "UObject/UnrealType.h"
+
+namespace VoidLayout
+{
+    const FName Park(TEXT("VoidPark")), HaleyId(TEXT("VoidHaley"));
+    // House-local coordinates are the original level's coordinates. +Y faces out of Park.
+    const FVector ParkFront(2310,-303.84,0);
+    const FVector HaleyFront(2360,2543.84,0);
+    // Matches stage_void.py. Never save staging coordinates in a checkpoint.
+    const FVector StorageOffset(80000,0,0);
+    bool FirstDive(EDemoOpeningStage Stage)
+    {
+        return Stage==EDemoOpeningStage::FindLantern || Stage==EDemoOpeningStage::OpenStudy ||
+               Stage==EDemoOpeningStage::ReturnToBody;
+    }
+    FTransform Align(FName Id, FVector Door, FVector Travel)
+    {
+        const FVector FrontNormal(0,Id==Park?1.:-1.,0);
+        const FQuat Turn=FRotator(0,(-Travel).Rotation().Yaw-FrontNormal.Rotation().Yaw,0).Quaternion();
+        Door.Z=0;
+        return FTransform(Turn,Door-Turn.RotateVector(Id==Park?ParkFront:HaleyFront));
+    }
+    void RotateDoor(AActor& Actor, const FTransform& Delta)
+    {
+        // These Blueprint fields store world-space interaction points.
+        const bool Attic=Actor.GetClass()->GetName().Contains("AtticAccess");
+        for (FName Name : {FName("HideLocation"),FName("EN_Threshold"),FName("EN_InteriorNormal"),
+                          FName("Bottom"),FName("Top"),FName("Exit"),FName("HatchHinge"),
+                          FName("DrawerClosedLocation"),FName("ClosedLocation"),FName("SlideDelta")})
+        {
+            const bool DrawerField=Name=="DrawerClosedLocation" || Name=="ClosedLocation" || Name=="SlideDelta";
+            if (!Attic && !DrawerField && Name!="HideLocation" && Name!="EN_Threshold" && Name!="EN_InteriorNormal") continue;
+            if (auto* Field=FindFProperty<FStructProperty>(Actor.GetClass(),Name);
+                Field && Field->Struct==TBaseStructure<FVector>::Get())
+            {
+                auto& V=*Field->ContainerPtrToValuePtr<FVector>(&Actor);
+                if (V.IsNearlyZero()) continue;
+                // Some construction scripts cache a position at BeginPlay, others serialize it.
+                const bool Direction=Name=="EN_InteriorNormal" || Name=="SlideDelta";
+                if (!Direction && Actor.ActorHasTag("VoidStaged") && V.X>StorageOffset.X*.5)
+                    V-=StorageOffset;
+                V=Direction?Delta.TransformVectorNoScale(V):Delta.TransformPosition(V);
+            }
+        }
+        if (!Actor.GetClass()->FindPropertyByName("ClosedRotation")) return;
+        for (FName Name : {FName("ClosedRotation"),FName("OpenRotation"),FName("DragRotation"),FName("NextRotation")})
+            if (auto* Field=FindFProperty<FStructProperty>(Actor.GetClass(),Name);
+                Field && Field->Struct==TBaseStructure<FRotator>::Get())
+            {
+                auto& R=*Field->ContainerPtrToValuePtr<FRotator>(&Actor);
+                R=Delta.TransformRotation(R.Quaternion()).Rotator();
+            }
+    }
+}
+
+FVector ADemoOpeningDirector::HouseLocal(FName House,const FVector& Point) const
+{
+    const auto* Delta=Layout.Houses.Find(House);
+    return Delta ? Delta->InverseTransformPosition(Point) : Point;
+}
+
+FVector ADemoOpeningDirector::ParkPoint(const FVector& Point) const
+{
+    const auto* Delta=Layout.Houses.Find(VoidLayout::Park);
+    return VoidMap && Delta ? Delta->TransformPosition(Point) : Point;
+}
+
+void ADemoOpeningDirector::CaptureLayout(FDemoVoidLayout& Out) const
+{
+    Out=Layout;
+    if (!VoidMap) return;
+    for (const auto& Pair:Groups)
+        if (Pair.Value.Placed)
+            for (const auto& Member:Pair.Value.Members)
+                if (const auto* Actor=Member.Actor.Get())
+                    if (const auto* Flag=FindFProperty<FBoolProperty>(Actor->GetClass(),"TargetOpen"))
+                    {
+                        Out.Doors.Add(Actor->GetFName(),Actor->GetActorTransform());
+                        Out.Targets.Add(Actor->GetFName(),Flag->GetPropertyValue_InContainer(Actor));
+                    }
+}
+
+void ADemoOpeningDirector::RestoreLayout(const UDemoChapterCheckpoint& Save)
+{
+    using namespace VoidLayout;
+    Layout=Save.Layout;
+    if (Save.Version<4)
+    {
+        // A legacy Park save can retain its exact world positions. A Haley save
+        // uses the opposite bathroom, so restore it at the shared arrival.
+        if (Save.StudyUnlocked || Save.RecordsRead || Save.Reveal>0 || Save.OpeningStage==EDemoOpeningStage::ReturnToBody)
+        {
+            Layout.Houses.Add(Park,FTransform::Identity);
+            Layout.Glow.Add(Park,1.f);
+        }
+        if (Save.Stage==EDemoHaleyStage::FindNameplate || Save.Stage==EDemoHaleyStage::Complete ||
+            (Save.Stage==EDemoHaleyStage::SearchFurtherHouse && Save.Reveal>0) ||
+            (Save.Stage>=EDemoHaleyStage::BringPlateHome && Save.Stage<=EDemoHaleyStage::TryPlate) ||
+            Save.Stage>=EDemoHaleyStage::FitPlate || Save.Stage==EDemoHaleyStage::ReadyToDive)
+        {
+            Layout.Houses.Add(HaleyId,Align(HaleyId,FVector(7200,5600,0),FVector::ForwardVector));
+            Layout.Glow.Add(HaleyId,1.f);
+        }
+    }
+    if (Save.InFurther && FirstDive(Save.OpeningStage))
+    {
+        Layout.Houses.Remove(HaleyId);
+        Layout.Glow.Remove(HaleyId);
+    }
+    if (!VoidMap || LayoutReady) return;
+    ScreamDelay=FMath::FRandRange(45.f,120.f);
+    for (TActorIterator<AActor> It(GetWorld()); It; ++It)
+    {
+        AActor* A=*It;
+        if (A->ActorHasTag("FurtherThreshold")) Threshold=A;
+        const FName Id=A->ActorHasTag(Park)?Park:(A->ActorHasTag(HaleyId)?HaleyId:NAME_None);
+        if (Id.IsNone()) continue;
+        auto& G=Groups.FindOrAdd(Id);
+        FTransform Original=A->GetActorTransform();
+        const bool Staged=A->ActorHasTag("VoidStaged");
+        if (Staged) Original.AddToTranslation(-StorageOffset);
+        const bool Hidden=Staged ? A->ActorHasTag("VoidOriginallyHidden") : A->IsHidden();
+        const bool Collision=Staged ? !A->ActorHasTag("VoidOriginallyNoCollision") : A->GetActorEnableCollision();
+        G.Members.Add(FVoidMember{A,Original,Hidden,Collision,A->IsActorTickEnabled()});
+        A->SetActorHiddenInGame(true);
+        A->SetActorEnableCollision(false);
+        A->SetActorTickEnabled(false);
+    }
+    LayoutReady=Threshold.IsValid() && Groups.Contains(Park) && Groups.Contains(HaleyId);
+    if (!LayoutReady)
+    {
+        UE_LOG(LogTemp,Error,TEXT("Shared Further missing threshold or house groups"));
+        return;
+    }
+    UE_LOG(LogTemp,Display,TEXT("VoidDiscovery ready: stage=%s Park=%d Haley=%d saved=%d"),
+        *UEnum::GetValueAsString(Save.OpeningStage), Groups.FindChecked(Park).Members.Num(),
+        Groups.FindChecked(HaleyId).Members.Num(),Layout.Houses.Num());
+    for (FName Id:{Park,HaleyId})
+        if (const auto* Saved=Layout.Houses.Find(Id))
+        {
+            const FTransform Delta=*Saved;
+            PlaceHouse(Id,Delta);
+        }
+}
+
+void ADemoOpeningDirector::PlaceHouse(FName Id,const FTransform& Delta)
+{
+    using namespace VoidLayout;
+    auto& G=Groups.FindChecked(Id);
+    if (G.Placed) return;
+    G.Placed=true;
+    Layout.Houses.Add(Id,Delta);
+    Layout.Glow.FindOrAdd(Id);
+    for (const auto& Member:G.Members)
+        if (AActor* A=Member.Actor.Get())
+        {
+            RotateDoor(*A,Delta);
+            if (!A->GetAttachParentActor() || !A->GetAttachParentActor()->ActorHasTag(Id))
+            {
+                if (auto* Root=A->GetRootComponent(); Root && Root->Mobility!=EComponentMobility::Movable)
+                    Root->SetMobility(EComponentMobility::Movable);
+                if (!A->SetActorTransform(Member.Original*Delta,false,nullptr,ETeleportType::TeleportPhysics))
+                    UE_LOG(LogTemp,Warning,TEXT("VoidDiscovery could not place %s"),*A->GetName());
+            }
+            if (const auto* T=Layout.Doors.Find(A->GetFName()))
+            {
+                A->SetActorTransform(*T,false,nullptr,ETeleportType::TeleportPhysics);
+                if (auto* Flag=FindFProperty<FBoolProperty>(A->GetClass(),"TargetOpen"))
+                    Flag->SetPropertyValue_InContainer(A, Layout.Targets.FindRef(A->GetFName()));
+            }
+        }
+    for (const auto& Member:G.Members)
+        if (AActor* A=Member.Actor.Get())
+        {
+            A->SetActorHiddenInGame(Member.Hidden);
+            A->SetActorEnableCollision(Member.Collision);
+            A->SetActorTickEnabled(Member.Tick);
+        }
+    G.Entry=Delta.TransformPosition(Id==Park?ParkFront:HaleyFront);
+    const FVector Out=Delta.TransformVectorNoScale(FVector(0,Id==Park?1:-1,0));
+    const FVector Side=FVector::CrossProduct(Out,FVector::UpVector);
+    for (FVector Offset:{Out*740.-Side*430.+FVector(0,0,1030),Out*660.+Side*270.+FVector(0,0,690)})
+    {
+        auto* Lamp=GetWorld()->SpawnActor<APointLight>(G.Entry+Offset,FRotator::ZeroRotator);
+        if (!Lamp) continue;
+        Lamp->Tags.Add("FurtherLandmark");
+        auto* L=CastChecked<UPointLightComponent>(Lamp->GetLightComponent());
+        L->SetMobility(EComponentMobility::Movable);
+        L->SetIntensityUnits(ELightUnits::Lumens);
+        L->SetIntensity(0.f);
+        L->SetLightColor(FLinearColor(.015f,.48f,.39f));
+        L->SetAttenuationRadius(1450.f);
+        L->SetVolumetricScatteringIntensity(0.f);
+        L->SetCastShadows(true);
+        G.Lights.Add(L);
+    }
+    UE_LOG(LogTemp,Display,TEXT("VoidDiscovery placed %s entrance=%s front=%s glow=%.2f"),
+        *Id.ToString(),*G.Entry.ToString(),*Out.ToString(),Layout.Glow.FindRef(Id));
+}
+
+void ADemoOpeningDirector::TickLandscape(float Dt,bool SeekingHaley)
+{
+    using namespace VoidLayout;
+    if (!LayoutReady || !Threshold.IsValid() || !Player.IsValid()) return;
+    const FVector P=Player->GetActorLocation();
+    const FVector Bath=Threshold->GetActorLocation();
+    SeekingHaley=SeekingHaley && !FirstDive(Stage) && Layout.Houses.Contains(Park);
+    const FName Id=SeekingHaley?HaleyId:Park;
+    if (!Layout.Houses.Contains(Id) && (SeekingHaley || Stage==EDemoOpeningStage::OpenStudy))
+    {
+        if (!WalkReady)
+        {
+            // A checkpoint can restore the player well beyond the threshold.
+            if (P.Y>=Bath.Y-35 && P.Y<Bath.Y+470 && P.X>Bath.X-100 && P.X<Bath.X+470) return;
+            WalkReady=true;
+            WalkOrigin=LastWalk=P;
+        }
+        const FVector Step=(P-LastWalk)*FVector(1,1,0);
+        LastWalk=P;
+        if (Step.Size()>200 || !Player->GetCharacterMovement()->IsMovingOnGround() ||
+            (P.Y>Bath.Y && P.Y<Bath.Y+470 && P.X>Bath.X-100 && P.X<Bath.X+470))
+        {
+            WalkOrigin=P;
+            Heading=FVector::ZeroVector;
+        }
+        else if (Step.SizeSquared()>.001)
+        {
+            if (Heading.IsNearlyZero() || Heading.Dot(Step.GetSafeNormal())<.65)
+            {
+                Heading=Step.GetSafeNormal();
+                WalkOrigin=P-Step;
+            }
+            const FVector Dir=(P-WalkOrigin).GetSafeNormal2D();
+            bool Blocked=false;
+            if (SeekingHaley && Layout.Houses.Contains(Park))
+            {
+                const FVector Local=HouseLocal(Park,P);
+                const FVector Ray=Layout.Houses.FindChecked(Park).InverseTransformVectorNoScale(Dir);
+                // While approaching the existing lot or passing through it,
+                // keep the odometer at zero until clear of the rear yard.
+                const FBox Lot(FVector(1150,-1780,-500),FVector(3530,300,1800));
+                const bool BesidePark=FMath::Abs(Local.X-2340.)<1850 && Local.Y>=-1780 && Local.Y<650;
+                Blocked=BesidePark || Lot.IsInsideOrOn(Local) || FMath::LineBoxIntersection(Lot,Local,Local+Ray*6500,Ray*6500);
+            }
+            if (Blocked) WalkOrigin=P;
+            else if (FVector::Dist2D(P,WalkOrigin)>=525.)
+            {
+                FVector Door=P+Dir*4000;
+                for (int Attempt=0; Attempt<8; ++Attempt,Door+=Dir*500)
+                {
+                    const FVector Center=Door+Dir*500;
+                    if (FVector::Dist2D(Center,Bath)<2050 || FVector::Dist2D(Center,Bath)>17000) continue;
+                    if (SeekingHaley && Layout.Houses.Contains(Park) &&
+                        FVector::Dist2D(Center,ParkPoint(FVector(2340,-670,0)))<3350) continue;
+                    UE_LOG(LogTemp,Display,TEXT("VoidDiscovery reveal %s after %.0f cm from %s heading=%s"),
+                        *Id.ToString(),FVector::Dist2D(P,WalkOrigin),*P.ToString(),*Dir.ToString());
+                    PlaceHouse(Id,Align(Id,Door,Dir));
+                    break;
+                }
+            }
+        }
+    }
+    for (auto& Pair:Groups)
+    {
+        if (!Pair.Value.Placed) continue;
+        float& T=Layout.Glow.FindOrAdd(Pair.Key);
+        T=FMath::Min(1.f,T+Dt*.25f);
+        constexpr float Lumens[]={1200.f,1150.f};
+        for (int32 I=0;I<Pair.Value.Lights.Num();++I)
+            if (auto* Light=Pair.Value.Lights[I].Get())
+                Light->SetIntensity(Lumens[I]*FMath::SmoothStep(.25f*I,.50f+.25f*I,T));
+    }
+    const auto* Chapter=ADemoHaleyChapter::Find(this);
+    const bool Quiet=Stage==EDemoOpeningStage::ReturnToBody || ActiveSeconds>=240 ||
+        (Chapter && (Chapter->Stage==EDemoHaleyStage::FindNameplate || Chapter->Stage==EDemoHaleyStage::EscapeStudy));
+    if (IsValid(DistantVoice))
+    {
+        DistantVoice->SetVolumeMultiplier(Quiet?.16f:.72f);
+        if (DistantVoice->IsPlaying()) return;
+        DistantVoice->DestroyComponent();
+        DistantVoice=nullptr;
+        ScreamDelay=FMath::FRandRange(45.f,120.f);
+    }
+    ScreamDelay-=Dt;
+    if (ScreamDelay<=0 && DistantCue)
+    {
+        const FVector Point=P+FRotator(0,FMath::FRandRange(-180.f,180.f),0).Vector()*FMath::FRandRange(2000.f,4800.f);
+        DistantVoice=CreateFurtherSource(DistantCue,Quiet?.16f:.72f,.32f,.32f,&Point);
+        if (DistantVoice) DistantVoice->Play();
+        ScreamDelay=45.f;
+    }
+}

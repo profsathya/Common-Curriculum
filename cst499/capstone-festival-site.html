@@ -841,7 +841,7 @@ function openRoom(room,cur){
   document.body.appendChild(el); el.querySelector(".close").focus();
 }
 function whereCell(n){ return n.room!=null?`<span class="where"><b>${RL(n.room)}</b>${n.table!=null?"Table "+n.table:""}</span>`:`<span></span>`; }
-function photo(s,f){ return s.photo?`<img class="photo" src="${esc(s.photo)}" alt="${esc(s.photoAlt||f)}">`:`<span class="photo" role="img" aria-label="Space for ${f}'s photo">${esc(ini(s))}</span>`; }
+function photo(s,f){ return s.photo?`<img class="photo" src="${esc(s.photo)}" alt="${esc(s.photoAlt||f)}">`:`<img class="photo" src="headshots/monte-placeholder.webp" alt="Monte mascot placeholder for ${esc(f)}">`; }
 function nextRows(nx){
   return nx.map(n=>`<li><button class="row" type="button" data-go="${n.id}">
       <span class="av" aria-hidden="true">${esc(ini(n))}</span>
@@ -894,6 +894,7 @@ function pages(s){
       <p>${place(s)?`<b>${place(s)}</b>`:""}Stamp your passport when you have visited ${f}.</p></div>`}
     ${st.role==="employer"?`<button class="follow${listed(s.id)?" on":""}" type="button" data-list="${s.id}" aria-pressed="${listed(s.id)}">${ICON.star}${listed(s.id)?"On my shortlist":"Worth a follow-up"}</button>`:""}
     ${s.poster||s.linkedin?`<div class="two${s.poster&&s.linkedin?"":" solo"}">${s.poster?`<a class="btn" href="${esc(s.poster)}" target="_blank" rel="noopener" aria-label="${f}'s ${s.placeholder?"temporary poster":s.posterSource==="final"?"final poster":s.posterSource==="version1"?"Poster Version 1":"Interactive Poster"}">${s.placeholder?"Temporary Poster":s.posterSource==="final"?"Final Poster":s.posterSource==="version1"?"Poster Version 1":"Interactive Poster"}</a>`:""}${s.linkedin?`<a class="btn ghost" href="${esc(s.linkedin)}" target="_blank" rel="noopener" aria-label="${f} on LinkedIn">LinkedIn</a>`:""}</div>`:""}
+    ${s.demo?`<div class="two solo"><a class="btn ghost" href="${esc(s.demo)}" target="_blank" rel="noopener" aria-label="${f}'s project demo">Project demo</a></div>`:""}
     ${nx.length?`<p class="k" style="margin-top:4px">${st.role==="employer"&&st.list.length?"Visit next · like your shortlist":"Visit next"+tourLeft()}</p>${tourDone()}<ul class="rows">${nextRows(nx)}</ul>`:`<p class="muted">You have seen every student.</p>`}${tourSwitch(nx)}`});
   return P;
 }

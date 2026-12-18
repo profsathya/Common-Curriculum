@@ -1,0 +1,114 @@
+#include "DemoOpeningDirector.h"
+#include "DemoHaleyChapter.h"
+#include "Components/AudioComponent.h"
+#include "Sound/SoundBase.h"
+#include "Sound/SoundEffectSource.h"
+#include "SourceEffects/SourceEffectSimpleDelay.h"
+#include "UObject/UnrealType.h"
+
+UAudioComponent* ADemoOpeningDirector::CreateFurtherSource(USoundBase* Sound, float Gain, float Delay,
+    float Wet, const FVector* Position)
+{
+    if (!Sound) return nullptr;
+    auto* Component = NewObject<UAudioComponent>(this);
+    Component->bAutoActivate = false;
+    Component->bAutoDestroy = false;
+    Component->bStopWhenOwnerDestroyed = true;
+    Component->bAllowSpatialization = Position != nullptr;
+    Component->SetSound(Sound);
+    Component->SetVolumeMultiplier(Gain);
+    if (Position)
+    {
+        Component->SetWorldLocation(*Position);
+        Component->bOverrideAttenuation = true;
+        auto& Shape = Component->AttenuationOverrides;
+        Shape.bSpatialize = true;
+        Shape.bAttenuate = true;
+        Shape.bEnableOcclusion = false;
+        Shape.AttenuationShapeExtents = FVector(105, 0, 0);
+        // Stay audible at the far wall of the void and save the steepest rise for the approach.
+        Shape.DistanceAlgorithm = EAttenuationDistanceModel::Custom;
+        Shape.FalloffDistance = 32000.f;
+        auto& Curve = *Shape.CustomAttenuationCurve.GetRichCurve();
+        Curve.AddKey(0.f, 1.f);
+        Curve.AddKey(.08f, .69f);
+        Curve.AddKey(.30f, .42f);
+        Curve.AddKey(.70f, .25f);
+        Curve.AddKey(1.f, 0.f);
+    }
+    // Keep the asset shared with normal-world playback dry. The echo is applied
+    // to this source before spatialization so repeats come from the same place.
+    auto* Chain = NewObject<USoundEffectSourcePresetChain>(Component);
+    auto* Echo = NewObject<USourceEffectSimpleDelayPreset>(Chain);
+    Echo->Settings.bDelayBasedOnDistance = false;
+    Echo->Settings.DelayAmount = Delay;
+    Echo->Settings.DryAmount = .96f;
+    Echo->Settings.WetAmount = Wet;
+    Echo->Settings.Feedback = .23f;
+    Echo->SetSettings(Echo->Settings);
+    Chain->Chain.AddDefaulted_GetRef().Preset = Echo;
+    Chain->bPlayEffectChainTails = false;
+    Component->SourceEffectChain = Chain;
+    Component->RegisterComponent();
+    return Component;
+}
+
+bool ADemoOpeningDirector::IsReturnBellPlaying() const
+{
+    return IsValid(BellGuide) && BellGuide->IsPlaying();
+}
+
+void ADemoOpeningDirector::StopReturnAudio()
+{
+    for (auto* Source : {VoiceGuide.Get(), WaterGuide.Get(), BellGuide.Get()})
+        if (IsValid(Source)) Source->DestroyComponent();
+    VoiceGuide = nullptr;
+    WaterGuide = nullptr;
+    BellGuide = nullptr;
+    BellInterval = 0.f;
+}
+
+void ADemoOpeningDirector::UpdateReturnAudio(float Dt)
+{
+    const auto* Chapter = ADemoHaleyChapter::Find(this);
+    const bool First = Stage == EDemoOpeningStage::ReturnToBody;
+    const bool Critical = ActiveSeconds >= 240.f;
+    const bool Escape = Chapter && Chapter->Stage == EDemoHaleyStage::EscapeStudy;
+    const bool Bell = Escape || (Chapter && Chapter->Stage == EDemoHaleyStage::FindNameplate);
+    const auto* Failed = Realm ? FindFProperty<FBoolProperty>(Realm->GetClass(), TEXT("Failed")) : nullptr;
+    if (!IsInFurther() || !IsValid(Tub) || IsCinematic() || (!First && !Bell && !Critical) ||
+        (Failed && Failed->GetPropertyValue_InContainer(Realm.Get())))
+    {
+        if (VoiceGuide || WaterGuide || BellGuide) StopReturnAudio();
+        return;
+    }
+    // Bind once to the entry bathtub, never to a player socket or a destination prop.
+    const FVector Anchor = (IsValid(Water) ? Water.Get() : Tub.Get())->GetComponentsBoundingBox(true).GetCenter();
+    if (First || Escape || Critical)
+    {
+        if (!VoiceGuide)
+            VoiceGuide = CreateFurtherSource(DrowningVoice ? DrowningVoice.Get() : MuffledBodyAudio.Get(),
+                VoiceGain * (Escape ? .68f : 1.f), .285f, .27f, &Anchor);
+        if (VoiceGuide)
+            VoiceGuide->SetVolumeMultiplier(VoiceGain * (Bell ? .68f : 1.f) * (Critical ? 1.08f : 1.f));
+        if (!WaterGuide)
+            WaterGuide = CreateFurtherSource(SubmergedWater, WaterGain, .173f, .16f, &Anchor);
+        for (auto* Layer : {VoiceGuide.Get(), WaterGuide.Get()})
+            if (Layer && !Layer->IsPlaying()) Layer->FadeIn(.13f);
+    }
+    if (Bell)
+    {
+        if (!BellGuide)
+        {
+            BellGuide = CreateFurtherSource(Chapter->AlarmBell ? Chapter->AlarmBell.Get() : Chapter->PhoneRing.Get(),
+                1.28f, .36f, .23f, &Anchor);
+            if (BellGuide) BellGuide->SetPitchMultiplier(.83f);
+        }
+        BellInterval -= Dt;
+        if (BellGuide && BellInterval <= 0.f && !BellGuide->IsPlaying())
+        {
+            BellGuide->Play();
+            BellInterval = 2.8f;
+        }
+    }
+}

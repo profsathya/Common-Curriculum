@@ -1,0 +1,165 @@
+#include "EntityAIEditorLibrary.h"
+
+#include "AssetRegistry/AssetRegistryModule.h"
+#include "Editor.h"
+#include "EntityDecisionNodes.h"
+#include "Misc/PackageName.h"
+#include "StateTree.h"
+#include "StateTreeCompiler.h"
+#include "StateTreeCompilerLog.h"
+#include "StateTreeEditorData.h"
+#include "StateTreeState.h"
+
+DEFINE_LOG_CATEGORY_STATIC(LogEntityAIEditor, Log, All);
+
+UStateTree* UEntityAIEditorLibrary::CreateEntityDecisionTree(const FString& PackagePath)
+{
+    if (!IsInGameThread() || (GEditor && GEditor->PlayWorld)
+        || !FPackageName::IsValidLongPackageName(PackagePath)
+        || FPackageName::DoesPackageExist(PackagePath))
+    {
+        UE_LOG(LogEntityAIEditor, Error, TEXT("Refusing to replace existing or invalid StateTree package: %s"), *PackagePath);
+        return nullptr;
+    }
+    UPackage* Package = CreatePackage(*PackagePath);
+    const FName AssetName(*FPackageName::GetLongPackageAssetName(PackagePath));
+    if (FindObject<UObject>(Package, *AssetName.ToString()))
+    {
+        return nullptr;
+    }
+    UStateTree* Tree = NewObject<UStateTree>(Package, AssetName, RF_Public | RF_Standalone | RF_Transactional);
+    UStateTreeEditorData* Data = NewObject<UStateTreeEditorData>(Tree, NAME_None, RF_Transactional);
+    Tree->EditorData = Data;
+    Data->Schema = NewObject<UEntityDecisionSchema>(Data, NAME_None, RF_Transactional);
+    UStateTreeState& Root = Data->AddSubTree(TEXT("Entity decision arbitration"));
+    Root.Description = TEXT("Only high-level intent selection. Existing behavior-tree tasks own travel, room reasoning and physical inspections.");
+
+    struct FStateDefinition
+    {
+        const TCHAR* Name;
+        EEntityDecisionMode Mode;
+        const TCHAR* Description;
+    };
+    const FStateDefinition Definitions[] = {
+        {TEXT("Suspended"), EEntityDecisionMode::Suspended, TEXT("Capture and attack animation always have first priority.")},
+        {TEXT("Pursue confirmed target"), EEntityDecisionMode::Pursue, TEXT("Confirmed sensory evidence preempts every search and Director request.")},
+        {TEXT("Physical inspection"), EEntityDecisionMode::PhysicalInspect, TEXT("Continue a room or cover inspection while evidence remains unresolved.")},
+        {TEXT("Investigate evidence"), EEntityDecisionMode::Investigate, TEXT("Room memory chooses evidence-led travel and search actions.")},
+        {TEXT("Director relief"), EEntityDecisionMode::Relief, TEXT("Quiet encounter pacing only; never beats sensory evidence.")},
+        {TEXT("Director guidance"), EEntityDecisionMode::Guide, TEXT("Broad pacing advice only; never grants sight of an unseen player.")},
+        {TEXT("Patrol"), EEntityDecisionMode::Patrol, TEXT("Fallback only when all higher-priority conditions fail.")}
+    };
+    for (const FStateDefinition& Definition : Definitions)
+    {
+        UStateTreeState& State = Root.AddChildState(FName(Definition.Name));
+        State.Description = Definition.Description;
+        State.AddEnterCondition<FEntityDecisionCondition>().GetInstanceData().Mode = Definition.Mode;
+        State.AddTask<FEntityDecisionTask>().GetNode().Mode = Definition.Mode;
+        State.AddTransition(EStateTreeTransitionTrigger::OnStateCompleted,
+            EStateTreeTransitionType::GotoState, &Root);
+    }
+    if (!CompileEntityDecisionTree(Tree))
+    {
+        return nullptr;
+    }
+    FAssetRegistryModule::AssetCreated(Tree);
+    Tree->MarkPackageDirty();
+    return Tree;
+}
+
+bool UEntityAIEditorLibrary::CompileEntityDecisionTree(UStateTree* Tree)
+{
+    if (!IsInGameThread() || (GEditor && GEditor->PlayWorld) || !Tree)
+    {
+        return false;
+    }
+    FStateTreeCompilerLog Log;
+    FStateTreeCompiler Compiler(Log);
+    const bool bCompiled = Compiler.Compile(*Tree);
+    Log.DumpToLog(LogEntityAIEditor);
+    return bCompiled && Tree->IsReadyToRun();
+}
+
+bool UEntityAIEditorLibrary::RunEntityDecisionValidation(UStateTree* Tree, FString& Report)
+{
+    Report.Reset();
+    if (!IsInGameThread() || (GEditor && GEditor->PlayWorld) || !Tree || !Tree->IsReadyToRun())
+    {
+        Report = TEXT("Validation requires a compiled decision StateTree and no active PIE session.");
+        return false;
+    }
+
+    // No world, actor, controller, navigation or game simulation is created.
+    // This exercises StateTree compilation/runtime selection and zero-delta
+    // change notifications rather than merely duplicating condition expressions.
+    UEntityDecisionComponent* Host = NewObject<UEntityDecisionComponent>(GetTransientPackage());
+    Host->DecisionTree = Tree;
+    struct FScenario
+    {
+        const TCHAR* Label;
+        bool Captured, AttackPaused, Sight, Lead, Guide, Relief, Inspect;
+        EEntityDecisionMode Expected;
+    };
+    const FScenario Scenarios[] = {
+        {TEXT("Default patrol"), false,false,false,false,false,false,false, EEntityDecisionMode::Patrol},
+        {TEXT("Director guide"), false,false,false,false,true,false,false, EEntityDecisionMode::Guide},
+        {TEXT("Relief wins against guide"), false,false,false,false,true,true,false, EEntityDecisionMode::Relief},
+        {TEXT("Evidence preempts both Director requests"), false,false,false,true,true,true,false, EEntityDecisionMode::Investigate},
+        {TEXT("Search enters physical inspection"), false,false,false,true,true,true,true, EEntityDecisionMode::PhysicalInspect},
+        {TEXT("Fresh sight preempts physical inspection"), false,false,true,true,true,true,true, EEntityDecisionMode::Pursue},
+        {TEXT("Attack pause preempts sight"), false,true,true,true,true,true,true, EEntityDecisionMode::Suspended},
+        {TEXT("Capture owns encounter"), true,false,true,true,true,true,true, EEntityDecisionMode::Suspended},
+        {TEXT("Resume unresolved evidence"), false,false,false,true,false,false,false, EEntityDecisionMode::Investigate},
+        {TEXT("Expired evidence resumes patrol"), false,false,false,false,false,false,false, EEntityDecisionMode::Patrol},
+        {TEXT("Stale inspection flag cannot start search"), false,false,false,false,false,false,true, EEntityDecisionMode::Patrol}
+    };
+    int32 Passed = 0;
+    for (const FScenario& Scenario : Scenarios)
+    {
+        Host->UpdateDecisionInputs(Scenario.Captured, Scenario.AttackPaused, Scenario.Sight,
+            Scenario.Lead, Scenario.Guide, Scenario.Relief, Scenario.Inspect);
+        if (!Host->bStateTreeRunning || Host->CurrentMode != Scenario.Expected)
+        {
+            Report += FString::Printf(TEXT("FAIL %s: expected %s, got %s (running=%d)\n"),
+                Scenario.Label, *StaticEnum<EEntityDecisionMode>()->GetNameStringByValue(static_cast<int64>(Scenario.Expected)),
+                *StaticEnum<EEntityDecisionMode>()->GetNameStringByValue(static_cast<int64>(Host->CurrentMode)),
+                Host->bStateTreeRunning);
+            return false;
+        }
+        ++Passed;
+    }
+    const uint32 StableRevision = Host->GetInputRevision();
+    for (int32 Index = 0; Index < 100; ++Index)
+    {
+        Host->UpdateDecisionInputs(false,false,false,false,false,false,true);
+    }
+    if (Host->GetInputRevision() != StableRevision || Host->CurrentMode != EEntityDecisionMode::Patrol)
+    {
+        Report = TEXT("FAIL unchanged inputs caused reselection or intent drift.");
+        return false;
+    }
+    ++Passed;
+
+    // A second instance must not overwrite a running instance's task revision.
+    UEntityDecisionComponent* Other = NewObject<UEntityDecisionComponent>(GetTransientPackage());
+    Other->DecisionTree = Tree;
+    Other->UpdateDecisionInputs(false,false,true,true,false,false,false);
+    Host->UpdateDecisionInputs(false,false,false,false,true,false,false);
+    if (!Other->bStateTreeRunning || Other->CurrentMode != EEntityDecisionMode::Pursue
+        || Host->CurrentMode != EEntityDecisionMode::Guide)
+    {
+        Report = TEXT("FAIL StateTree runtime data leaked between Entity instances.");
+        return false;
+    }
+    ++Passed;
+    UEntityDecisionComponent* MissingTree = NewObject<UEntityDecisionComponent>(GetTransientPackage());
+    MissingTree->UpdateDecisionInputs(false,false,true,true,false,false,false);
+    if (MissingTree->bStateTreeRunning || MissingTree->CurrentMode != EEntityDecisionMode::Suspended)
+    {
+        Report = TEXT("FAIL missing StateTree did not fail closed.");
+        return false;
+    }
+    ++Passed;
+    Report = FString::Printf(TEXT("PASS %d real StateTree checks: priority, zero-delta preemption, inspection, resume, unchanged inputs, isolated instances, missing-tree guard. No PIE or world created."), Passed);
+    return true;
+}

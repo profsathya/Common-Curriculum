@@ -20,6 +20,7 @@ window.FESTIVAL_DATA = {
       "web": "Web apps and APIs",
       "cloud": "Cloud",
       "mobile": "Mobile apps",
+      "interaction": "Game Interaction",
       "sim": "Simulation and robotics"
     },
     "how": {
@@ -427,7 +428,7 @@ window.FESTIVAL_DATA = {
       "id": "student-ryan-hopper",
       "tags": ["ai", "grading", "education", "evaluation"],
       "name": "Ryan Hopper",
-      "project": "Capstone: Grading with AI",
+      "project": "Grading with AI",
       "cat": "ml",
       "work": [
         "ml"
@@ -435,9 +436,9 @@ window.FESTIVAL_DATA = {
       "how": [],
       "room": 113,
       "table": 19,
-      "plain": "Ryan built a program that uses artificial intelligence to grade work and is testing whether its marks are similar to a teacher's. He set aside a tool for evaluating grades until the grader could produce results.",
-      "desc": "Built an AI grader that produces results; testing is still needed before it can be used for grading.",
-      "claim": "I can evaluate how to use my time to meet project goals more effectively.",
+      "plain": "Ryan built an AI grader that produces results and is planning small-scale comparisons with teacher grades. He set aside a grade evaluator until the grader could produce data. The grader needs testing on a larger dataset before use for grading.",
+      "desc": "Built an AI grader and is preparing comparisons with teacher grades; larger-dataset testing remains.",
+      "claim": "I can combine my experience as a TA with my data science skills to conduct small-scale experiments that help educators understand how AI grading differs from their own grading methods.",
       "fam": [
         "How does your grader compare its results with a teacher's?",
         "What changed when you set the grade evaluator aside?"
@@ -447,9 +448,11 @@ window.FESTIVAL_DATA = {
         "d": "Why did you finish the grader before the grade evaluator, and what work did that delay?"
       },
       "poster": "posters/ryan-hopper.html",
-      "linkedin": "",
+      "linkedin": "https://www.linkedin.com/in/ryan-hopper-5239202b2/",
       "photo": "headshots/ryan-hopper.jpg",
-      "approved": false
+      "studentResponded": true,
+      "approved": false,
+      "posterSource": "final"
     },
     {
       "id": "student-rigoberto-rayon",
@@ -691,8 +694,9 @@ window.FESTIVAL_DATA = {
         "a": "What missing functionality did you find in AI-assisted features, and how did you change priorities?"
       },
       "poster": "posters/rene-reyes.html",
-      "linkedin": "",
+      "linkedin": "https://www.linkedin.com/in/rene-reyes-perez/",
       "photo": "headshots/rene-reyes.jpg",
+      "studentResponded": true,
       "approved": false,
       "posterSource": "final"
     },
@@ -806,9 +810,9 @@ window.FESTIVAL_DATA = {
       ],
       "room": 113,
       "table": 9,
-      "plain": "Jasmeen built a College Corps app where fellows record service hours, people supported, and concerns. Staff can review dashboards, filter entries, follow up on concerns, and download a CSV report. Some pod leaders and fellows tested the service entry; broader testing and report details remain.",
-      "desc": "Built fellow service entry, staff dashboards, concern alerts, and CSV export for College Corps; broader testing and report details remain.",
-      "claim": "I can build a web app that tracks fellows’ service hours, people supported, and concerns for College Corps reports.",
+      "plain": "Jasmeen built a College Corps app from staff and fellow needs. Fellows can enter service visits; staff can review dashboards, filter entries, follow up on concerns, and export reports. She added duplicate-site checks and is finishing report details and fellow testing.",
+      "desc": "Built College Corps service entry, staff dashboards, concern alerts, and CSV export; report details and fellow testing remain.",
+      "claim": "I can build tools that solve problems, from understanding what my client needs to testing with the people who use them.",
       "fam": [
         "How does a fellow record a one-time service visit?",
         "What will staff see about where fellows served?"
@@ -948,8 +952,9 @@ window.FESTIVAL_DATA = {
         "d": "Why fix the shared validation path rather than only the bounding-box case, and what did that choice reveal?"
       },
       "poster": "posters/fernando-alvarado.html",
-      "linkedin": "",
+      "linkedin": "https://www.linkedin.com/in/fernando-alvarado-60015127a",
       "photo": "headshots/fernando-alvarado.jpg",
+      "studentResponded": true,
       "approved": false,
       "posterSource": "final"
     },
@@ -957,7 +962,7 @@ window.FESTIVAL_DATA = {
       "id": "student-robyn-felton",
       "tags": ["game", "rust", "idle"],
       "name": "Robyn Felton",
-      "project": "Bevy wheel-spinning game",
+      "project": "A spin-the-wheel game made with Bevy",
       "cat": "games",
       "work": [
         "games"
@@ -965,21 +970,22 @@ window.FESTIVAL_DATA = {
       "how": [],
       "room": 119,
       "table": 19,
-      "plain": "Robyn built a spinning-wheel game in Rust and Bevy. The game now has point and prestige upgrades, a reset system, an FPS counter, automated spinning, and a win condition. She chose a new engine to learn its tradeoffs; art and sound still need polish.",
-      "desc": "Built a Bevy and Rust wheel game with upgrades, prestige, automation, and a win condition; art and sound need polish.",
+      "plain": "Robyn built a spin-the-wheel game in the Bevy game engine using Rust. Players can gain resources, buy upgrades, automate spinning, prestige, and reach a win condition. She chose Rust and Bevy to learn their tradeoffs.",
+      "desc": "Built a Bevy and Rust spin-the-wheel game with resources, upgrades, prestige, automation, and a win condition.",
       "claim": "I can make a complete game with systems that runs with good performance.",
       "fam": [
         "How do the upgrades change the wheel?",
         "What happens when a player resets progress?"
       ],
-      "pro": "What browser test will show whether the game reaches your planned 60 frames per second?",
+      "pro": "Why did you choose Rust and this game engine?",
       "lens": {
         "d": "Why choose Bevy over Unity or Godot, and what did learning Rust cost?",
         "a": "How did testing the AI-suggested math formulas change the game's upgrade pacing?"
       },
       "poster": "posters/robyn-felton.html",
-      "linkedin": "",
+      "linkedin": "https://www.linkedin.com/in/robyn-felton-49580121a/",
       "photo": "headshots/robyn-felton.jpg",
+      "studentResponded": true,
       "approved": false,
       "posterSource": "final"
     },
@@ -1056,7 +1062,7 @@ window.FESTIVAL_DATA = {
       "id": "student-justin-andreoli",
       "tags": ["disce-rna", "game", "biology", "education"],
       "name": "Justin Andreoli",
-      "project": "DisceRNA: learning to compare RNA structures",
+      "project": "DisceRNA: Turning RNA analysis into a game",
       "cat": "games",
       "work": [
         "games"
@@ -1067,8 +1073,8 @@ window.FESTIVAL_DATA = {
       ],
       "room": 113,
       "table": 1,
-      "plain": "Justin worked on DisceRNA stages that teach players to compare RNA motif structures, including cases that are similar but not identical. He postponed scores and rewards until the team can define and validate a meaningful partial match.",
-      "desc": "Designed DisceRNA comparison stages for similar RNA motifs; scoring and rewards await a validated matching rule.",
+      "plain": "Justin designed DisceRNA comparison and manual-selection stages so players can practice 3D RNA analysis. He is developing ways to compare similar structures, while a validated scoring rule remains to be tested.",
+      "desc": "Designed DisceRNA comparison and manual-selection stages for players to build 3D RNA analysis skills.",
       "claim": "I can turn RNA analysis into a game that helps people learn to compare structures.",
       "fam": [
         "What parts of the RNA shapes does the game highlight?",
@@ -1083,6 +1089,7 @@ window.FESTIVAL_DATA = {
       "poster": "posters/justin-andreoli.html",
       "linkedin": "",
       "photo": "headshots/justin-andreoli.jpg",
+      "studentResponded": true,
       "approved": false,
       "posterSource": "final"
     },
@@ -1123,7 +1130,7 @@ window.FESTIVAL_DATA = {
       "id": "student-gael-romero",
       "tags": ["cloud", "permissions", "security", "google-cloud"],
       "name": "Gael Martinez Romero",
-      "project": "Google Cloud cybersecurity and least-privilege access",
+      "project": "Google Cloud Cybersecurity Professional Certificate",
       "cat": "cloud",
       "work": [
         "cloud",
@@ -1132,9 +1139,9 @@ window.FESTIVAL_DATA = {
       "how": [],
       "room": 113,
       "table": 23,
-      "plain": "Gael is applying cloud security ideas to access control, vulnerability remediation, and data protection. His interactive poster demonstrates how simplified Cloud Storage roles grant different permissions under the least-privilege principle.",
-      "desc": "Demonstrated least-privilege Cloud Storage roles while studying cloud access, vulnerability, and data protection concepts.",
-      "claim": "I can evaluate cloud security risks and apply access controls, vulnerability remediation, and data protection principles.",
+      "plain": "Gael completed Google Cloud cybersecurity coursework and used a simulated data breach to practice identifying vulnerabilities, recovering a compromised VM, securing storage and firewall access, and reviewing PCI DSS compliance. His revised poster also demonstrates least-privilege Cloud Storage roles.",
+      "desc": "Practiced incident response in Google Cloud labs, including VM recovery, access controls, storage security, and PCI DSS review.",
+      "claim": "I can evaluate cloud security risks, manage access, fix security vulnerabilities, and protect cloud data.",
       "fam": [
         "What security risk are you investigating in the cloud labs?",
         "What have you tried so far to protect access?"
@@ -1350,7 +1357,7 @@ window.FESTIVAL_DATA = {
       "id": "student-yadhira-bernal-morales",
       "tags": ["aws", "certification", "cloud", "web"],
       "name": "Yadhira Bernal-Morales",
-      "project": "AWS Developer certificate and application",
+      "project": "AWS Certified Cloud Practitioner",
       "cat": "cloud",
       "work": [
         "cloud"
@@ -1358,9 +1365,9 @@ window.FESTIVAL_DATA = {
       "how": [],
       "room": 113,
       "table": 10,
-      "plain": "Yadhira studied AWS cloud tools and plans to build an application that uses them. She chose to show development and security practice along with certification preparation. The working application is still a next step.",
-      "desc": "Studied AWS development and security practices while preparing for certification; building and deploying the application remain planned.",
-      "claim": "I can use AWS services to deploy and operate a cloud-based application.",
+      "plain": "Yadhira completed Coursera, AWS Skill Builder, and independent research to prepare for the AWS Certified Cloud Practitioner certification.",
+      "desc": "Completed Coursera, AWS Skill Builder, and independent research for AWS Cloud Practitioner certification preparation.",
+      "claim": "I can demonstrate a foundation of my cloud capabilities through an AWS Cloud Practitioner Certification.",
       "fam": [
         "What application do you plan to build with AWS?",
         "How will you include security as you build it?"
@@ -1370,8 +1377,9 @@ window.FESTIVAL_DATA = {
         "d": "Why pair an AWS application with exam preparation instead of focusing only on the certificate?"
       },
       "poster": "posters/yadhira-bernal-morales.html",
-      "linkedin": "",
+      "linkedin": "https://www.linkedin.com/in/yadhiramorales/",
       "photo": "headshots/yadhira-bernal-morales.jpg",
+      "studentResponded": true,
       "approved": false
     },
     {
@@ -1596,17 +1604,18 @@ window.FESTIVAL_DATA = {
     {
       "id": "student-jiaheng-xu",
       "name": "Jiaheng Xu",
-      "project": "Phone head-tracking game",
+      "project": "Tracking features game interaction",
       "cat": "games",
       "work": [
         "games",
-        "mobile"
+        "mobile",
+        "interaction"
       ],
       "how": [],
       "room": 113,
       "table": 11,
-      "plain": "Jiaheng connected iPhone head tracking to a game camera so leaning changes the view of a scene on a flat screen. It works on his setup; consistent behavior across other devices still needs testing.",
-      "desc": "Used iPhone head tracking to change a game camera perspective; cross-device reliability remains untested.",
+      "plain": "Jiaheng connected iPhone head and gaze tracking to a Unity first-person game. He used head movement to shift the camera and gaze to help select targets, then added mouse control when a classmate found gaze-only aiming difficult. He still needs tests with players and devices.",
+      "desc": "Combined iPhone head and gaze tracking with a Unity game camera and target selection; player and device testing remain.",
       "claim": "I can use real-time head tracking on a phone to give a flat screen a sense of depth.",
       "fam": [
         "What changes in the game when your gaze moves?",
@@ -1619,6 +1628,7 @@ window.FESTIVAL_DATA = {
       "poster": "posters/jiaheng-xu.html",
       "linkedin": "",
       "photo": "headshots/jiaheng-xu.jpg",
+      "studentResponded": true,
       "approved": false,
       "posterSource": "final"
     },
@@ -1634,12 +1644,14 @@ window.FESTIVAL_DATA = {
       "plain": "Desiree built a workflow that records the Monterey Bay Aquarium otter cam, lets a model draft labels, and sends uncertain frames to volunteers. Her final poster reports 3,449 frames across three days and a validation mAP50 rise from 0.035 to 0.463. A held-out test and behavior measures remain.",
       "desc": "Built an otter-cam recording and review workflow; reported improved validation detection, with held-out testing and behavior measures pending.",
       "claim": "I can take a pain point, automate it, and deliver the result as a reusable workflow.",
-      "fam": ["What can the detector tell staff about where otters spend time?", "Why check labels made by the model?"],
+      "fam": ["What behaviors would you classify?", "Could this work for other animals or aquariums?"],
       "pro": "What new clips and tests will show whether the detector works for otters in water?",
-      "lens": {"d": "Why keep human review in the labeling loop, and when would reviewing a sample be enough?"},
+      "lens": {"d": "What do you expect to find when you combine it with visitor numbers and weather?"},
       "poster": "posters/desiree-torres.html",
-      "linkedin": "",
+      "linkedin": "https://www.linkedin.com/in/desiree-torres-53716a275",
       "photo": "headshots/desiree-torres.jpg",
+      "demo": "https://otter-detector-neon.vercel.app/showcase/",
+      "studentResponded": true,
       "approved": false,
       "posterSource": "final"
     },
