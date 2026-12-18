@@ -396,6 +396,9 @@ textarea{width:100%;min-height:76px;font:inherit;padding:12px 14px;border:1.5px 
 .helprow span b{font:700 14.5px/1.3 var(--display);color:var(--bay);margin-right:4px}
 .helprow i{font-style:normal;color:var(--ocean);font-size:22px;line-height:1}
 a.mecard{text-decoration:none;color:inherit}
+.videosheet .frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
+.videosheet .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.videosheet .out{display:inline-block;margin-top:12px;font:600 14px/1.3 var(--display);color:var(--bay)}
 a.mecard em{font:700 14px/1 var(--display);font-style:normal;color:var(--bay)}
 @media (min-width:900px){ .front .helprow{grid-column:1} }
 [hidden]{display:none !important}
@@ -678,7 +681,7 @@ function start(){
     <header class="mast">${LOGO}<p class="eyebrow">B.S. Computer Science</p>
       <h1 class="h-big">Capstone Festival</h1>
       <p class="muted">December 2026 · ${S.length} students. Collect a stamp for each student you visit.</p></header>
-    <a class="helprow" href="${HELP_VIDEO}" target="_blank" rel="noopener">${PLAY}<span><b>New here?</b> Watch how this works</span><i aria-hidden="true">›</i></a>
+    <a class="helprow" href="${HELP_VIDEO}" target="_blank" rel="noopener" data-video="1">${PLAY}<span><b>New here?</b> Watch how this works</span><i aria-hidden="true">›</i></a>
     <section class="who"><h2 class="label">I am a</h2>
       <ul class="choices">${Object.entries(ROLES).map(([k,v])=>`<li><button class="choice" type="button" data-role="${k}"><b>${esc(v.label)}</b><i aria-hidden="true">›</i></button></li>`).join("")}</ul></section>
     <div class="tail"><div class="count"><span class="mini" aria-hidden="true">${stamp("front",true,false)}</span>
@@ -787,6 +790,15 @@ const roomRow=(s,cur)=>`<li><button class="row${s.id===cur?" now":""}" type="but
 const ROOM_MAP={113:5,119:4};
 const HELP_VIDEO="https://www.youtube.com/watch?v=H19E7b-wu8A";
 const PLAY=`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#31456b"/><path d="M10 7.5v9l7-4.5z" fill="#fff"/></svg>`;
+/* the help video plays on the page, in a sheet. Closing the sheet removes the player, which stops the sound. */
+function openVideo(){ closeRoles(); const id=(HELP_VIDEO.match(/[?&]v=([\w-]+)/)||[])[1]; if(!id) return false;
+  const el=document.createElement("div"); el.className="rolesheet roomsheet videosheet"; el.setAttribute("role","dialog"); el.setAttribute("aria-label","How this works");
+  el.innerHTML=`<div class="box"><i class="grip" aria-hidden="true"></i><div class="head"><div><h2 class="h-q">How this works</h2></div><button class="close" type="button" data-close="1" aria-label="Close">×</button></div>
+    <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="How this works" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <a class="out" href="${HELP_VIDEO}" target="_blank" rel="noopener">Not playing? Open it on YouTube</a></div>`;
+  el.addEventListener("click",e=>{ if(e.target===el||e.target.closest("[data-close]")) closeRoles(); });
+  document.body.appendChild(el); el.querySelector(".close").focus(); return true; }
+document.addEventListener("click",e=>{ const a=e.target.closest("a[data-video]"); if(!a) return; try{ if(openVideo()) e.preventDefault(); }catch(err){ console.error(err); } });
 function mapFor(room){ const k=ROOM_MAP[room]; if(!k) return null; const L=inRoom(room), at={};
   for(const s of L){ const n=Number(s.table); if(!(Number.isInteger(n)&&n>=1&&n<=4*k+3)) return null; (at[n]=at[n]||[]).push(s); }
   return L.length?{k,at}:null; }
@@ -1018,7 +1030,7 @@ function me(){
   const q=r&&qlabel?`<div class="mecard"><span><small>${qlabel}</small><b>${qvalue?esc(qvalue):"Not chosen yet"}</b></span><button type="button" ${subOptions()?'data-sheet="sub-solo"':'data-go="ask"'}>${qvalue?"Change":"Choose"}</button></div>`:"";
   view.innerHTML=`<div class="wrap"><h1 class="h-q">Me</h1>${role}${q}
     <p class="muted" style="margin:14px 0 0"><b style="color:var(--ink)">${n} of ${S.length} stamps.</b> Your passport has the full list.</p>
-    <a class="mecard" href="${HELP_VIDEO}" target="_blank" rel="noopener" style="margin:16px 0 0">${PLAY}<span><small>Help</small><b>How this works</b></span><em>Watch</em></a>
+    <a class="mecard" href="${HELP_VIDEO}" target="_blank" rel="noopener" data-video="1" style="margin:16px 0 0">${PLAY}<span><small>Help</small><b>How this works</b></span><em>Watch</em></a>
     <button class="btn ghost" type="button" id="startover" style="margin-top:20px">Start over</button>
     <p class="muted" style="margin-top:6px;font-size:13.5px">Clears your stamps and your role on this phone.</p></div>${tabs("me",true)}`;
   document.getElementById("startover").addEventListener("click",()=>{ if(!confirm("Clear your stamps and your role on this phone?")) return; st=fresh(); shown=null; save(); go("start"); });
