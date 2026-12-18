@@ -1443,7 +1443,7 @@ window.FESTIVAL_DATA = {
       },
       "poster": "posters/ruben-rivers.html",
       "linkedin": "",
-      "photo": "",
+      "photo": "headshots/ruben-rivers.jpg",
       "approved": false,
       "posterSource": "final"
     },
@@ -1672,7 +1672,7 @@ window.FESTIVAL_DATA = {
       "lens": {"d": "Why use Unity rather than another engine, and how did that choice affect integration?"},
       "poster": "posters/chris-rensel-smith.html",
       "linkedin": "https://www.linkedin.com/in/chris-rensel-smith-6a6957328/",
-      "photo": "",
+      "photo": "headshots/chris-rensel-smith.jpg",
       "approved": false,
       "posterSource": "final",
       "studentResponded": true
