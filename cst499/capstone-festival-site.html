@@ -912,7 +912,7 @@ function showRaw(id){
   const bars=`<div class="prog" role="img" aria-label="Screen ${pg+1} of ${P.length}">${P.map((_,i)=>`<i class="${i<=pg?"on":""}"></i>`).join("")}</div>`;
   const at=st.route.indexOf(id);
   const where=at>=0?`Your tour · ${at+1} of ${st.route.length}`:(area(s)||"All students");
-  const draft=s.approved?"":`<span class="draftnote" title="${esc(s.first)} has not approved this page yet.">Draft</span>`;
+  const draft=(s.approved||s.studentResponded)?"":`<span class="draftnote" title="${esc(s.first)} has not approved this page yet.">Draft</span>`;
   /* Back and Next sit at the top right as two round arrow buttons, beside the Draft mark */
   const arrow=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
   const steps=`<span class="steps"><button class="back" type="button" data-turn="-1" aria-label="Back"${pg===0?" disabled":""}>${arrow("M15 5l-7 7 7 7")}</button>${last?(nx?`<button type="button" data-go="${nx.id}" aria-label="Next: ${esc(nx.first)}">${arrow("M9 5l7 7-7 7")}</button>`:`<button type="button" aria-label="Next" disabled>${arrow("M9 5l7 7-7 7")}</button>`):`<button type="button" data-turn="1" aria-label="Next">${arrow("M9 5l7 7-7 7")}</button>`}</span>`;
