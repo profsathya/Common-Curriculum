@@ -1411,7 +1411,7 @@ window.FESTIVAL_DATA = {
     {
       "id": "student-ruben-rivers",
       "tags": ["aws", "certification", "cloud", "web"],
-      "name": "Ruben Rivers",
+      "name": "Ruben Rivera-Marinez",
       "project": "AWS Developer preparation and a serverless lost-and-found app",
       "cat": "cloud",
       "work": [
