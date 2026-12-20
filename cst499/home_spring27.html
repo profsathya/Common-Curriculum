@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CST499 &mdash; Spring 2027 (draft)</title>
+<!-- Draft home page for Spring 2027, started 20 Dec 2026. Same bare-bones design as cst499/home.html (Fall 2026), which stays live and is not changed by this file.
+     Tabs: Sprint 1 to Sprint 4, Class Schedule, Course Design. Only the Course Design tab has content; the rest are placeholders.
+     Words for the Course Design tab live in home_spring27.md in this folder (Sathya edits that; Claude carries edits here). -->
+<style>
+:root{--blue:#0374B5;--blue-dark:#0a5a8a;--text:#2D3B45;--muted:#5C6873;--border:#C7CDD1;--border-light:#E8EAEC;--teal:#0F766E;--font:"Lato","Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box} html,body{margin:0;padding:0}
+body{font-family:var(--font);color:var(--text);background:#fff;font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none} a:hover{text-decoration:underline;color:var(--blue-dark)}
+.page{max-width:760px;margin:0 auto;padding:22px 22px 56px}
+
+.draft{border:1px solid var(--border);border-left:4px solid #D9822B;background:#FDF6EC;border-radius:6px;padding:10px 14px;margin:0 0 14px;font-size:14.5px;line-height:1.5}
+
+.viewtabs{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:4px;margin:0 0 20px;border-bottom:2px solid var(--border)}
+.viewtabs [role=tab]{appearance:none;-webkit-appearance:none;background:#F4F6F8;border:1px solid var(--border);border-bottom:0;border-radius:6px 6px 0 0;margin:0 0 -2px;padding:9px 14px 8px;min-height:24px;font:inherit;font-size:15px;font-weight:700;color:var(--muted);cursor:pointer;white-space:nowrap}
+.viewtabs [role=tab]:hover{color:var(--blue-dark);background:#EEF4F8}
+.viewtabs [role=tab][aria-selected=true]{background:#fff;color:var(--blue-dark);border-top:3px solid var(--blue);border-bottom:2px solid #fff;padding-top:7px}
+.viewtabs [role=tab]:focus-visible{outline:2px solid var(--blue-dark);outline-offset:2px}
+[role=tabpanel][hidden]{display:none}
+@media (max-width:600px){.viewtabs [role=tab]{padding:9px 10px 8px;font-size:14px}}
+
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--teal)}
+h1{font-size:21px;font-weight:700;margin:3px 0 0;line-height:1.25}
+.foot{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+
+/* The chain, as on the Fall 2026 page */
+.seq{list-style:none;margin:26px 0 0;padding:0;position:relative}
+.seq::before{content:"";position:absolute;left:19px;top:14px;bottom:14px;width:2px;background:var(--border)}
+.ch{position:relative;display:grid;grid-template-columns:40px 1fr auto;column-gap:12px;align-items:center;padding:10px 0}
+.num{width:40px;height:40px;border-radius:50%;background:#fff;border:2px solid var(--border);color:var(--muted);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.title{font-size:16px;font-weight:700;line-height:1.3}
+.title.wip{color:#8A949C} .title.wip .wiptag{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#8A949C;border:1px solid var(--border);border-radius:3px;padding:0 5px;margin-left:8px;vertical-align:middle}
+.carry{font-size:12.5px;color:var(--muted);margin-top:2px}
+.when{font-size:13px;color:var(--muted);white-space:nowrap;text-align:right}
+@media (max-width:560px){.ch{grid-template-columns:40px 1fr}.when{grid-column:2;text-align:left}}
+
+/* Text tabs */
+.ec p{font-size:14.5px;line-height:1.55;margin:12px 0 0}
+.ec ul,.ec ol{margin:8px 0 0;padding-left:22px} .ec li{font-size:14.5px;line-height:1.55;padding:3px 0}
+.ec .ec-h{font-size:12px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--blue);margin:26px 0 0;padding-top:14px;border-top:1px solid var(--border-light)}
+.ec .ev{color:var(--muted)}
+.sched{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0 0}
+.sched th,.sched td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid var(--border-light)}
+.sched thead th{font-size:11.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border)}
+
+.page-footer{margin:40px 0 0;padding-top:12px;border-top:1px solid var(--border-light);font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="draft"><b>Draft for Spring 2027.</b> This page is not linked for students. The Fall 2026 home page is unchanged.</div>
+
+<div class="viewtabs" id="viewtabs" role="tablist" aria-label="Home page views"><button type="button" role="tab" id="tab-s1" aria-controls="s1-view" aria-selected="false">Sprint 1</button><button type="button" role="tab" id="tab-s2" aria-controls="s2-view" aria-selected="false">Sprint 2</button><button type="button" role="tab" id="tab-s3" aria-controls="s3-view" aria-selected="false">Sprint 3</button><button type="button" role="tab" id="tab-s4" aria-controls="s4-view" aria-selected="false">Sprint 4</button><button type="button" role="tab" id="tab-schedule" aria-controls="schedule-view" aria-selected="false">Class Schedule</button><button type="button" role="tab" id="tab-design" aria-controls="design-view" aria-selected="true">Course Design</button></div>
+
+<!-- ============ SPRINT 1 (placeholder) ============ -->
+<div id="s1-view" role="tabpanel" aria-labelledby="tab-s1" hidden>
+<div class="eyebrow">CST499 · Spring 2027 · placeholder</div>
+<h1>Sprint 1 · Know the market, know yourself, choose a project</h1>
+<p class="foot">Placeholder. The items and dates will be settled with Bude and Paige.</p>
+<ol class="seq">
+<li class="ch"><div class="num">1</div><div><div class="title wip">Read the market <span class="wiptag">placeholder</span></div><div class="carry">What employers in your market ask for now</div></div><div class="when">date to come</div></li>
+<li class="ch"><div class="num">2</div><div><div class="title wip">Know your interest and your capability <span class="wiptag">placeholder</span></div><div class="carry">The work that holds your attention, and what you can already do</div></div><div class="when">date to come</div></li>
+<li class="ch"><div class="num">3</div><div><div class="title wip">Find your gap and choose a project <span class="wiptag">placeholder</span></div><div class="carry">The project that the analysis points to</div></div><div class="when">date to come</div></li>
+</ol>
+</div>
+
+<!-- ============ SPRINT 2 (placeholder) ============ -->
+<div id="s2-view" role="tabpanel" aria-labelledby="tab-s2" hidden>
+<div class="eyebrow">CST499 · Spring 2027 · placeholder</div>
+<h1>Sprint 2 · Propose the project as the first version of your poster</h1>
+<p class="foot">Placeholder. The items and dates will be settled with Bude and Paige.</p>
+<ol class="seq">
+<li class="ch"><div class="num">1</div><div><div class="title wip">Proposal: Interactive Poster, version zero <span class="wiptag">placeholder</span></div><div class="carry">Claim, work, decision and obstacle cards, written about what you plan to do</div></div><div class="when">date to come</div></li>
+<li class="ch"><div class="num">2</div><div><div class="title wip">Accountability groups form <span class="wiptag">placeholder</span></div><div class="carry">The group you ask for help first</div></div><div class="when">date to come</div></li>
+</ol>
+</div>
+
+<!-- ============ SPRINT 3 (placeholder) ============ -->
+<div id="s3-view" role="tabpanel" aria-labelledby="tab-s3" hidden>
+<div class="eyebrow">CST499 · Spring 2027 · placeholder</div>
+<h1>Sprint 3 · Build the work and revise the poster</h1>
+<p class="foot">Placeholder. The items and dates will be settled with Bude and Paige.</p>
+<ol class="seq">
+<li class="ch"><div class="num">1</div><div><div class="title wip">Mid-term: reopen the proposal <span class="wiptag">placeholder</span></div><div class="carry">Which of the reasons you named has shown up, and what you did about it</div></div><div class="when">date to come</div></li>
+<li class="ch"><div class="num">2</div><div><div class="title wip">Integrative Solving Reflection <span class="wiptag">placeholder</span></div><div class="carry">The change a second domain made in your work</div></div><div class="when">date to come</div></li>
+<li class="ch"><div class="num">3</div><div><div class="title wip">Reflection on my decisions <span class="wiptag">placeholder</span></div><div class="carry">One important decision, the other directions, and what you learned</div></div><div class="when">date to come</div></li>
+</ol>
+</div>
+
+<!-- ============ SPRINT 4 (placeholder) ============ -->
+<div id="s4-view" role="tabpanel" aria-labelledby="tab-s4" hidden>
+<div class="eyebrow">CST499 · Spring 2027 · placeholder</div>
+<h1>Sprint 4 · Tell the story: rehearsal, final poster, festival, final interview</h1>
+<p class="foot">Placeholder. The items and dates will be settled with Bude and Paige.</p>
+<ol class="seq">
+<li class="ch"><div class="num">1</div><div><div class="title wip">Rehearsal in small groups <span class="wiptag">placeholder</span></div><div class="carry">Walk your group through your poster and answer their questions</div></div><div class="when">date to come</div></li>
+<li class="ch"><div class="num">2</div><div><div class="title wip">Interactive Poster, final version <span class="wiptag">placeholder</span></div><div class="carry">The poster you bring to the Capstone Festival</div></div><div class="when">date to come</div></li>
+<li class="ch"><div class="num">3</div><div><div class="title wip">Capstone Festival <span class="wiptag">placeholder</span></div><div class="carry">Present your poster to visitors</div></div><div class="when">date to come</div></li>
+<li class="ch"><div class="num">4</div><div><div class="title wip">Final interview <span class="wiptag">placeholder</span></div><div class="carry">How you did the work, one decision, and what feedback changed</div></div><div class="when">date to come</div></li>
+</ol>
+</div>
+
+<!-- ============ CLASS SCHEDULE (placeholder) ============ -->
+<div id="schedule-view" role="tabpanel" aria-labelledby="tab-schedule" class="ec" hidden>
+<div class="eyebrow">CST499 · Spring 2027 · placeholder</div>
+<h1>Class Schedule</h1>
+<p>Placeholder. The week-by-week table goes here once the Spring 2027 meeting days and the festival date are set.</p>
+</div>
+
+<!-- ============ COURSE DESIGN ============ -->
+<div id="design-view" role="tabpanel" aria-labelledby="tab-design" class="ec">
+
+<div class="eyebrow">CST499 · Spring 2027 · Draft for Bude and Paige · 20 Dec 2026</div>
+<h1>Course design</h1>
+<p>This page is a starting point for our planning. It records what we want to keep from Fall 2026, what did not work well, and the changes Sathya proposes for a class of about 100 students. Bude and Paige teach the course in Spring 2027. Sathya supports them and can build the pages and the Canvas setup.</p>
+
+<div class="ec-h">What the course asks of each student</div>
+<ul>
+<li>Where can I make a difference?</li>
+<li>What can I build that shows it?</li>
+<li>How do I help someone new to my project see it?</li>
+</ul>
+<p>The student comes back to one more question through the semester: what did I learn, and what will I change?</p>
+
+<div class="ec-h">What we want to keep from Fall 2026</div>
+<ul>
+<li><b>The Interactive Poster and the Capstone Festival.</b> Each student told the story of their work on a poster with a claim and cards for the work, a decision and an obstacle. <span class="ev">Evidence: 42 students presented on 18 December, and most people we heard from liked it. We have not yet reviewed the posters for what students learned.</span></li>
+<li><b>One chain of graded items.</b> From late October each item fed the next: the claim, the Integrative Solving Reflection, the first poster, the Reflection on my decisions, the rehearsal, the final poster and the final interview. <span class="ev">Evidence: students could see one thing they were building, which they could not in the first half.</span></li>
+<li><b>The simple home page.</b> One list of items, with one line under each and a due date. <span class="ev">Evidence: people liked it better than the home page we started the semester with.</span></li>
+<li><b>The rehearsal in small groups.</b> Groups of five or six, where each student walks the others through their poster and the listeners ask questions.</li>
+<li><b>A final interview about process.</b> The rubric had three parts: how you did one piece of the work, one decision and how you checked it, and how feedback changed your poster.</li>
+</ul>
+
+<div class="ec-h">What did not work well</div>
+<ul>
+<li><b>The first eight weeks.</b> Students did not have one visible thing they were building, and several Own Your Progress items were dropped in October.</li>
+<li><b>Self-checks.</b> The mid-term review suggested that students' checks of their own work were not well calibrated.</li>
+<li><b>The first home page.</b> We heard that it was too much to take in.</li>
+<li><b>Faculty time.</b> Proposal reviews, check-ins, final interviews and festival preparation took a lot of hand work for 42 students. The same process will not stretch to 100.</li>
+</ul>
+
+<div class="ec-h">Changes proposed for Spring 2027</div>
+<ol>
+<li><b>Discovery comes first.</b> Students study the market, their own interest and their own capability, and they choose a project that this analysis points to. The poster does not start in week 1.</li>
+<li><b>The proposal is the first version of the poster.</b> It uses the same four cards, written about what the student plans to do: the claim (the skill I intend to show), the work, the decision (why this project and not two other ways to close the same gap) and the obstacle. Behind the claim, the student says how they will evaluate their work. Every later graded item revises a card that already exists.</li>
+<li><b>Students name the likely reasons for falling short, up front.</b> Behind the obstacle card, each student answers three reasons we name on the page, plus one of their own: "I needed more help", "I got busy with other work" and time management. We tell students that it is their responsibility to address these reasons at the start, and we list the help that exists. For each reason the student writes one commitment we can check. We reopen the card at the mid-term and in the final interview.</li>
+<li><b>Accountability groups.</b> Each student belongs to a small group, and the group is who they ask for help first. When a member goes quiet, the group follows three steps. The group reaches out and notes what they heard. If that does not work, the group writes a short plan with the member, and faculty back the plan. If the plan fails, the group asks for a hand-off, faculty approve it, and that student moves to faculty follow-up with a way back into the group. The group earns credit for running these steps, whether or not the student recovers.</li>
+</ol>
+
+<div class="ec-h">Choices for Bude and Paige</div>
+<ul>
+<li><b>Group size.</b> Smaller groups hold each other to account better, and larger groups take less faculty time.
+<table class="sched"><thead><tr><th>Group size</th><th>Groups for 100 students</th><th>One round of 20-minute group check-ins</th></tr></thead>
+<tbody><tr><td>5</td><td>20</td><td>about 6.7 hours</td></tr><tr><td>6</td><td>17</td><td>about 5.7 hours</td></tr><tr><td>8</td><td>13</td><td>about 4.3 hours</td></tr><tr><td>10</td><td>10</td><td>about 3.3 hours</td></tr></tbody></table></li>
+<li><b>How often groups meet faculty,</b> and who meets which groups.</li>
+<li><b>The final interview.</b> At ten minutes each, 100 individual interviews take about 17 hours.</li>
+<li><b>The festival format for 100 students,</b> including rooms, the website and awards.</li>
+<li><b>The wording of the claim</b> on the poster, which Paige has owned since November.</li>
+<li><b>Which Fall 2026 discovery assignments to keep,</b> change or drop.</li>
+</ul>
+
+<div class="ec-h">What we have not checked yet</div>
+<p>The goal we set in October was a change in how students think about their work, and the case we wanted to avoid was a student performing the course without buying in. We have not yet read the final posters against that goal.</p>
+
+</div>
+
+<div class="page-footer">CST499 · Computer Science Capstone · Spring 2027 draft · started 20 Dec 2026</div>
+</div>
+
+<script>
+/* Tabs. The chosen tab is remembered in this browser under its own key, separate from the Fall 2026 page. While this page is a draft it opens on Course Design. */
+(function(){
+  var KEY='cst499s27.home.tab';
+  var bar=document.getElementById('viewtabs'); if(!bar) return;
+  var tabs=Array.prototype.slice.call(bar.querySelectorAll('[role=tab]'));
+  var panels=tabs.map(function(t){ return document.getElementById(t.getAttribute('aria-controls')); });
+  if(!tabs.length||panels.some(function(p){ return !p; })) return;
+  function name(t){ return t.id.replace(/^tab-/,''); }
+  function show(n,save){
+    tabs.forEach(function(t,j){ t.setAttribute('aria-selected',j===n?'true':'false'); t.tabIndex=(j===n?0:-1); panels[j].hidden=(j!==n); });
+    if(save){ try{ localStorage.setItem(KEY,name(tabs[n])); }catch(e){} }
+  }
+  tabs.forEach(function(t,j){
+    t.addEventListener('click',function(){ show(j,true); });
+    t.addEventListener('keydown',function(e){
+      var last=tabs.length-1, n;
+      if(e.key==='ArrowRight') n=(j===last?0:j+1); else if(e.key==='ArrowLeft') n=(j===0?last:j-1);
+      else if(e.key==='Home') n=0; else if(e.key==='End') n=last; else return;
+      e.preventDefault(); show(n,true); tabs[n].focus();
+    });
+  });
+  var saved=null; try{ saved=localStorage.getItem(KEY); }catch(e){}
+  var start=tabs.length-1;
+  tabs.forEach(function(t,j){ if(name(t)===saved) start=j; });
+  show(start,false);
+})();
+</script>
+</body>
+</html>
