@@ -13,6 +13,12 @@ Tabs: Sprint 1 · Sprint 2 · Sprint 3 · Sprint 4 · Class Schedule · Course D
 
 # Course design
 
+### The three qualities this course builds
+
+**Ownership · Initiative · Adaptability**
+
+We name these three for students at the top of the course.
+
 This page is a starting point for our planning. It records what we want to keep from Fall 2026, what did not work well, and the changes Sathya proposes for a class of about 100 students. Bude and Paige teach the course in Spring 2027. Sathya supports them and can build the pages and the Canvas setup.
 
 ### What the course asks of each student
