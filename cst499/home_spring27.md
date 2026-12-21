@@ -53,14 +53,14 @@ The student comes back to one more question through the semester: what did I lea
 
 ### Choices for Bude and Paige
 
-- **Group size.** Smaller groups hold each other to account better, and larger groups take less faculty time.
+- **Group size.** Smaller groups hold each other to account better, and larger groups take less faculty time. The check-in time is split between the two instructors. Sathya leans toward groups of six, which is about 2.8 hours for each instructor per round.
 
-  | Group size | Groups for 100 students | One round of 20-minute group check-ins |
-  |---|---|---|
-  | 5 | 20 | about 6.7 hours |
-  | 6 | 17 | about 5.7 hours |
-  | 8 | 13 | about 4.3 hours |
-  | 10 | 10 | about 3.3 hours |
+  | Group size | Groups for 100 students | One round of 20-minute group check-ins | Per instructor |
+  |---|---|---|---|
+  | 5 | 20 | about 6.7 hours | about 3.3 hours |
+  | 6 | 17 | about 5.7 hours | about 2.8 hours |
+  | 8 | 13 | about 4.3 hours | about 2.2 hours |
+  | 10 | 10 | about 3.3 hours | about 1.7 hours |
 
 - **How often groups meet faculty,** and who meets which groups.
 - **The final interview.** At ten minutes each, 100 individual interviews take about 17 hours.
