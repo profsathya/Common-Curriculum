@@ -47,8 +47,8 @@ The student comes back to one more question through the semester: what did I lea
 ### Changes proposed for Spring 2027
 
 1. **Discovery comes first.** Students study the market, their own interest and their own capability, and they choose a project that this analysis points to. The poster does not start in week 1.
-2. **The proposal is the first version of the poster.** It uses the same four cards, written about what the student plans to do: the claim (the skill I intend to show), the work, the decision (why this project and not two other ways to close the same gap) and the obstacle. Behind the claim, the student says how they will evaluate their work. Every later graded item revises a card that already exists.
-3. **Students name the likely reasons for falling short, up front.** Behind the obstacle card, each student answers three reasons we name on the page, plus one of their own: "I needed more help", "I got busy with other work" and time management. We tell students that it is their responsibility to address these reasons at the start, and we list the help that exists. For each reason the student writes one commitment we can check. We reopen the card at the mid-term and in the final interview.
+2. **The proposal is the first version of the poster.** It uses the same cards as the poster, written about what the student plans to do. We will decide the cards for this semester together, because the poster design can be improved so that it is clearer for students and for the people who view it. In Fall 2026 the cards were the claim, the work, a decision and an obstacle. The proposal also says how the student will evaluate their work. Every later graded item revises a card that already exists.
+3. **Students name the likely reasons for falling short, up front.** In the challenges part of the proposal, each student answers three reasons we name on the page, plus one of their own: "I needed more help", "I got busy with other work" and time management. We tell students that it is their responsibility to address these reasons at the start, and we list the help that exists. For each reason the student writes one commitment we can check. We reopen this part at the mid-term and in the final interview.
 4. **Accountability groups.** Each student belongs to a small group, and the group is who they ask for help first. When a member goes quiet, the group follows three steps. The group reaches out and notes what they heard. If that does not work, the group writes a short plan with the member, and faculty back the plan. If the plan fails, the group asks for a hand-off, faculty approve it, and that student moves to faculty follow-up with a way back into the group. The group earns credit for running these steps, whether or not the student recovers.
 
 ### Choices for Bude and Paige
@@ -65,7 +65,7 @@ The student comes back to one more question through the semester: what did I lea
 - **How often groups meet faculty,** and who meets which groups.
 - **The final interview.** At ten minutes each, 100 individual interviews take about 17 hours.
 - **The festival format for 100 students,** including rooms, the website and awards.
-- **The wording of the claim** on the poster, which Paige has owned since November.
+- **The cards on the poster and its design,** including the wording of the claim, which Paige has owned since November.
 - **Which Fall 2026 discovery assignments to keep,** change or drop.
 
 ### What we have not checked yet
@@ -76,31 +76,31 @@ The goal we set in October was a change in how students think about their work, 
 
 ## Project Trail tab (placeholder)
 
-The four sprints sit on one tab. Each sprint has its title, an Outcome line, and its items.
+The four sprints sit on one tab. Each sprint has its title, an Outcome line, and its items. The item numbers run across the sprints, so the first item of Sprint 2 is 4.
 
 ### Sprint 1 · Know the market, know yourself, choose a project
 **Outcome:** a project you chose because of what the market needs, what interests you and what you can already do
-- Read the market
-- Know your interest and your capability
-- Find your gap and choose a project
+1. Read the market
+2. Know your interest and your capability
+3. Find your gap and choose a project
 
 ### Sprint 2 · Propose the project as the first version of your poster
 **Outcome:** an approved proposal in the form of your first poster, and a group you can ask for help
-- Proposal: Interactive Poster, version zero
-- Accountability groups form
+4. Proposal: Interactive Poster, version zero
+5. Accountability groups form
 
 ### Sprint 3 · Build the work and revise the poster
 **Outcome:** work with evidence behind it, and a poster revised to show what you decided and what you learned
-- Mid-term: reopen the proposal
-- Integrative Solving Reflection
-- Reflection on my decisions
+6. Mid-term: reopen the proposal
+7. Integrative Solving Reflection
+8. Reflection on my decisions
 
 ### Sprint 4 · Tell the story: rehearsal, final poster, festival, final interview
 **Outcome:** a finished poster, and a story of your work that you can tell to someone new to your project
-- Rehearsal in small groups
-- Interactive Poster, final version
-- Capstone Festival
-- Final interview
+9. Rehearsal in small groups
+10. Interactive Poster, final version
+11. Capstone Festival
+12. Final interview
 
 Sprint names, Outcome lines, items and dates are placeholders to be settled with Bude and Paige.
 
