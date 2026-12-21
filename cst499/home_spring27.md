@@ -13,11 +13,12 @@ Tabs: Project Trail · Class Schedule · Course Design. Only Course Design has c
 
 # Course design
 
-### The three qualities this course builds
+### Principles
 
-**Ownership · Initiative · Adaptability**
-
-We name these three for students at the top of the course.
+1. Help students develop **Ownership**, show **Initiative** and **Adaptability**.
+2. Nudge students away from thinking about the course as a series of transactions.
+3. Students need to be willing to read and follow instructions, and there should be consequences if they can't.
+4. Students make decisions and choices, log them and reflect on them to develop judgment.
 
 This page is a starting point for our planning. It records what we want to keep from Fall 2026, what did not work well, and the changes Sathya proposes for a class of about 100 students. Bude and Paige teach the course in Spring 2027. Sathya supports them and can build the pages and the Canvas setup.
 
