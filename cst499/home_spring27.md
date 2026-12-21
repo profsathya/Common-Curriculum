@@ -3,7 +3,7 @@
 Editable version of `home_spring27.html` (same folder). Sathya edits this file; Claude carries edits into the HTML.
 Started 20 Dec 2026. The Fall 2026 `home.html` stays live and is not changed.
 
-Tabs: Sprint 1 · Sprint 2 · Sprint 3 · Sprint 4 · Class Schedule · Course Design. Only Course Design has content. While the page is a draft it opens on Course Design.
+Tabs: Project Trail · Class Schedule · Course Design. Only Course Design has content. While the page is a draft it opens on Course Design.
 
 ---
 
@@ -74,12 +74,36 @@ The goal we set in October was a change in how students think about their work, 
 
 ---
 
-## Placeholder tabs
+## Project Trail tab (placeholder)
 
-- **Sprint 1 · Know the market, know yourself, choose a project** — Read the market · Know your interest and your capability · Find your gap and choose a project
-- **Sprint 2 · Propose the project as the first version of your poster** — Proposal: Interactive Poster, version zero · Accountability groups form
-- **Sprint 3 · Build the work and revise the poster** — Mid-term: reopen the proposal · Integrative Solving Reflection · Reflection on my decisions
-- **Sprint 4 · Tell the story: rehearsal, final poster, festival, final interview** — Rehearsal in small groups · Interactive Poster, final version · Capstone Festival · Final interview
-- **Class Schedule** — week-by-week table once the Spring 2027 meeting days and festival date are set
+The four sprints sit on one tab. Each sprint has its title, an Outcome line, and its items.
 
-Sprint names, items and dates are placeholders to be settled with Bude and Paige.
+### Sprint 1 · Know the market, know yourself, choose a project
+**Outcome:** a project you chose because of what the market needs, what interests you and what you can already do
+- Read the market
+- Know your interest and your capability
+- Find your gap and choose a project
+
+### Sprint 2 · Propose the project as the first version of your poster
+**Outcome:** an approved proposal in the form of your first poster, and a group you can ask for help
+- Proposal: Interactive Poster, version zero
+- Accountability groups form
+
+### Sprint 3 · Build the work and revise the poster
+**Outcome:** work with evidence behind it, and a poster revised to show what you decided and what you learned
+- Mid-term: reopen the proposal
+- Integrative Solving Reflection
+- Reflection on my decisions
+
+### Sprint 4 · Tell the story: rehearsal, final poster, festival, final interview
+**Outcome:** a finished poster, and a story of your work that you can tell to someone new to your project
+- Rehearsal in small groups
+- Interactive Poster, final version
+- Capstone Festival
+- Final interview
+
+Sprint names, Outcome lines, items and dates are placeholders to be settled with Bude and Paige.
+
+## Class Schedule tab (placeholder)
+
+Week-by-week table once the Spring 2027 meeting days and festival date are set.
