@@ -44,6 +44,25 @@ The student comes back to one more question through the semester: what did I lea
 - **The first home page.** We heard that it was too much to take in.
 - **Faculty time.** Proposal reviews, check-ins, final interviews and festival preparation took a lot of hand work for 42 students. The same process will not stretch to 100.
 
+### How students found projects in Fall 2026
+
+In Fall 2026 the 42 students found a project in four ways. The table also shows how well the market informed each choice. That reading comes from the 25 October review of the proposals, the mid-term answers and the in-class activity. The grouping by route was made from the project descriptions, so the counts are close but not exact, and none of this is a grade.
+
+| How the project was found | Students | A reason from the market or a person shaped the choice | A partly outside reason | Started with a reason, then the project moved away from it | Chose from interest |
+|---|---|---|---|---|---|
+| Own idea | 23 | 13 | 3 | 2 | 5 |
+| A space from the problem-spaces page | 7 | 5 | 2 | 0 | 0 |
+| Certification | 7 | 4 | 2 | 1 | 0 |
+| Joined the DisceRNA team | 5 | 3 | 2 | 0 | 0 |
+| All students | 42 | 25 | 9 | 3 | 5 |
+
+- **The problem-spaces page was a minor route.** It offered 18 spaces, and 7 students took 6 of them. It worked best when the goal was one specific issue in a live open-source project.
+- **Most students brought their own idea.** Of those 23, 8 were games, 8 were apps or tools for a user, 6 were machine learning, data or research projects, and 1 was a home lab.
+- **The five students who chose from interest all brought their own idea,** and four of the five were solo games.
+- **A conversation settled more good choices than postings did.** Eleven students named a person, such as a mentor, an interviewer, a boss or a partner's staff, as what decided the project.
+- **Certification needs something to show.** The four certification students with a market reason had paired the certificate with a lab or an app.
+- **At the proposal,** 1 of the 39 proposals read by 22 September was approved as is, 33 were approved with recommendations, and 5 students were asked to meet before approval.
+
 ### Changes proposed for Spring 2027
 
 1. **Discovery comes first.** Students study the market, their own interest and their own capability, and they choose a project that this analysis points to. The poster does not start in week 1.
