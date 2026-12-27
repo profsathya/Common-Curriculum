@@ -10,7 +10,7 @@
      His edit is kept as my-claim.md.bak-2026-10-27-sathya-edit.
      Draft 3 of 2026-11-02 — Prof. Sathya's voice review: "competitive skill" in the Purpose, hiring-manager check as
      guidance in task 1, the second domain framed as where uniqueness starts, a first-draft-to-stronger pair under each +,
-     lists broken out of sentences, "reader" in task 2. Record: cowork/fall-2026-courses/my-claim-review-2026-11-02.md
+     lists broken out of sentences, "reader" in task 2. Record: cowork/archive/fall-2026-courses/my-claim-review-2026-11-02.md
      Layout follows cst349/my-first-step-taken.md: Purpose as a three-box arrow chain, each task's guidance in italics
      in parentheses, one example plus "More examples" under each +, Dojo route, Self-check with points.
      The passcode appears twice and must be the same in both places.

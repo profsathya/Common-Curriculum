@@ -28,7 +28,7 @@ design in several places. Anyone reading it in good faith got the wrong answer.
 | What students actually did, and what we learned from it | `evidence.md`, here |
 
 Behind the vision page sits Sathya's dated decision record, in a private repo
-(`cowork/fall-2026-courses/CONTEXT.md`). You do not need it — the vision page is its
+(`cowork/archive/fall-2026-courses/CONTEXT.md`). You do not need it — the vision page is its
 readable view, and it is kept current. If the vision page and something here disagree,
 the vision page is right and the file here needs fixing.
 

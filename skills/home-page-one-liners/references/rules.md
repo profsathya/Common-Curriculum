@@ -8,7 +8,7 @@ The line has two jobs at once, and the design (29 Oct 2026) depends on both. For
 
 Sathya's own account of the three pulls on this line (29 Oct 2026): his academic training wants learning outcomes; he wants the line useful to the student at once, and more than an inventory, tied to their learning; and Claude's clipped noun phrases ("the path you chose, and why") read as Claude-speak students will not understand. The resolution: a learning outcome is assessable, and its assessable form is the thing the student can show, so the thing line and the outcome line are the same line when the thing is named precisely enough that the learning is in it, in a full sentence.
 
-All before/after pairs below come from Sathya's 29 October 2026 revision of `cowork/fall-2026-courses/cst286-home-mockup-text.md` and the redraft that followed the same day.
+All before/after pairs below come from Sathya's 29 October 2026 revision of `cowork/archive/fall-2026-courses/cst286-home-mockup-text.md` and the redraft that followed the same day.
 
 ## One thing the student has made
 

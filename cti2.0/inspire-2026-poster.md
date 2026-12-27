@@ -8,7 +8,7 @@ Layout notes: all nine box titles share one size; content steps down band by ban
 
 ## Header
 
-*The top-left corner carries the CTI logo (white version, from cowork/career-intelligence/week5/deck-src/cti-logo-white.png).*
+*The top-left corner carries the CTI logo (white version, from cowork/archive/career-intelligence/week5/deck-src/cti-logo-white.png).*
 
 **Title:** Human Value that Grows with AI Capability
 

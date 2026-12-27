@@ -2,7 +2,7 @@
 
 _This is the reference behind `../SKILL.md`, the one-screen checklist run on every learning goal before it reaches Sathya. Read this file once at the start; run the checklist on the output. Every checklist line traces to a section here. When a rule changes here, change its test in SKILL.md in the same edit; when a test is added there, its rule and the correction it came from go here. Version history is at the end._
 
-_Derived from the Fall 2026 four-layer lock record (`cowork/fall-2026-courses/CONTEXT.md`), which holds the decisions this skill assumes. This file governs how to write the thing; where it states a decision the record does not, that is drift to fix here. Last checked against the record: 13 August 2026._
+_Derived from the Fall 2026 four-layer lock record (`cowork/archive/fall-2026-courses/CONTEXT.md`), which holds the decisions this skill assumes. This file governs how to write the thing; where it states a decision the record does not, that is drift to fix here. Last checked against the record: 13 August 2026._
 
 A learning goal is one sentence that tells a student what they will do and why it matters to them — in language they understand the first time they read it, before they know anything about the program.
 

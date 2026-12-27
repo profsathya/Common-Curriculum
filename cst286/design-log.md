@@ -389,7 +389,7 @@ copy, reload all pass; Draft v3. Canvas step still parked for Sathya's go. — A
 - **2026-08-31 — week 2 live in Canvas.** Assignments created/reconciled from the registry rows,
   placed in the correct sprint's Own-your-progress module with a must-submit requirement, published,
   and written back to `mk_assignments.py` in the same pass (ids, URLs, points, status). No module
-  carries a cross-sprint prerequisite. Details and ids in `cowork/fall-2026-courses/HANDOFF.md`,
+  carries a cross-sprint prerequisite. Details and ids in `cowork/archive/fall-2026-courses/HANDOFF.md`,
   2026-08-31 entries. — Alan
 
 - **2026-09-01 — Explore Physics Loop moved to a fresh Canvas item (647097).** Sathya is redesigning the

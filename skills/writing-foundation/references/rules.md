@@ -51,8 +51,8 @@ Added 28 September 2026 from Sathya's edit of the Sprint 2 home-page preview (CS
 1. Writing to teach — Common-Curriculum `skills/writing-to-teach/SKILL.md`.
 2. `WritingStyle.md` in this repo (Standing corrections; Channel observations).
 3. Course slides — Common-Curriculum `skills/slides/SKILL.md`.
-4. Sathya's edits of 21 October 2026: `cowork/fall-2026-courses/sprint3-home-preview-cst499.md` (Why lines) and `Common-Curriculum/cst499/quality-review.md` (his edit kept as `quality-review.md.bak-his-edit-2026-10-21`).
-4. Sathya's edits of 21 October 2026: `cowork/fall-2026-courses/sprint3-home-preview-cst499.md` (Why lines) and `Common-Curriculum/cst499/quality-review.md` (his edit kept as `quality-review.md.bak-his-edit-2026-10-21`).
+4. Sathya's edits of 21 October 2026: `cowork/archive/fall-2026-courses/sprint3-home-preview-cst499.md` (Why lines) and `Common-Curriculum/cst499/quality-review.md` (his edit kept as `quality-review.md.bak-his-edit-2026-10-21`).
+4. Sathya's edits of 21 October 2026: `cowork/archive/fall-2026-courses/sprint3-home-preview-cst499.md` (Why lines) and `Common-Curriculum/cst499/quality-review.md` (his edit kept as `quality-review.md.bak-his-edit-2026-10-21`).
 
 Evidence status: the correction examples are recorded in maintained guidance, not newly verified against the original chat logs. Rule 8's proposal-specific clauses still need the original before/after passage. It has not yet passed a reader's test.
 

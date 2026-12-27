@@ -8,7 +8,7 @@ CTI-wide pattern, and nothing in it is a rule for other programs. `updating-canv
 Intelligence, June 2026) remains the general Canvas-build skill; where the two differ — most visibly
 module architecture — this file wins for these three courses and only these._
 
-_Derived from the lock record (`cowork/fall-2026-courses/CONTEXT.md`; the Canvas gating model locked
+_Derived from the lock record (`cowork/archive/fall-2026-courses/CONTEXT.md`; the Canvas gating model locked
 15 Aug 2026) and the first live build (CST499 week 1, 15 Aug 2026). The design decisions this recipe
 implements are stated there, not here — this file is only the how. Last checked: 15 September 2026 (section 6 added that day for the seven short own-your-progress activities)._
 

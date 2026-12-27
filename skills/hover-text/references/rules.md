@@ -120,6 +120,6 @@ this file's drafting, from the 16 August 2026 review pass.*
 ## History
 
 _Status: v1 (16 August 2026). Grown from the first hover-text pass over the three Fall 2026
-home pages (`cowork/fall-2026-courses/hover-text-review-2026-08-16.md` holds the worked
+home pages (`cowork/archive/fall-2026-courses/hover-text-review-2026-08-16.md` holds the worked
 review), including one lost-layer incident and one mispositioned-bubble bug that this file
 exists to prevent. Register rule confirmed by Sathya 16 August 2026._

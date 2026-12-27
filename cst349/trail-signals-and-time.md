@@ -14,7 +14,7 @@ What changed on 3 Dec 2026: Box 1 and the 7-day step in Box 5 each point the stu
 
 What changed on 26 Nov 2026: in Box 2 the quick guess is replaced by a short scenario in which the student is the hiring manager choosing between two finalists, Morgan and Jamie. The Veracode numbers moved behind a wondering question. Boxes 3 and 4 keep their quick guess.
 
-Also changed on 26 Nov 2026 (words in `cowork/fall-2026-courses/learning-trails/trails/work-back-from-the-role/step4-words-draft1.md`):
+Also changed on 26 Nov 2026 (words in `cowork/learning-design/experiences/learning-trails/trails/work-back-from-the-role/step4-words-draft1.md`):
 - Box 1 has a line for the student who has not settled on a role, and three examples for each path as buttons.
 - In Boxes 2 to 4, "Update your answer" is now "Keep or revise your answer": the student presses Keep it and says why, or presses Revise it and changes the answer.
 - In Box 5 the weekly hours start empty (1 to 20). The student divides them across the three answers first, and then inside each answer. The 7-day step has new wording.

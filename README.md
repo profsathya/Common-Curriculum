@@ -39,7 +39,7 @@ config/*.csv (Canvas IDs written back)
 > CST349, kept because those courses ran on it. The Fall 2026 courses do not use it — their
 > assignment registry is each course's `schedule.html`, and pages are written through
 > `skills/writing-assignments/SKILL.md`. Fall decisions live in
-> `cowork/fall-2026-courses/CONTEXT.md`.
+> `cowork/archive/fall-2026-courses/CONTEXT.md`.
 
 ### How to Add a New Assignment
 

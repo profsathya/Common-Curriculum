@@ -1,5 +1,5 @@
 <!-- Editable text for integrative-solving-report.html. DRAFT 2, 2 Nov 2026, from Prof. Sathya's voice review (record:
-cowork/fall-2026-courses/integrative-reflection-review-2026-11-02.md). Draft 1 of 30 Oct is integrative-solving-report.md.bak-2026-11-02-voice-review.
+cowork/archive/fall-2026-courses/integrative-reflection-review-2026-11-02.md). Draft 1 of 30 Oct is integrative-solving-report.md.bak-2026-11-02-voice-review.
 Notes for the editor, not shown to students:
 - CST499 Sprint 3, graded item, due Mon 9 Nov, 100 pts. Renamed from "Integrative Solving report".
 - Two routes. The look-back choice decides which tasks 1-3, which examples, which look-forward choices, which Self-check

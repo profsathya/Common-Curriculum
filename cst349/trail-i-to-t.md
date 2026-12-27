@@ -1,4 +1,4 @@
-<!-- Editable text companion to trail-i-to-t.html (not built yet). Draft 2 Oct 2026 for Sathya to edit. Lines that start "Page note:" or "Note for Sathya:" are not shown to students. Spec: cowork/fall-2026-courses/content-tracks/cst349/build-prompt-detailed.md -->
+<!-- Editable text companion to trail-i-to-t.html (not built yet). Draft 2 Oct 2026 for Sathya to edit. Lines that start "Page note:" or "Note for Sathya:" are not shown to students. Spec: cowork/learning-design/experiences/learning-trails/content-tracks/cst349/build-prompt-detailed.md -->
 
 CST349 · Fall 2026 · Growth trail
 

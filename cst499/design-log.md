@@ -382,7 +382,7 @@ in both pages that carry one.
 - **2026-08-31 — week 2 live in Canvas.** Assignments created/reconciled from the registry rows,
   placed in the correct sprint's Own-your-progress module with a must-submit requirement, published,
   and written back to `mk_assignments.py` in the same pass (ids, URLs, points, status). No module
-  carries a cross-sprint prerequisite. Details and ids in `cowork/fall-2026-courses/HANDOFF.md`,
+  carries a cross-sprint prerequisite. Details and ids in `cowork/archive/fall-2026-courses/HANDOFF.md`,
   2026-08-31 entries. — Alan
 
 ## 2026-08-29 (third pass) — Tone and structure: the pages stop arguing and start guiding

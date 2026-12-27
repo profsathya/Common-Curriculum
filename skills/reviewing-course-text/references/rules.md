@@ -2,7 +2,7 @@
 
 _This is the reference behind `../SKILL.md`, the one-screen checklist run on student-facing course text before it is saved to a live surface. Read this file once at the start; run the checklist on the output. Every checklist line traces to a section here. When a rule changes here, change its test in SKILL.md in the same edit; when a test is added there, its rule and the correction it came from go here. Version history is at the end._
 
-_Derived from the Fall 2026 four-layer lock record (`cowork/fall-2026-courses/CONTEXT.md`), which holds the decisions this skill assumes. This file governs how to write the thing; where it states a decision the record does not, that is drift to fix here. Last checked against the record: 13 August 2026._
+_Derived from the Fall 2026 four-layer lock record (`cowork/archive/fall-2026-courses/CONTEXT.md`), which holds the decisions this skill assumes. This file governs how to write the thing; where it states a decision the record does not, that is drift to fix here. Last checked against the record: 13 August 2026._
 
 CTI is building an interactive, book-like experience that develops students' reading skill. That commitment cuts both ways: text worth reading closely must be written so close reading pays off. Every sentence that repeats, pads, or lectures teaches the student to skim — and a student trained to skim by our own pages stops reading exactly where we need them to read. Respecting the reader is how we keep the reader.
 
