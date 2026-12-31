@@ -10,6 +10,15 @@ test('proxy collects text blocks and preserves response interface',async()=>{
  global.fetch=async()=>{const e=new Error('timeout');e.name='TimeoutError';throw e;};assert.equal((await handler(event)).statusCode,504);
  }finally{global.fetch=old;if(key===undefined)delete process.env.ANTHROPIC_API_KEY;else process.env.ANTHROPIC_API_KEY=key;}
 });
+test('only a page that names Sonnet 5.6 gets it, with low effort; other names are unchanged',async()=>{
+ const old=global.fetch,key=process.env.ANTHROPIC_API_KEY;process.env.ANTHROPIC_API_KEY='test-only';
+ try {let sent;global.fetch=async(u,o)=>{sent=JSON.parse(o.body);return {ok:true,json:async()=>({model:sent.model,content:[{type:'text',text:'ok'}]})};};
+ const ask=async model=>{const r=await handler({...event,body:JSON.stringify({model,max_tokens:2000,messages:[{role:'user',content:'QA'}]})});return JSON.parse(r.body);};
+ assert.equal((await ask('claude-sonnet-5-6')).model,'claude-sonnet-5-6');assert.deepEqual(sent.output_config,{effort:'low'});assert.equal(sent.thinking,undefined);
+ for(const [name,want] of [['claude-sonnet-5','claude-sonnet-5'],['claude-sonnet-4-6','claude-sonnet-5'],['claude-haiku-4-5-20251001','claude-haiku-4-5-20251001'],['claude-opus-5-6','claude-sonnet-5'],[undefined,'claude-sonnet-5']]){
+  assert.equal((await ask(name)).model,want);assert.equal('output_config' in sent,false);}
+ }finally{global.fetch=old;if(key===undefined)delete process.env.ANTHROPIC_API_KEY;else process.env.ANTHROPIC_API_KEY=key;}
+});
 test('discussion parser rejects malformed output instead of inventing questions',()=>{
  const fs=require('node:fs'),vm=require('node:vm');
  const source=fs.readFileSync(require.resolve('../js/activity-components.js'),'utf8');

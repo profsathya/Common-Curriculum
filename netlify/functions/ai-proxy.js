@@ -2,8 +2,8 @@
  * AI Proxy — hardened 2026-09-04 after the API-key spend incident.
  *
  * What changed and why:
- *   - The caller no longer picks the model. Sonnet requests go to Sonnet 5,
- *     Haiku stays Haiku, and anything else falls back to the default. The old proxy let
+ *   - The caller no longer picks the model freely. Sonnet requests go to Sonnet 5
+ *     (or 5.6 when a page names it), Haiku stays Haiku, and anything else falls back to the default. The old proxy let
  *     anyone POST { model: "claude-opus-5" } and run on the course key.
  *   - Output is capped at 2,500 tokens and input at ~60k characters, which is
  *     what the course pages actually need.
@@ -21,7 +21,7 @@
  *
  * Environment: ANTHROPIC_API_KEY (Netlify site env var).
  * Request body: { system?, messages, model?, max_tokens? } — unchanged for pages.
- * Response: { content, usage } — unchanged.
+ * Response: { content, usage, model } — model added 2026-12-30.
  */
 
 const ALLOWED_ORIGINS = [
@@ -33,13 +33,23 @@ const ALLOWED_ORIGINS = [
 // Sathya's call 2026-09-04: students get Sonnet 5. The pages still name
 // the older Sonnet models, so those names are mapped here rather than
 // edited in ten files. Haiku stays Haiku (used for short classifications).
+// Sonnet 5.6 (added 2026-12-30, Sathya's ask for the Spring 2027 CST349 trail)
+// is used only by pages that name it. Its thinking is always on and counts
+// against max_tokens, so pages written for Sonnet 5 stay on Sonnet 5 until
+// their reply limits have been checked.
 const ALLOWED_MODELS = {
+  'claude-sonnet-5-6': 'claude-sonnet-5-6',
   'claude-sonnet-5': 'claude-sonnet-5',
   'claude-sonnet-4-6': 'claude-sonnet-5',
   'claude-sonnet-4-5-20250929': 'claude-sonnet-5',
   'claude-haiku-4-5-20251001': 'claude-haiku-4-5-20251001',
 };
 const DEFAULT_MODEL = 'claude-sonnet-5';
+// Extra request settings a model needs. Low effort keeps replies quick while
+// a student waits, and leaves most of max_tokens for the reply itself.
+const MODEL_SETTINGS = {
+  'claude-sonnet-5-6': { output_config: { effort: 'low' } },
+};
 const MAX_OUTPUT_TOKENS = 2500;
 const MAX_INPUT_CHARS = 60000;
 const MAX_MESSAGES = 40;
@@ -179,6 +189,7 @@ exports.handler = async (event) => {
         model: chosenModel,
         max_tokens: outTokens,
         messages,
+        ...(MODEL_SETTINGS[chosenModel] || {}),
         // Prompt caching: the page's system prompt is the same for every
         // student on that page, so mark it cacheable. Cached reads cost ~10%
         // of a normal input token. Below the model's minimum size the flag is
@@ -204,7 +215,8 @@ exports.handler = async (event) => {
     if (!content) return json(502, headers, { error: 'The AI service returned no text. Your response is preserved; please try again.' });
 
     console.log('ai-proxy ok', JSON.stringify({ ip, origin, model: chosenModel, usage: data.usage || null }));
-    return json(200, headers, { content, usage: data.usage || null });
+    // `model` is the ID the API says answered, so a page or a check can confirm it.
+    return json(200, headers, { content, usage: data.usage || null, ...(data.model ? { model: data.model } : {}) });
   } catch (error) {
     if (error.name === 'TimeoutError' || error.name === 'AbortError') {
       return json(504, headers, { error: 'The AI service timed out. Your response is preserved; please try again.' });
