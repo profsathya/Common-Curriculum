@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CST349 Professional Seminar, Spring 2027</title>
+<!-- Home page for Spring 2027. Started 2 Jan 2027. The words are also in home.md: when one changes, change the other.
+     The Where am I tab is being designed, so STEPS is empty. Design record: cowork/learning-design/courses/cst349/spring-2027/. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap">
+<style>
+/* Look and feel follows the Fall 2026 home page (cst349/home.html): Canvas blue, Lato, white page, boxed tabs, numbered chain. */
+:root{color-scheme:light;--blue:#0374B5;--blue-dark:#0a5a8a;--ink:#2D3B45;--soft:#5C6873;--line:#C7CDD1;--light:#E8EAEC;--teal:#0F766E;--tint:#EEF4F8;--red:#B3261E}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:15px/1.5 Lato,"Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.w{max-width:760px;margin:auto;padding-inline:22px}
+h1,h2,h3{margin:0;line-height:1.25;font-weight:700}h1{font-size:21px}h2{font-size:21px}h3{font-size:16px}
+p{margin:8px 0;max-width:68ch}a{color:var(--blue-dark)}ul{padding-left:20px;margin:8px 0}li{margin:4px 0}
+button,textarea{font:inherit;color:inherit}
+button{min-height:36px;padding:6px 14px;border-radius:6px;border:1px solid var(--blue);background:#fff;color:var(--blue-dark);font-weight:700;cursor:pointer}button:hover{background:var(--tint)}
+button.go{background:var(--blue);color:#fff}button.go:hover{background:var(--blue-dark)}
+button.link{border:0;background:none;padding:4px 0;min-height:28px;text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--blue-dark);outline-offset:2px}h2:focus{outline:none}
+textarea{display:block;width:100%;min-height:110px;padding:9px 11px;border:1px solid #8A949C;border-radius:6px;background:#fff;line-height:1.45;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:14px 0}.s{font-size:13px;color:var(--soft)}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--teal);margin:0}
+#pre{background:#2D3B45;color:#fff;font-size:14px}#pre .w{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;padding-block:8px}#pre button{background:none;border-color:#fff;color:#fff;padding:3px 10px;font-size:14px}#pre button[aria-pressed=true]{background:#fff;color:#2D3B45}#pre span{flex-basis:100%}
+header{position:sticky;top:0;background:#fff;z-index:2}header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:14px 10px}
+[role=tablist]{display:flex;gap:4px;margin:6px 0 20px;border-bottom:2px solid var(--line)}
+[role=tab]{background:#F4F6F8;border:1px solid var(--line);border-bottom:0;border-radius:6px 6px 0 0;margin:0 0 -2px;padding:9px 20px 8px;color:var(--soft);line-height:1.25}[role=tab]:hover{background:var(--tint);color:var(--blue-dark)}
+[role=tab][aria-selected=true]{background:#fff;color:var(--blue-dark);border-top:3px solid var(--blue);border-bottom:2px solid #fff;padding-top:7px}
+.new{display:inline-block;background:var(--red);color:#fff;border-radius:99px;font-size:12px;padding:0 7px;margin-left:5px}
+[role=tabpanel]{padding-bottom:48px}[hidden]{display:none!important}
+.goal{border:1px solid var(--line);border-left:4px solid var(--blue);background:var(--tint);border-radius:6px;padding:14px 18px;margin:0 0 14px}.goal strong{display:block;font-size:19px;line-height:1.35;text-wrap:balance}.goal p{margin:6px 0 0}
+.plan{list-style:none;margin:16px 0 0;padding:0;position:relative}.plan::before{content:"";position:absolute;left:19px;top:20px;bottom:40px;width:2px;background:var(--line)}
+.plan>li{position:relative;margin:0;padding:10px 0 12px 52px}.plan>li.break{font-size:13px;color:var(--soft);padding-block:4px}
+.num{position:absolute;left:0;top:8px;width:40px;height:40px;border-radius:50%;background:#fff;border:2px solid var(--line);color:var(--soft);font-weight:700;display:flex;align-items:center;justify-content:center}.cur .num{background:var(--blue);border-color:var(--blue);color:#fff}.fin .num{border-color:var(--teal);color:var(--teal);background:#f0fdfa}
+.plan .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;align-items:baseline}.plan .shift{font-size:16px;font-weight:700;line-height:1.35;margin:2px 0}.cur .shift{color:var(--blue-dark)}.plan .s{margin:2px 0}
+.here{background:var(--blue);color:#fff;font-size:12px;font-weight:700;padding:1px 7px;border-radius:3px}
+.bar{height:6px;border-radius:9px;background:var(--light);margin:8px 0 2px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal)}
+.mine{background:#F6F7F8;border-left:3px solid var(--teal);border-radius:4px;padding:8px 13px;margin:10px 0;overflow-wrap:anywhere}.mine b{display:block;font-size:13px}.mine p{margin:2px 0;white-space:pre-wrap}
+.path{list-style:none;display:flex;gap:5px;padding:0;margin:0 0 6px}.path li{flex:1;margin:0;font-size:13px;color:var(--soft)}.path i{display:block;height:7px;border-radius:9px;background:var(--light);overflow:hidden;margin-bottom:3px}.path i b{display:block;height:100%;background:var(--teal)}.path .on{color:var(--ink);font-weight:700}
+.where{border-bottom:1px solid var(--light);padding-bottom:10px;margin-bottom:14px}.where p{margin:2px 0}
+.now{margin-top:16px}.now h2{margin-bottom:10px}
+fieldset{border:0;padding:0;margin:0}.opt{display:flex!important;gap:10px;border:1px solid #8A949C;border-radius:6px;padding:10px 12px;margin:8px 0;cursor:pointer}.opt:has(:checked){border-color:var(--blue);background:var(--tint)}.opt input{width:18px;height:18px;flex:none;margin:2px 0 0;accent-color:var(--blue)}
+details{border-top:1px solid var(--light);margin-top:22px}summary{cursor:pointer;font-weight:700;color:var(--blue-dark);padding:10px 0}details h3{font-size:15px;margin-top:10px}
+.past{border-left:2px solid var(--light);padding-left:14px;margin-bottom:14px}.past div{margin:0 0 14px}.past p{margin:2px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.clear{border:1px solid var(--line);border-radius:6px;padding:9px 13px;background:#F6F7F8}.clear p{margin:4px 0}
+.err{color:var(--red);font-weight:700;margin:8px 0}.err:empty{display:none}
+dialog{width:min(640px,calc(100vw - 24px));margin:20px auto auto;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);padding:20px;max-height:calc(100dvh - 40px);overflow:auto}dialog::backdrop{background:#0008}dialog textarea{min-height:190px}
+#say{position:sticky;top:60px;z-index:1;background:#f0fdfa;padding:7px 18px;text-align:center}#say:empty{display:none}#say button{min-height:28px;padding:1px 10px;margin-left:8px}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}.w{padding-inline:16px}[role=tab]{padding-inline:9px;font-size:14px;flex:1}h1{font-size:18px}textarea,dialog textarea{font-size:16px}button:not(.link),summary{min-height:44px}}
+@media(pointer:coarse){button:not(.link){min-height:44px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style></head><body>
+<header><div class="w"><div><p class="eyebrow">CST349 · Spring 2027</p><h1>Professional Seminar</h1></div><button class="go" id="save">Save</button></div></header>
+<div id="say" role="status"></div>
+<main class="w">
+<div role="tablist" aria-label="Course page">
+<button role="tab" id="t-plan" aria-controls="plan">Course plan</button><button role="tab" id="t-understand" aria-controls="understand">Understand the course</button><button role="tab" id="t-now" aria-controls="now">Where am I</button></div>
+<section role="tabpanel" id="plan" aria-labelledby="t-plan"></section>
+<section role="tabpanel" id="understand" aria-labelledby="t-understand"></section>
+<section role="tabpanel" id="now" aria-labelledby="t-now"></section>
+</main>
+<dialog id="dlg" aria-labelledby="dh"></dialog>
+<script>
+{
+// ---------- Words. Everything a student reads in the three tabs is here. ----------
+const GOAL=['By May, you’ll have work you’re proud of, people who know what you can do, and the evidence to show it.','That is how opportunities start finding you. And you’ll know how to keep building on it long after this course.'];
+const SPRINTS=[
+ {n:0,weeks:'Weeks 1 and 2',shift:'See yourself the way others see you, and choose who you want to become.',practice:'You introduce yourself, then read it as the person hiring would.',dates:['2027-01-27','2027-02-03']},
+ {n:1,weeks:'Weeks 3 to 5',shift:'Make something better for someone, and discover what you can do for people.',practice:'You find out what a person needs, then try something small to help.',dates:['2027-02-10','2027-02-17','2027-02-24'],exam:'2027-02-24'},
+ {n:2,weeks:'Weeks 6 to 9',shift:'Use what other people see to make your work even stronger.',practice:'You bring together views that disagree, then decide what to change and what to keep.',dates:['2027-03-03','2027-03-10','2027-03-17','2027-03-24'],exam:'2027-03-24'},
+ {n:3,weeks:'Weeks 10 to 13',shift:'Start something that matters to you, because you see that it’s worth doing.',practice:'You notice what needs doing and begin, with fewer prompts from the course.',dates:['2027-04-07','2027-04-14','2027-04-21','2027-04-28'],exam:'2027-04-28'},
+ {n:4,weeks:'Weeks 14 to 16',shift:'Tell your story with evidence, and choose where it takes you next.',practice:'You practice with people who have never heard it.',dates:['2027-05-05','2027-05-12','2027-05-19'],exam:'2027-05-19'}];
+const ASK=[
+ {id:'u1',q:'What is this course trying to change in you, and why start now?',more:'Many students start with “If I get good grades and finish my degree, a job will follow.” Look at the top of the Course plan, and at Sprint 0.',clear:'I am building work I’m proud of and getting to know people who can see what I do, so that opportunities come to me. I can keep doing that after this course. The sooner I start, the more I have to build on.'},
+ {id:'u2',q:'What do you do each week, and what happens if you miss one?',more:'You keep going from wherever you left off. Every Wednesday you submit a snapshot of where you are, called a milestone. It doesn’t have to reach a certain point. It loses 10% for each day it is late, and it closes on Sunday. Submitting about 80% of the milestones earns full credit for them.',clear:'I work on my next step, then submit a snapshot by Wednesday. If I miss it, I have until Sunday and lose 10% a day. If it closes, my work is still here, and my next snapshot includes all of it.'},
+ {id:'u3',q:'How do the five sprints build on each other?',list:1,more:'Read these in order, and look for what each one makes possible in the next.',clear:'First I see myself the way others do. Then I make something better for someone, and use what other people see to improve it. After that I start something of my own. At the end I have a story to tell, with evidence from all of it.'},
+ {id:'u4',q:'Who will you need to talk with, and why?',more:'By May, you will build a relationship with three classmates and one professional you meet this semester. You will also talk with your instructor about your work.',clear:'I will talk with classmates, a professional in my field and my instructor. They see things in my work that I can’t see alone, and I want each of them to have a reason to talk with me again.'}];
+const NEWS={id:'n1',q:'How will you use the way sprint exams count?',more:'Something to know before you go on. There are four sprint exams. The best two of the first three count, and the Sprint 4 exam is required.',clear:'I will take all of the first three seriously, because each one is practice for the required one. If one goes badly, I can learn from it and it won’t count.'};
+// Steps of the learning trail go here once they are designed.
+const STEPS=[];
+// ---------- State: one saved copy per preview ----------
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const blank=()=>({a:{},done:{},tab:'plan',at:null,news:false});
+const made=slot=>{const s=blank();return s};
+const KEY='cst349-sp27-home-1',TODAY={};
+let all={slot:'first',s:{}},kept=true,undo=null,past=false;
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x?.s)all=x}catch{}
+const S=()=>all.s[all.slot]??=made(all.slot);
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(all));kept=true}catch{kept=false}};
+const asks=()=>S().news?[...ASK,NEWS]:ASK,isDone=x=>!!S().done[x.id];
+const openAsk=()=>asks().find(x=>!isDone(x)),front=()=>STEPS.findIndex(x=>!isDone(x));
+const at=()=>{const f=front(),i=S().at;return i!=null&&(f<0||i<f)?i:f};
+const shown=id=>{const st=STEPS.find(x=>x.id===id),v=S().a[id];return st?.opts?(o=>o?`Note ${o[0]}. ${o[1]}`:'')(st.opts.find(o=>o[0]===v)):v};
+const today=()=>{const t=TODAY[all.slot];if(t)return t;const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const day=(d,o={month:'short',day:'numeric'})=>new Date(d+'T12:00').toLocaleDateString('en-US',o);
+const nowSprint=()=>{const i=at();return i<0?STEPS.at(-1)?.sp??0:STEPS[i].sp};
+const part=n=>{const x=STEPS.filter(s=>s.sp===n);return[x.filter(isDone).length,x.length]};
+// ---------- The three tabs ----------
+function plan(){
+ const o=openAsk(),h=nowSprint(),started=STEPS.some(isDone);
+ return `<div class="goal"><strong>${GOAL[0]}</strong><p>${GOAL[1]}</p></div>
+ <div class="row"><button class="go" data-go="${o?'understand':'now'}">${o?(started?'See what is new':'Next: Understand the course'):started?'Continue where I left off':'Go to Where am I'}</button></div>
+ <h2 style="margin:24px 0 0">Five sprints, each building on the last</h2><ol class="plan">${SPRINTS.map(s=>{const[d,t]=part(s.n),here=s.n===h&&(!o||started);
+ return (s.n===3?'<li class="break">Spring break, March 29 to April 2. Nothing is due.</li>':'')+`<li class="${here?'cur':d===t&&t?'fin':''}"><span class="num" aria-hidden="true">${s.n}</span><div class="top"><h3 class="s">Sprint ${s.n}</h3>${here?'<span class="here">You are here</span>':`<span class="s">${s.weeks}</span>`}</div>
+ <p class="shift">${s.shift}</p><p class="s">${s.practice}</p>${s.exam?`<p class="s">Sprint exam: ${day(s.exam,{weekday:'long',month:'long',day:'numeric'})}</p>`:''}
+ ${d?`<div class="bar"><i style="width:${d/t*100}%"></i></div><p class="s">${d} of ${t} steps done</p>`:''}
+ ${STEPS.filter(x=>x.sp===s.n&&x.keep&&isDone(x)).map(x=>`<div class="mine"><b>${x.keep}</b><p>${esc(shown(x.id))}</p></div>`).join('')}</li>`}).join('')}</ol>`}
+function understand(){
+ const list=asks(),x=openAsk(),v=x&&S().a[x.id],cmp=x&&S().cmp===x.id,n=list.indexOf(x);
+ const past=list.filter(isDone).map(y=>`<div><b>${y.q}</b><p>${esc(S().a[y.id])}</p></div>`).join('');
+ if(!x)return `<h2 tabindex="-1">You’re up to date</h2><p>When something changes in the course, it will show up here first, with a red mark on this tab.</p><div class="row"><button class="go" data-go="now">Go to Where am I</button></div><h3 style="margin:28px 0 12px">What you said</h3><div class="past">${past}</div>`;
+ const isNew=x===NEWS;
+ return `<p class="s">${isNew?'New since you were last here':`Question ${n+1} of ${ASK.length}`}</p><div class="now" style="margin-top:6px"><h2 tabindex="-1" id="q">${x.q}</h2><p>${x.more}</p>${x.list?`<ul>${SPRINTS.map(s=>`<li><b>Sprint ${s.n}:</b> ${s.shift}</li>`).join('')}</ul>`:''}
+ ${cmp?`<div class="two"><div><label for="ans"><b>Your answer</b></label><textarea id="ans" data-id="${x.id}" style="min-height:190px">${esc(v)}</textarea></div><div class="clear"><b>One clear answer</b><p>${x.clear}</p></div></div><p>Is anything missing from yours? Change it until it is clear to you, in your own words.</p>`
+ :`<textarea id="ans" aria-labelledby="q" data-id="${x.id}">${esc(v)}</textarea>`}<p class="err" role="alert" id="err"></p>
+ <div class="row"><button class="go" id="${cmp?'okAsk':'compare'}">${cmp?(list.filter(y=>!isDone(y)).length>1?'This is clear to me. Next question':'This is clear to me. Continue'):'Compare with a clear answer'}</button></div></div>
+ ${past?`<details><summary>What you said earlier</summary><div class="past">${past}</div></details>`:''}`}
+function now(){
+ const o=openAsk(),started=STEPS.some(isDone);
+ if(o)return `<h2 tabindex="-1">${started?'Something changed in the course':'First, understand the course'}</h2><p>${started?'Answer one question in Understand the course, and you can continue from where you left off. Your work here is safe, and you can still save it.':'Answer four short questions, so that every step here makes sense. Then this opens.'}</p><div class="row"><button class="go" data-go="understand">Go to Understand the course</button></div>`;
+ const i=at(),f=front(),x=STEPS[i],sp=SPRINTS[nowSprint()],next=SPRINTS.flatMap(s=>s.dates).find(d=>d>=today());
+ const inS=STEPS.filter(s=>s.sp===sp.n),hist=STEPS.filter((s,k)=>isDone(s)&&k!==i);
+ const strip=`<div class="where"><ol class="path" aria-label="Your place in the semester">${SPRINTS.map(s=>{const[d,t]=part(s.n);return `<li class="${s.n===sp.n?'on':''}" ${s.n===sp.n?'aria-current="step"':''}><i><b style="width:${t?d/t*100:0}%"></b></i>${s.n===sp.n?'Sprint ':''}${s.n}</li>`}).join('')}</ol><p>${sp.shift}</p><p class="s">${x?`Step ${inS.indexOf(x)+1} of ${inS.length} in this sprint. `:''}<a href="#plan" data-go="plan">See the whole plan</a></p>${next?`<p class="s">Milestone due ${day(next,{weekday:'long',month:'long',day:'numeric'})}. <button class="link" id="submit">Submit where I am</button></p>`:''}</div>`;
+ const log=hist.length?`<button class="link" id="past" aria-expanded="${past}">${past?'Hide':'See'} my earlier answers (${hist.length})</button>${past?`<div class="past">${hist.map(s=>`<div><b>${s.q}</b><p>${esc(shown(s.id))}</p><button class="link" data-edit="${s.id}" aria-label="Change my answer to: ${esc(s.q)}">Change this</button></div>`).join('')}</div>`:''}`:'';
+ if(!x)return strip+log+`<div class="now"><h2 tabindex="-1">Your work will start here</h2><p>The first step opens in our first class, on Wednesday, January 27.</p></div>`;
+ const v=S().a[x.id]??(x.start?S().a[x.start]:''),h=x.help;
+ return strip+log+`<div class="now">${(x.show||[]).map(([id,l])=>`<div class="mine"><b>${l}</b><p>${esc(shown(id))}</p></div>`).join('')}${x.lead?`<p>${x.lead}</p>`:''}
+ <h2 tabindex="-1" id="q">${x.q}</h2>${x.under?`<p class="s" id="und">${x.under}</p>`:''}
+ ${x.opts?`<fieldset aria-labelledby="q">${x.opts.map(o=>`<label class="opt"><input type="radio" name="opt" value="${o[0]}" ${v===o[0]?'checked':''}><span>${o[1]}</span></label>`).join('')}</fieldset>`:`<textarea id="ans" aria-labelledby="q" ${x.under?'aria-describedby="und"':''} data-id="${x.id}">${esc(v)}</textarea>`}
+ <p class="err" role="alert" id="err"></p><div class="row"><button class="go" id="next">${i!==f?'Keep this and go back to where I was':'Continue'}</button><span class="s" id="kept">${kept?'Kept in this browser as you go.':'This browser is not keeping your work. Use Save before you leave.'}</span></div>
+ <details><summary>Get help with this step</summary><h3>Think it through</h3><ul>${h.think.map(t=>`<li>${t}</li>`).join('')}</ul>${h.read?`<h3>Read or watch</h3><p>${h.read}</p>`:''}${h.ai?`<h3>Talk it through with AI</h3><p>Copy this into the AI tool you use. You can also do this step without AI.</p><div class="clear"><p id="aip">${h.ai}</p></div><div class="row"><button id="copyai">Copy this prompt</button></div>`:''}</details></div>`}
+const TABS={plan,understand,now};
+function draw(focus){
+ const t=S().tab,o=openAsk();
+ for(const k in TABS){const b=$('#t-'+k),on=k===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$('#'+k).hidden=!on;$('#'+k).innerHTML=on?TABS[k]():''}
+ $('#t-understand').innerHTML='Understand the course'+(o&&(STEPS.some(isDone)||S().news)?' <span class="new">New</span>':'');
+ document.querySelectorAll('[data-slot]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.slot===all.slot));
+ store();if(focus){const h=$('#'+t+' h2');h?.focus({preventScroll:true});const y=$('main').getBoundingClientRect().top+scrollY-62;if(focus==='q'&&h)h.scrollIntoView({block:'center'});else if(scrollY>y)scrollTo(0,y)}}
+const go=t=>{S().tab=t;past=false;draw(1)};
+const say=(t,b)=>{$('#say').textContent=t;if(b){const x=document.createElement('button');x.textContent=b;x.id='undo';$('#say').append(x)}clearTimeout(say.t);say.t=setTimeout(()=>$('#say').textContent='',b?20000:5000)};
+const copy=async(t,box)=>{try{await navigator.clipboard.writeText(t);return true}catch{if(box){box.focus();box.select();try{return document.execCommand('copy')}catch{}}return false}};
+// ---------- Save and Restore. The readable text is also what Restore reads. ----------
+const MARK=/^[#>\s*]*\[(u\d|n\d|s\d-\d+|end)( unfinished)?\]\s?/;
+function toText(){
+ const a=S().a,all=[...asks(),...STEPS],has=x=>String(a[x.id]??'').trim(),i=at();
+ const one=x=>`[${x.id}${isDone(x)?'':' unfinished'}] ${x.q}\n${String(shown(x.id)).trim().split('\n').map(l=>MARK.test(l)||/^\s*===/.test(l)?l.replace(/\[/,'(').replace('===','---'):l).join('\n')}\n`;
+ const sec=(t,l)=>l.some(has)?`=== ${t} ===\n\n${l.filter(has).map(one).join('\n')}\n`:'';
+ const n=all.filter(has).length,x=STEPS[i];
+ return `CST349: where I am\nSaved ${new Date().toLocaleString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric',hour:'numeric',minute:'2-digit'})}\n${openAsk()&&!STEPS.some(isDone)?'Working on: Understand the course':x?`Working on: Sprint ${x.sp}`:'Every step so far is done'}\n\n${sec('Understand the course',asks())}${SPRINTS.map(s=>sec(`Sprint ${s.n}: ${s.shift}`,STEPS.filter(x=>x.sp===s.n))).join('')}[end] ${n} ${n===1?'answer':'answers'}\nKeep the labels in square brackets. They let the course page bring your work back.\n`}
+function eat(t,q){const w=/[\p{L}\p{N}]/u;let i=0;for(const c of q){if(!w.test(c))continue;while(i<t.length&&!w.test(t[i]))i++;if((t[i]||'').toLowerCase()!==c.toLowerCase())return t.includes('\n')?t.slice(t.indexOf('\n')):'';i++}return t.slice(i).replace(/^[?.!*”"]+/,'')}
+function fromText(raw){
+ const a={},done={};let id=null,un=false,buf=[],end=null;const map=Object.fromEntries([...ASK,NEWS,...STEPS].map(x=>[x.id,x]));
+ const close=()=>{const x=map[id];if(x){let v=eat(buf.join('\n'),x.q).replace(/\n{3,}/g,'\n\n').trim();if(x.opts){const m=v.match(/Note\s+([A-Z])\b/);v=m?m[1]:''}if(v){a[id]=v;if(!un)done[id]=1}}buf=[]};
+ for(const l of raw.replace(/\r/g,'').replace(/\u00a0/g,' ').replace(/^>\s?/gm,'').split('\n')){const m=l.match(MARK);
+  if(m){close();id=m[1];un=!!m[2];if(id==='end'){end=+(l.match(/\]\s*(\d+)/)||[])[1];break}buf=[l.slice(m[0].length)]}else if(/^[#\s*]*===/.test(l)){close();id=null}else if(id)buf.push(l)}
+ if(id!=='end')close();return{a,done,end,n:Object.keys(a).length}}
+function openSave(){
+ const t=toText(),n=+(t.match(/\[end\] (\d+)/)[1]);
+ $('#dlg').innerHTML=`<h2 id="dh">Save where you are</h2><p id="cp" role="status">${n?'Copying…':'There is nothing to save yet. Once you have written something, it will show up here.'}</p>${n?`<label for="md"><b>Everything you have done so far</b></label><textarea id="md" readonly>${esc(t)}</textarea><p>Paste it somewhere you can find it, such as a Google Doc or an email to yourself. To submit a milestone, paste it into that week’s assignment in Canvas.</p><p class="s">Canvas and a separate browser tab each keep their own copy. Save in one and bring it back in the other.</p>`:''}
+ <div class="row">${n?'<button class="go" id="again">Copy again</button>':''}<button id="shut">Close</button></div><details><summary>Bring back work I saved</summary><label for="in">Paste the text you saved, from your document or from a milestone you submitted.</label><textarea id="in"></textarea><p id="chk" role="status"></p><div class="row"><button class="go" id="check">Check it</button></div></details>`;
+ $('#dlg').showModal();if(n)copy(t,$('#md')).then(ok=>$('#cp').textContent=ok?'Copied. Now paste it somewhere safe.':'Select the text below and copy it.')}
+// ---------- Events ----------
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,a[data-go]');if(!b)return;const s=S(),err=t=>{$('#err').textContent=t;($('#ans')||$('[name=opt]')).focus()};
+ if(b.dataset.slot){all.slot=b.dataset.slot;past=false;undo=null;say('');draw()}
+ else if(b.id==='over'){all.s[all.slot]=made(all.slot);past=false;undo=null;say('Started over.');draw()}
+ else if(b.role==='tab'||b.getAttribute('role')==='tab'){S().tab=b.id.slice(2);past=false;draw();$('#'+b.id).focus({preventScroll:true})}
+ else if(b.dataset.go){e.preventDefault();go(b.dataset.go)}
+ else if(b.id==='compare'||b.id==='okAsk'){const x=openAsk(),v=$('#ans').value.trim();if(!v)return err('Write a sentence first. Your best guess is fine.');s.a[x.id]=v;if(b.id==='compare')s.cmp=x.id;else{s.done[x.id]=1;s.cmp=null}draw(1)}
+ else if(b.id==='next'){const x=STEPS[at()],v=x.opts?$('[name=opt]:checked')?.value:$('#ans').value.trim();if(!v)return err(x.opts?'Choose one to continue.':'Write a sentence first. Your best guess is fine.');s.a[x.id]=v;s.done[x.id]=1;s.at=null;past=false;draw(1)}
+ else if(b.id==='past'){past=!past;draw();$('#past').focus()}
+ else if(b.dataset.edit){s.at=STEPS.findIndex(x=>x.id===b.dataset.edit);past=false;draw(1)}
+ else if(b.id==='copyai')copy($('#aip').textContent).then(ok=>say(ok?'Prompt copied.':'Select the prompt and copy it.'));
+ else if(b.id==='save'||b.id==='submit')openSave();
+ else if(b.id==='shut')$('#dlg').close();
+ else if(b.id==='again')copy($('#md').value,$('#md')).then(ok=>$('#cp').textContent=ok?'Copied again.':'Select the text below and copy it.');
+ else if(b.id==='check'){const r=fromText($('#in').value),c=$('#chk');if(!r.n){c.textContent='I couldn’t find any saved answers in this text. Copy everything, from “CST349: where I am” to the last line.';return}
+  c.textContent=(r.end===r.n?`Found all ${r.n} answers. `:`Found ${r.n} answers${r.end?`, but ${r.end} were saved`:', but the last line is missing'}. Part of the text may be missing. `)+'Bringing them back replaces what is on this page now.';b.id='bring';b.textContent='Bring my work back'}
+ else if(b.id==='bring'){const r=fromText($('#in').value);if(!r.n)return;undo=JSON.stringify(s);const news=s.news||!!r.a.n1;all.s[all.slot]={...blank(),a:r.a,done:r.done,news};S().tab=openAsk()?'understand':'now';$('#dlg').close();past=false;draw(1);say('Your work is back.','Undo')}
+ else if(b.id==='undo'&&undo){all.s[all.slot]=JSON.parse(undo);undo=null;say('Undone.');draw(1)}
+});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.id){S().a[t.dataset.id]=t.value;store();$('#err').textContent=''}if(t.name==='opt'){S().a[STEPS[at()].id]=t.value;store();$('#err').textContent=''}if(t.id==='in'&&$('#bring')){$('#bring').textContent='Check it';$('#bring').id='check';$('#chk').textContent=''}});
+$('[role=tablist]').addEventListener('keydown',e=>{const k=Object.keys(TABS),i=k.indexOf(S().tab),d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();S().tab=k[(i+d+3)%3];draw();$('#t-'+S().tab).focus()}});
+draw();
+}
+</script></body></html>
